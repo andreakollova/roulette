@@ -28,77 +28,74 @@ export function ChallengeCard({
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-      className="rounded-2xl overflow-hidden"
-      style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}
+      transition={{ duration: 0.3 }}
+      className="flex flex-col items-center"
     >
-      {/* Color accent */}
-      <div className="h-[3px]" style={{ background: category?.color || '#123B28' }} />
-
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 pt-4">
+      {/* Category + fav */}
+      <div className="flex items-center justify-between w-full mb-4">
         <span className="text-[10px] font-medium uppercase" style={{ color: category?.color || '#999D96', letterSpacing: '2px' }}>
-          {category?.name || 'Výzva'}
+          {category?.name || ''}
         </span>
         <button onClick={onToggleFavourite} className="p-1 cursor-pointer">
           <Heart size={16} strokeWidth={1.5} color="#B51D28" fill={isFavourite ? '#B51D28' : 'none'} />
         </button>
       </div>
 
-      {/* Content */}
-      <div className="px-6 py-6 text-center">
-        {challenge.image && (
-          <div className="flex justify-center mb-5">
-            <img
-              src={challenge.image}
-              alt={challenge.title}
-              className="w-[180px] h-auto"
-              style={{ objectFit: 'contain' }}
-            />
-          </div>
-        )}
-        {challenge.title && (
-          <h2 className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#172B20' }}>
-            {challenge.title}
-          </h2>
-        )}
-        {challenge.description && (
-          <p className="text-[13px] mt-3 leading-relaxed" style={{ color: '#999D96' }}>
-            {challenge.description}
-          </p>
-        )}
-        {challenge.duration && (
-          <div className="flex items-center justify-center gap-2 mt-4">
-            <Clock size={14} strokeWidth={1.5} color="#B5B0A8" />
-            <span className="text-[12px]" style={{ color: '#B5B0A8' }}>
-              {challenge.duration >= 60 ? `${Math.floor(challenge.duration / 60)} min` : `${challenge.duration} sek`}
-            </span>
-            {onStartTimer && (
-              <button onClick={onStartTimer} className="ml-1 text-[11px] font-medium cursor-pointer underline" style={{ color: '#123B28', textUnderlineOffset: '2px' }}>
-                Spustiť
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+      {/* Image */}
+      {challenge.image && (
+        <img
+          src={challenge.image}
+          alt=""
+          style={{ width: '220px', height: 'auto', objectFit: 'contain', marginBottom: '24px' }}
+        />
+      )}
+
+      {/* Title */}
+      {challenge.title && (
+        <h2 className="font-serif text-[22px] font-semibold leading-snug text-center" style={{ color: '#172B20', marginBottom: '8px' }}>
+          {challenge.title}
+        </h2>
+      )}
+
+      {/* Description */}
+      {challenge.description && (
+        <p className="text-[13px] leading-relaxed text-center" style={{ color: '#999D96', marginBottom: '8px' }}>
+          {challenge.description}
+        </p>
+      )}
+
+      {/* Timer */}
+      {challenge.duration && (
+        <div className="flex items-center justify-center gap-2" style={{ marginBottom: '8px' }}>
+          <Clock size={14} strokeWidth={1.5} color="#B5B0A8" />
+          <span className="text-[12px]" style={{ color: '#B5B0A8' }}>
+            {challenge.duration >= 60 ? `${Math.floor(challenge.duration / 60)} min` : `${challenge.duration} sek`}
+          </span>
+          {onStartTimer && (
+            <button onClick={onStartTimer} className="ml-1 text-[11px] font-medium cursor-pointer underline" style={{ color: '#123B28', textUnderlineOffset: '2px' }}>
+              Spustiť
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Actions */}
-      <div className="px-5 pb-5 flex flex-col gap-2">
+      <div className="w-full flex flex-col gap-2" style={{ marginTop: '32px' }}>
         <Button variant="romantic" onClick={onComplete} className="w-full">
           Splnené &#9825;
         </Button>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <button
             onClick={onReplace}
-            className="flex-1 h-[44px] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all active:bg-[#F5F3EE]"
-            style={{ border: '1px solid #EDEBE6', color: '#777D73' }}
+            className="flex-1 flex items-center justify-center gap-1.5 cursor-pointer py-3"
+            style={{ color: '#777D73' }}
           >
             <RefreshCw size={14} strokeWidth={1.5} />
             <span className="text-[13px]">Vymeniť</span>
           </button>
           <button
             onClick={onSkip}
-            className="flex-1 h-[44px] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-1.5 cursor-pointer py-3"
             style={{ color: '#B5B0A8' }}
           >
             <SkipForward size={14} strokeWidth={1.5} />
