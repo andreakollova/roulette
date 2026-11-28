@@ -95,9 +95,17 @@ export function Gameplay({
 
       {/* Player indicator */}
       <div className="text-center px-6 pb-3">
-        <p className="font-serif text-[18px] font-semibold" style={{ color: '#172B20' }}>
-          {currentPlayer.name}, si na rade &#9825;
-        </p>
+        <div className="flex items-center justify-center gap-2">
+          <div
+            className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-semibold text-white"
+            style={{ background: currentPlayer.name === 'A' ? '#B51D28' : '#123B28' }}
+          >
+            {currentPlayer.name}
+          </div>
+          <p className="font-serif text-[18px] font-semibold" style={{ color: '#172B20' }}>
+            si na rade &#9825;
+          </p>
+        </div>
       </div>
 
       {/* Main content */}

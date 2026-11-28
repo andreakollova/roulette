@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Page, Player, GameMode } from './types/game';
+import { Page, GameMode } from './types/game';
 import { useGame } from './hooks/useGame';
+import { getDefaultPlayers } from './pages/PlayerSetup';
 import { Welcome } from './pages/Welcome';
-import { PlayerSetup } from './pages/PlayerSetup';
 import { GameModeSelection } from './pages/GameModeSelection';
 import { CategorySelection } from './pages/CategorySelection';
 import { Gameplay } from './pages/Gameplay';
@@ -13,28 +13,22 @@ import { Favourites } from './pages/Favourites';
 import { Settings } from './pages/Settings';
 import { HowToPlay } from './pages/HowToPlay';
 import { BottomNav } from './components/ui/BottomNav';
-import { gameModes } from './data/gameModes';
 
 export default function App() {
   const game = useGame();
   const [page, setPage] = useState<Page>('home');
-  const [setupPlayers, setSetupPlayers] = useState<Player[]>([]);
   const [setupMode, setSetupMode] = useState<GameMode>('sweet-soft');
 
   const [flow, setFlow] = useState<
-    'idle' | 'player-setup' | 'mode-select' | 'category-select' | 'how-to-play'
+    'idle' | 'mode-select' | 'category-select' | 'how-to-play'
   >('idle');
 
   const isInGame = game.session !== null &&
     game.session.state !== 'game-complete' &&
     page === 'play';
 
-  const handleStartFromWelcome = () => {
-    setFlow('player-setup');
-  };
-
-  const handlePlayerSetupComplete = (players: Player[], startIndex: number) => {
-    setSetupPlayers(players);
+  // Start -> go straight to mode selection (players are always A & N)
+  const handleStart = () => {
     setFlow('mode-select');
   };
 
@@ -44,15 +38,15 @@ export default function App() {
   };
 
   const handleCategoryConfirm = (enabledIds: string[]) => {
-    game.startGame(setupPlayers, setupMode, enabledIds);
+    const players = getDefaultPlayers();
+    game.startGame(players, setupMode, enabledIds);
     setFlow('idle');
     setPage('play');
   };
 
   const handlePlayAgain = () => {
     game.resetGame();
-    setFlow('player-setup');
-    setPage('home');
+    setFlow('mode-select');
   };
 
   const handleContinue = () => {
@@ -73,33 +67,23 @@ export default function App() {
       if (game.session && game.session.state !== 'game-complete') {
         setPage('play');
       } else {
-        setFlow('player-setup');
+        setFlow('mode-select');
       }
     } else {
       setPage(p);
     }
   };
 
-  // Render setup flow
+  // Setup flow
   if (flow === 'how-to-play') {
     return <HowToPlay onBack={() => setFlow('idle')} />;
-  }
-
-  if (flow === 'player-setup') {
-    return (
-      <PlayerSetup
-        onContinue={handlePlayerSetupComplete}
-        onBack={() => setFlow('idle')}
-        initialPlayers={game.session?.players}
-      />
-    );
   }
 
   if (flow === 'mode-select') {
     return (
       <GameModeSelection
         onSelect={handleModeSelect}
-        onBack={() => setFlow('player-setup')}
+        onBack={() => setFlow('idle')}
       />
     );
   }
@@ -116,7 +100,7 @@ export default function App() {
     );
   }
 
-  // Game complete screen
+  // Game complete
   if (game.session?.state === 'game-complete' && page === 'play') {
     return (
       <GameComplete
@@ -128,7 +112,7 @@ export default function App() {
     );
   }
 
-  // Active gameplay - no bottom nav
+  // Active gameplay
   if (isInGame) {
     return (
       <Gameplay
@@ -154,12 +138,12 @@ export default function App() {
 
   // Main app with bottom nav
   return (
-    <div className="min-h-dvh" style={{ background: '#FFFFFF' }}>
+    <div className="min-h-dvh" style={{ background: '#FEFDFB' }}>
       <AnimatePresence mode="wait">
         {page === 'home' && (
           <Welcome
             key="home"
-            onStart={handleStartFromWelcome}
+            onStart={handleStart}
             onHowToPlay={() => setFlow('how-to-play')}
           />
         )}
