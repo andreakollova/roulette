@@ -57,11 +57,14 @@ export const defaultChallenges: Challenge[] = [
   { id: 'p8', categoryId: 'positions', title: 'Držanie sa za ruky a spoločné dýchanie', description: 'Synchronizujte dych na 1 minútu.', duration: 60, modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
 
   // WILDCARD
-  { id: 'w1', categoryId: 'wildcard', title: 'Vyber si ľubovoľnú kategóriu', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'w2', categoryId: 'wildcard', title: 'Vymysli vlastnú výzvu', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'w3', categoryId: 'wildcard', title: 'Splň jej malé želanie', description: 'Čokoľvek si povie.', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'w4', categoryId: 'wildcard', title: 'Vyber si obľúbenú kartičku', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'w5', categoryId: 'wildcard', title: 'Roztoč ruletu ešte raz', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'w6', categoryId: 'wildcard', title: 'Obe si splňte tú istú výzvu', modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
+  { id: 'w1', categoryId: 'wildcard', title: 'Zaviaž jej oči svojím tričkom a zisti, či je vlhká', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w2', categoryId: 'wildcard', title: 'Nechaj ju ukázať ti, kde chce cítiť tvoje ruky', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w3', categoryId: 'wildcard', title: 'Prilož jej vibrujúci mobil na vnútornú stranu stehna', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w4', categoryId: 'wildcard', title: 'Jemne ju zahryzni do krku', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w5', categoryId: 'wildcard', title: 'Zahryzni jej do spodnej pery a potom ju pobozkaj', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w6', categoryId: 'wildcard', title: 'Prejdi jej jazykom po spodnej pere', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w7', categoryId: 'wildcard', title: 'Zlíž jej kvapku medu z kľúčnej kosti', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w8', categoryId: 'wildcard', title: 'Zviaz jej ruky mäkkou šatkou a pobozkaj ju tam, kam ti povie', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w9', categoryId: 'wildcard', title: 'Zaviaž jej oči mäkkou šatkou a prejdi jej jazykom po mieste, ktoré si sama vyberie', modes: allModes, enabled: true, custom: false, favourite: false },
 
 ];
