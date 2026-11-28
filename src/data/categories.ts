@@ -23,17 +23,7 @@ export const defaultCategories: Category[] = [
     custom: false,
     modes: allModes,
   },
-  {
-    id: 'dares',
-    name: 'Výzvy',
-    description: 'Hravé a romantické výzvy',
-    icon: 'sparkles',
-    color: '#8F1721',
-    enabled: true,
-    custom: false,
-    modes: ['little-trouble', 'after-dark', 'surprise-me'],
-  },
-  {
+{
     id: 'positions',
     name: 'Polohy',
     description: 'Túlenie a maznávky',

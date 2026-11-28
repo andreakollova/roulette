@@ -46,20 +46,6 @@ export const defaultChallenges: Challenge[] = [
   { id: 't18', categoryId: 'touch-massage', title: 'Masíruj jej chodidlá jednu minútu', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't19', categoryId: 'touch-massage', title: 'Striedaj masáž ramien s jemnými bozkami', modes: allModes, enabled: true, custom: false, favourite: false },
 
-  // DARES
-  { id: 'd1', categoryId: 'dares', title: 'Pošepkaj jej niečo pekné', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'd2', categoryId: 'dares', title: 'Zatancujte si spolu na jednu pesničku', description: 'Pustite si obľúbenú a nechajte sa uniesť.', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'd3', categoryId: 'dares', title: 'Rozosmej ju do 30 sekúnd', duration: 30, modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'd4', categoryId: 'dares', title: 'Povedz jej tri veci, ktoré na nej miluješ', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'd5', categoryId: 'dares', title: 'Nechaj ju vybrať tvoju ďalšiu výzvu', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'd6', categoryId: 'dares', title: 'Zahraj sa na čašníčku a prines jej niečo na pitie', modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'd7', categoryId: 'dares', title: 'Spievaj jej obľúbenú pesničku', description: 'Nevadí, ak spievaš falošne.', modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'd8', categoryId: 'dares', title: 'Napodobni, ako sa ona smeje', modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'd9', categoryId: 'dares', title: 'Povedz jej kompliment, ktorý si jej ešte nikdy nepovedala', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'd10', categoryId: 'dares', title: 'Napodobni jej obľúbenú filmovú scénu', modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'd11', categoryId: 'dares', title: 'Pozri sa jej do očí 30 sekúnd bez slova', duration: 30, modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'd12', categoryId: 'dares', title: 'Napíš jej krátku ľúbostnú správu na papier', modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
-
   // POSITIONS
   { id: 'p1', categoryId: 'positions', title: 'Pritúľte sa tvárou k sebe', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'p2', categoryId: 'positions', title: 'Objatie zozadu', description: 'Polož hlavu na jej rameno.', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
