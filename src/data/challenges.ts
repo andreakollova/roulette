@@ -53,18 +53,6 @@ export const defaultChallenges: Challenge[] = [
   { id: 'p7', categoryId: 'positions', title: 'Objímte sa v stoji na jednu pieseň', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'p8', categoryId: 'positions', title: 'Držanie sa za ruky a spoločné dýchanie', description: 'Synchronizujte dych na 1 minútu.', duration: 60, modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
 
-  // SECRETS & DESIRES
-  { id: 's1', categoryId: 'secrets', title: 'Prezraď svoje romantické želanie', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's2', categoryId: 'secrets', title: 'Ktorá naša spoločná spomienka je tvoja najobľúbenejšia?', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's3', categoryId: 'secrets', title: 'Čo by si so mnou chcela zažiť?', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's4', categoryId: 'secrets', title: 'Opíš naše ideálne rande', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's5', categoryId: 'secrets', title: 'Povedz mi niečo, čo ti ešte nikdy nenapadlo povedať', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's6', categoryId: 'secrets', title: 'Kedy si si uvedomila, že ma miluješ?', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's7', categoryId: 'secrets', title: 'Čo ťa na mne najviac prekvapilo?', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's8', categoryId: 'secrets', title: 'Aký je tvoj tajný sen pre nás dve?', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 's9', categoryId: 'secrets', title: 'Čo by si chcela, aby som robila častejšie?', modes: ['little-trouble', 'after-dark', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 's10', categoryId: 'secrets', title: 'Kde by si chcela so mnou cestovať?', modes: allModes, enabled: true, custom: false, favourite: false },
-
   // WILDCARD
   { id: 'w1', categoryId: 'wildcard', title: 'Vyber si ľubovoľnú kategóriu', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w2', categoryId: 'wildcard', title: 'Vymysli vlastnú výzvu', modes: allModes, enabled: true, custom: false, favourite: false },
@@ -73,13 +61,4 @@ export const defaultChallenges: Challenge[] = [
   { id: 'w5', categoryId: 'wildcard', title: 'Roztoč ruletu ešte raz', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w6', categoryId: 'wildcard', title: 'Obe si splňte tú istú výzvu', modes: ['little-trouble', 'surprise-me'], enabled: true, custom: false, favourite: false },
 
-  // CHRISTMAS SPECIALS
-  { id: 'c1', categoryId: 'christmas', title: 'Vianočné objatie pod stromčekom', description: 'Ak máte stromček, túľte sa pri ňom.', duration: 120, modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'c2', categoryId: 'christmas', title: 'Spievajte si spolu koledy', description: 'Tichá noc alebo vaša obľúbená.', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'c3', categoryId: 'christmas', title: 'Povedz jej, prečo sú Vianoce s ňou krajšie', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'c4', categoryId: 'christmas', title: 'Pripravte si spolu horúce kakao', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'c5', categoryId: 'christmas', title: 'Vianočné želanie - povedz jej, čo si želáš pre budúci rok', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'c6', categoryId: 'christmas', title: 'Bozk pod imelom', description: 'Aj imaginárne imelo sa počíta.', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'c7', categoryId: 'christmas', title: 'Zabaľte sa do deky a pozerajte sa na svetielka', duration: 300, modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'c8', categoryId: 'christmas', title: 'Napíšte si navzájom vianočné priáničky', modes: allModes, enabled: true, custom: false, favourite: false },
 ];

@@ -20,7 +20,7 @@ export const gameModes: GameModeInfo[] = [
     bgColor: '#FAF7F1',
     accentColor: '#123B28',
     icon: 'heart',
-    defaultCategories: ['kisses', 'touch-massage', 'positions', 'secrets', 'christmas'],
+    defaultCategories: ['kisses', 'touch-massage', 'positions', 'wildcard'],
   },
   {
     id: 'little-trouble',
@@ -30,7 +30,7 @@ export const gameModes: GameModeInfo[] = [
     bgColor: '#F8E9E7',
     accentColor: '#B51D28',
     icon: 'ribbon',
-    defaultCategories: ['kisses', 'dares', 'wildcard', 'secrets', 'christmas'],
+    defaultCategories: ['kisses', 'dares', 'wildcard'],
   },
   {
     id: 'after-dark',
@@ -40,7 +40,7 @@ export const gameModes: GameModeInfo[] = [
     bgColor: '#09291B',
     accentColor: '#FAF7F1',
     icon: 'moon',
-    defaultCategories: ['kisses', 'touch-massage', 'dares', 'positions', 'secrets', 'wildcard'],
+    defaultCategories: ['kisses', 'touch-massage', 'dares', 'positions', 'wildcard'],
   },
   {
     id: 'surprise-me',
@@ -50,6 +50,6 @@ export const gameModes: GameModeInfo[] = [
     bgColor: '#FFFFFF',
     accentColor: '#C5A46D',
     icon: 'gift',
-    defaultCategories: ['kisses', 'touch-massage', 'dares', 'positions', 'secrets', 'wildcard', 'christmas'],
+    defaultCategories: ['kisses', 'touch-massage', 'dares', 'positions', 'wildcard'],
   },
 ];
