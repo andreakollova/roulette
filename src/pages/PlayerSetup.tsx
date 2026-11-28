@@ -51,10 +51,10 @@ export function PlayerSetup({ onContinue, onBack, initialPlayers }: PlayerSetupP
         >
           {/* Title */}
           <h1 className="font-serif text-[28px] font-semibold text-center mb-2" style={{ color: '#172B20' }}>
-            Kto sa hra?
+            Kto sa hrá?
           </h1>
           <p className="text-[13px] text-center mb-10" style={{ color: '#999D96' }}>
-            Staci zadal mena.
+            Stačí zadať mená.
           </p>
 
           {/* Player A */}
@@ -64,7 +64,7 @@ export function PlayerSetup({ onContinue, onBack, initialPlayers }: PlayerSetupP
                 <span className="text-[13px] font-semibold text-white">A</span>
               </div>
               <span className="text-[12px] font-medium uppercase" style={{ color: '#999D96', letterSpacing: '1.5px' }}>
-                Hracka 1
+                Hráčka 1
               </span>
             </div>
             <input
@@ -88,7 +88,7 @@ export function PlayerSetup({ onContinue, onBack, initialPlayers }: PlayerSetupP
                 <span className="text-[13px] font-semibold text-white">N</span>
               </div>
               <span className="text-[12px] font-medium uppercase" style={{ color: '#999D96', letterSpacing: '1.5px' }}>
-                Hracka 2
+                Hráčka 2
               </span>
             </div>
             <input
@@ -107,7 +107,7 @@ export function PlayerSetup({ onContinue, onBack, initialPlayers }: PlayerSetupP
 
           {/* Info */}
           <p className="text-[11px] text-center mb-6" style={{ color: '#C5A46D' }}>
-            Kto zacina? Rozhodne nahoda &#9825;
+            Kto začína? Rozhodne náhoda &#9825;
           </p>
 
           <Button
@@ -116,7 +116,7 @@ export function PlayerSetup({ onContinue, onBack, initialPlayers }: PlayerSetupP
             disabled={!canContinue}
             className="w-full"
           >
-            Pokracovat
+            Pokračovať
           </Button>
         </motion.div>
       </div>

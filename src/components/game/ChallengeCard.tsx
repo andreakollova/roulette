@@ -38,7 +38,7 @@ export function ChallengeCard({
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-4">
         <span className="text-[10px] font-medium uppercase" style={{ color: category?.color || '#999D96', letterSpacing: '2px' }}>
-          {category?.name || 'Vyzva'}
+          {category?.name || 'Výzva'}
         </span>
         <button onClick={onToggleFavourite} className="p-1 cursor-pointer">
           <Heart size={16} strokeWidth={1.5} color="#B51D28" fill={isFavourite ? '#B51D28' : 'none'} />
@@ -63,7 +63,7 @@ export function ChallengeCard({
             </span>
             {onStartTimer && (
               <button onClick={onStartTimer} className="ml-1 text-[11px] font-medium cursor-pointer underline" style={{ color: '#123B28', textUnderlineOffset: '2px' }}>
-                Spustit
+                Spustiť
               </button>
             )}
           </div>
@@ -72,13 +72,13 @@ export function ChallengeCard({
 
       {/* Consent */}
       <p className="text-[10px] text-center italic px-6 pb-4" style={{ color: '#C5C0B8' }}>
-        Len ak je vam to obom prijemne.
+        Len ak je vám to obom príjemné.
       </p>
 
       {/* Actions */}
       <div className="px-5 pb-5 flex flex-col gap-2">
         <Button variant="romantic" onClick={onComplete} className="w-full">
-          Splnene &#9825;
+          Splnené &#9825;
         </Button>
         <div className="flex gap-2">
           <button
@@ -87,7 +87,7 @@ export function ChallengeCard({
             style={{ border: '1px solid #EDEBE6', color: '#777D73' }}
           >
             <RefreshCw size={14} strokeWidth={1.5} />
-            <span className="text-[13px]">Vymenit</span>
+            <span className="text-[13px]">Vymeniť</span>
           </button>
           <button
             onClick={onSkip}
@@ -95,7 +95,7 @@ export function ChallengeCard({
             style={{ color: '#B5B0A8' }}
           >
             <SkipForward size={14} strokeWidth={1.5} />
-            <span className="text-[13px]">Preskocit</span>
+            <span className="text-[13px]">Preskočiť</span>
           </button>
         </div>
       </div>

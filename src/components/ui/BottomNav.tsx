@@ -8,9 +8,9 @@ interface BottomNavProps {
 
 const items: { page: Page; label: string; icon: typeof Home }[] = [
   { page: 'home', label: 'Domov', icon: Home },
-  { page: 'play', label: 'Hrat', icon: Disc },
-  { page: 'cards', label: 'Karticky', icon: BookOpen },
-  { page: 'favourites', label: 'Oblubene', icon: Heart },
+  { page: 'play', label: 'Hrať', icon: Disc },
+  { page: 'cards', label: 'Kartičky', icon: BookOpen },
+  { page: 'favourites', label: 'Obľúbené', icon: Heart },
   { page: 'settings', label: 'Viac', icon: MoreHorizontal },
 ];
 

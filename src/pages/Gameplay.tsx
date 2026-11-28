@@ -96,7 +96,7 @@ export function Gameplay({
       {/* Player indicator */}
       <div className="text-center px-6 pb-3">
         <p className="font-serif text-[18px] font-semibold" style={{ color: '#172B20' }}>
-          {currentPlayer.name}, si na rade
+          {currentPlayer.name}, si na rade &#9825;
         </p>
       </div>
 
@@ -175,14 +175,14 @@ export function Gameplay({
                   disabled={isSpinning}
                   className="w-full"
                 >
-                  {isSpinning ? 'Toci sa...' : 'Roztocit'}
+                  {isSpinning ? 'Točí sa...' : 'Roztočiť'}
                 </Button>
                 <button
                   onClick={onChangeCategories}
                   className="text-[11px] cursor-pointer"
                   style={{ color: '#B5B0A8' }}
                 >
-                  Zmenit kategorie
+                  Zmeniť kategórie
                 </button>
               </div>
             </motion.div>

@@ -45,10 +45,10 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
 
       <div className="flex-1 flex flex-col px-6 pt-4 pb-8">
         <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
-          Co chcete hrat?
+          Čo chcete hrať?
         </h1>
         <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
-          Vyber kategorie. Aspon jedna musi byt zapnuta.
+          Vyber kategórie. Aspoň jedna musí byť zapnutá.
         </p>
 
         <div className="flex flex-col gap-2 max-w-[360px] mx-auto w-full mb-8">
@@ -95,7 +95,7 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
             onClick={() => onConfirm(Array.from(selected))}
             className="w-full"
           >
-            Zacat hru
+            Začať hru
           </Button>
         </div>
       </div>

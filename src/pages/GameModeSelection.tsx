@@ -32,10 +32,10 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
 
       <div className="flex-1 flex flex-col px-6 pt-4 pb-8">
         <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
-          Aka bude nalada?
+          Aká bude nálada?
         </h1>
         <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
-          Vyber si mod pre vas vecer.
+          Vyber si mód pre váš večer.
         </p>
 
         <div className="flex flex-col gap-3 max-w-[360px] mx-auto w-full">
