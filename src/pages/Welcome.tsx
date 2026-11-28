@@ -23,8 +23,8 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
 
         {/* Edition */}
         <p
-          className="text-[8px] font-medium uppercase mb-14"
-          style={{ color: '#C5A46D', letterSpacing: '4px' }}
+          className="text-[8px] font-medium uppercase"
+          style={{ color: '#C5A46D', letterSpacing: '4px', marginBottom: '48px' }}
         >
           Christmas Edition
         </p>
