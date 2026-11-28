@@ -23,7 +23,7 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
 
         {/* Edition */}
         <p
-          className="text-[8px] font-medium uppercase mb-12"
+          className="text-[8px] font-medium uppercase mb-14"
           style={{ color: '#C5A46D', letterSpacing: '4px' }}
         >
           Christmas Edition
@@ -41,7 +41,7 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
         >
           &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
         </p>
-        <p className="text-[12px] text-center mb-12" style={{ color: '#999D96' }}>
+        <p className="text-[12px] text-center mb-14" style={{ color: '#999D96' }}>
           A little game. Just for the two of us.
         </p>
 
