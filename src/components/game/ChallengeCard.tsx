@@ -57,9 +57,11 @@ export function ChallengeCard({
             />
           </div>
         )}
-        <h2 className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#172B20' }}>
-          {challenge.title}
-        </h2>
+        {challenge.title && (
+          <h2 className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#172B20' }}>
+            {challenge.title}
+          </h2>
+        )}
         {challenge.description && (
           <p className="text-[13px] mt-3 leading-relaxed" style={{ color: '#999D96' }}>
             {challenge.description}
