@@ -177,7 +177,7 @@ export function Gameplay({
                 reducedMotion={settings.reducedMotion}
               />
 
-              <div className="mt-8 w-full max-w-[280px] flex flex-col items-center gap-4">
+              <div style={{ marginTop: '32px' }} className="w-full max-w-[280px] flex flex-col items-center gap-4">
                 <Button
                   variant="romantic"
                   onClick={handleSpin}

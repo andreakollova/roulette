@@ -77,7 +77,7 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
       </div>
 
       {/* Button at bottom */}
-      <div className="mt-auto pb-10">
+      <div style={{ marginTop: 'auto', paddingTop: '32px', paddingBottom: '40px' }}>
         <Button variant="primary" onClick={() => onConfirm(Array.from(selected))} className="w-full">
           Začať hru
         </Button>
