@@ -1,7 +1,4 @@
 import { motion } from 'framer-motion';
-import { Logo } from '../components/branding/Logo';
-import { DecorativeDivider } from '../components/branding/DecorativeDivider';
-import { Signature } from '../components/branding/Signature';
 import { ChristmasTrees } from '../components/branding/ChristmasTree';
 import { Button } from '../components/ui/Button';
 
@@ -16,157 +13,171 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-dvh flex flex-col items-center justify-center px-5 py-10"
-      style={{ background: '#FFFFFF' }}
+      className="min-h-dvh flex flex-col"
+      style={{ background: '#FEFDFB' }}
     >
-      <div className="w-full max-w-[380px] flex flex-col items-center">
-        {/* Top label */}
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.4 }}
-          className="flex items-center justify-between w-full mb-5"
-        >
-          <span
-            className="text-[10px] font-semibold tracking-label uppercase"
-            style={{ color: '#777D73' }}
-          >
-            ADVENT '26
-          </span>
-          <span
-            className="text-[10px] font-semibold tracking-label uppercase"
-            style={{ color: '#777D73' }}
-          >
-            KUPON N&#186; 025
-          </span>
-        </motion.div>
+      {/* Top bar */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.1 }}
+        className="flex items-center justify-between px-6 pt-4"
+      >
+        <span className="text-[9px] font-medium uppercase" style={{ color: '#B5B0A8', letterSpacing: '2px' }}>
+          Advent '26
+        </span>
+        <span className="text-[9px] font-medium uppercase" style={{ color: '#B5B0A8', letterSpacing: '2px' }}>
+          N&#186; 025
+        </span>
+      </motion.div>
 
-        <DecorativeDivider />
-
+      {/* Main content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-8">
         {/* Logo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.25, duration: 0.5 }}
-          className="my-5"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="mb-3"
         >
-          <Logo size="large" />
+          <img src="/images/logo.png" alt="Sexy Roulette" className="w-[240px]" style={{ objectFit: 'contain' }} />
         </motion.div>
 
-        {/* Edition label */}
+        {/* Edition */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="text-[10px] font-semibold tracking-label uppercase mb-6"
-          style={{ color: '#C5A46D', letterSpacing: '3px' }}
+          className="text-[9px] font-medium uppercase mb-8"
+          style={{ color: '#C5A46D', letterSpacing: '4px' }}
         >
-          CHRISTMAS EDITION
+          Christmas Edition
         </motion.p>
 
-        {/* Kiss */}
+        {/* Decorative roulette preview */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.7 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5, duration: 0.4 }}
-          className="mb-5"
+          transition={{ delay: 0.5, duration: 0.5 }}
+          className="mb-8"
         >
-          <img src="/images/kiss.png" alt="" className="w-14 h-auto opacity-75" />
+          <MiniRoulette />
         </motion.div>
 
-        {/* Christmas trees */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="mb-7"
-        >
-          <ChristmasTrees count={3} size={42} />
-        </motion.div>
-
-        {/* Personal message */}
-        <motion.div
+        {/* Quote */}
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="text-center mb-8"
+          className="font-serif text-[16px] italic text-center leading-relaxed mb-1"
+          style={{ color: '#172B20' }}
         >
-          <p
-            className="font-serif text-[17px] italic leading-relaxed mb-3"
-            style={{ color: '#172B20' }}
-          >
-            &bdquo;Dnes nechame trochu rozhodovat nahodu.&ldquo;
-          </p>
-          <p className="text-[13px] leading-relaxed" style={{ color: '#777D73' }}>
-            A little game.
-            <br />
-            Just for the two of us.
-          </p>
-        </motion.div>
+          &bdquo;Dnes nechame trochu rozhodovat nahodu.&ldquo;
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="text-[12px] text-center mb-10"
+          style={{ color: '#999D96' }}
+        >
+          A little game. Just for the two of us.
+        </motion.p>
 
-        {/* Buttons */}
+        {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85 }}
-          className="w-full flex flex-col gap-3 mb-6"
+          transition={{ delay: 0.9 }}
+          className="w-full max-w-[280px] flex flex-col items-center gap-4"
         >
           <Button variant="primary" onClick={onStart} className="w-full">
             Podme sa hrat
           </Button>
-          <Button variant="text" onClick={onHowToPlay}>
-            Ako sa hra
-          </Button>
-        </motion.div>
-
-        {/* Invite */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.95 }}
-          className="w-full mb-4"
-        >
           <button
-            onClick={() => {
-              const text = 'Ahoj lasko, mam na teba chut... Pripravila som pre nas malu hru plnu rozkosse. Termin si vyberas ty. \u2661';
-              if (navigator.share) {
-                navigator.share({ text }).catch(() => {});
-              } else {
-                navigator.clipboard?.writeText(text).then(() => {
-                  alert('Sprava skopirnovana!');
-                }).catch(() => {});
-              }
-            }}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border cursor-pointer transition-colors active:bg-[#FAF7F1]"
-            style={{ borderColor: '#E5E0D7', background: '#FEFDFB' }}
+            onClick={onHowToPlay}
+            className="text-[12px] cursor-pointer"
+            style={{ color: '#999D96' }}
           >
-            <img src="/images/kiss.png" alt="" className="w-5 h-auto" />
-            <span className="text-[13px] font-medium" style={{ color: '#B51D28' }}>
-              Pozvi ju na hru
-            </span>
+            Ako sa hra?
           </button>
         </motion.div>
-
-        {/* Signature */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-        >
-          <Signature />
-        </motion.div>
-
-        {/* Bottom fine print */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1 }}
-          className="text-[9px] tracking-label uppercase mt-2"
-          style={{ color: '#B5B0A8' }}
-        >
-          PLATNOST, KYM TRVA SKRIATKYNINA MISIA
-        </motion.p>
       </div>
+
+      {/* Bottom */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.1 }}
+        className="flex flex-col items-center pb-8 pt-4"
+      >
+        <ChristmasTrees count={3} size={28} />
+        <p className="font-script text-[16px] mt-3" style={{ color: '#B51D28' }}>
+          S laskou, tvoja skriatkyna &#9825;
+        </p>
+      </motion.div>
     </motion.div>
+  );
+}
+
+/* Mini decorative roulette for homepage */
+function MiniRoulette() {
+  const SIZE = 160;
+  const CX = SIZE / 2;
+  const CY = SIZE / 2;
+  const R = SIZE / 2 - 6;
+  const segments = 6;
+  const anglePerSeg = 360 / segments;
+
+  const colors = ['#B51D28', '#FAF7F1', '#B51D28', '#FAF7F1', '#B51D28', '#FAF7F1'];
+
+  function segPath(i: number) {
+    const s = ((i * anglePerSeg - 90) * Math.PI) / 180;
+    const e = (((i + 1) * anglePerSeg - 90) * Math.PI) / 180;
+    const x1 = CX + R * Math.cos(s);
+    const y1 = CY + R * Math.sin(s);
+    const x2 = CX + R * Math.cos(e);
+    const y2 = CY + R * Math.sin(e);
+    return `M ${CX} ${CY} L ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2} Z`;
+  }
+
+  return (
+    <div className="relative">
+      {/* Pointer */}
+      <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10">
+        <svg width="14" height="18" viewBox="0 0 14 18">
+          <path d="M7 18L1 3C0.5 1.5 2 0 3.5 0H10.5C12 0 13.5 1.5 13 3L7 18Z" fill="#C5A46D" />
+        </svg>
+      </div>
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+      >
+        <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
+          <circle cx={CX} cy={CY} r={R + 3} fill="none" stroke="#123B28" strokeWidth="2" />
+          <circle cx={CX} cy={CY} r={R + 0.5} fill="none" stroke="#C5A46D" strokeWidth="0.5" opacity="0.4" />
+          {colors.map((c, i) => (
+            <g key={i}>
+              <path d={segPath(i)} fill={c} stroke={i % 2 === 0 ? '#8F1721' : '#E5E0D7'} strokeWidth="0.3" />
+              {/* Heart in segment */}
+              {(() => {
+                const mid = ((i * anglePerSeg + anglePerSeg / 2 - 90) * Math.PI) / 180;
+                const hx = CX + R * 0.55 * Math.cos(mid);
+                const hy = CY + R * 0.55 * Math.sin(mid);
+                return (
+                  <text x={hx} y={hy} textAnchor="middle" dominantBaseline="central" fontSize="10"
+                    fill={i % 2 === 0 ? '#FAF7F1' : '#B51D28'} opacity="0.5">
+                    &#9829;
+                  </text>
+                );
+              })()}
+            </g>
+          ))}
+          <circle cx={CX} cy={CY} r={22} fill="#FAF7F1" stroke="#C5A46D" strokeWidth="1" />
+          <circle cx={CX} cy={CY} r={18} fill="#FFFFFF" />
+          <text x={CX} y={CY + 1} textAnchor="middle" dominantBaseline="central" fontSize="14" fill="#B51D28">&#9829;</text>
+        </svg>
+      </motion.div>
+    </div>
   );
 }

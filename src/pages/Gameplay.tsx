@@ -7,7 +7,6 @@ import { ChallengeCard } from '../components/game/ChallengeCard';
 import { SpecialCardDisplay } from '../components/game/SpecialCardDisplay';
 import { ChallengeTimer } from '../components/game/ChallengeTimer';
 import { Button } from '../components/ui/Button';
-import { Logo } from '../components/branding/Logo';
 
 interface GameplayProps {
   session: GameSession;
@@ -70,7 +69,6 @@ export function Gameplay({
     }
   }, [spinResult, onReveal]);
 
-  // Determine which category the wheel should land on
   const targetCategoryId = spinResult
     ? (spinResult.categoryId === 'special'
       ? enabledCats[Math.floor(Math.random() * enabledCats.length)]?.id ?? null
@@ -78,37 +76,32 @@ export function Gameplay({
     : null;
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: '#FFFFFF' }}>
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 pt-3 pb-1">
-        <Logo size="small" />
+    <div className="min-h-dvh flex flex-col" style={{ background: '#FEFDFB' }}>
+      {/* Minimal header */}
+      <div className="flex items-center justify-between px-5 pt-4 pb-2">
+        <div>
+          <span className="text-[9px] font-medium uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
+            Kolo {String(session.round).padStart(2, '0')}
+          </span>
+        </div>
         <button
           onClick={onEnd}
-          className="p-2.5 rounded-full active:bg-black/5 cursor-pointer"
-          aria-label="Ukoncit hru"
+          className="p-2 -mr-2 cursor-pointer"
+          aria-label="Ukoncit"
         >
-          <X size={20} strokeWidth={1.5} color="#777D73" />
+          <X size={18} strokeWidth={1.5} color="#B5B0A8" />
         </button>
       </div>
 
-      {/* Round info */}
-      <div className="text-center px-5 pb-1">
-        <div className="flex items-center justify-center gap-3">
-          <span className="text-[9px] font-semibold tracking-label uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
-            CHRISTMAS EDITION
-          </span>
-          <span className="text-[9px]" style={{ color: '#E5E0D7' }}>|</span>
-          <span className="text-[9px] font-medium tracking-label uppercase" style={{ color: '#777D73', letterSpacing: '2px' }}>
-            KOLO {String(session.round).padStart(2, '0')}
-          </span>
-        </div>
-        <p className="font-serif text-[19px] font-semibold mt-2" style={{ color: '#172B20' }}>
-          {currentPlayer.name}, si na rade.
+      {/* Player indicator */}
+      <div className="text-center px-6 pb-3">
+        <p className="font-serif text-[18px] font-semibold" style={{ color: '#172B20' }}>
+          {currentPlayer.name}, si na rade
         </p>
       </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-5 py-4">
+      <div className="flex-1 flex flex-col items-center justify-center px-5">
         <AnimatePresence mode="wait">
           {showTimer && session.currentChallenge?.duration ? (
             <motion.div
@@ -116,7 +109,7 @@ export function Gameplay({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="w-full max-w-[380px]"
+              className="w-full max-w-[340px]"
             >
               <ChallengeTimer
                 duration={session.currentChallenge.duration}
@@ -127,10 +120,10 @@ export function Gameplay({
           ) : isRevealed && session.currentChallenge ? (
             <motion.div
               key="challenge"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="w-full max-w-[380px]"
+              className="w-full max-w-[340px]"
             >
               <ChallengeCard
                 challenge={session.currentChallenge}
@@ -148,10 +141,10 @@ export function Gameplay({
           ) : isRevealed && session.currentSpecialCard ? (
             <motion.div
               key="special"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="w-full max-w-[380px]"
+              className="w-full max-w-[340px]"
             >
               <SpecialCardDisplay
                 card={session.currentSpecialCard}
@@ -175,18 +168,22 @@ export function Gameplay({
                 reducedMotion={settings.reducedMotion}
               />
 
-              <div className="mt-6 w-full max-w-[310px] flex flex-col items-center gap-3">
+              <div className="mt-8 w-full max-w-[280px] flex flex-col items-center gap-4">
                 <Button
-                  variant="primary"
+                  variant="romantic"
                   onClick={handleSpin}
                   disabled={isSpinning}
                   className="w-full"
                 >
-                  {isSpinning ? 'Ruleta sa toci...' : 'Roztocit ruletu'}
+                  {isSpinning ? 'Toci sa...' : 'Roztocit'}
                 </Button>
-                <Button variant="text" onClick={onChangeCategories}>
+                <button
+                  onClick={onChangeCategories}
+                  className="text-[11px] cursor-pointer"
+                  style={{ color: '#B5B0A8' }}
+                >
                   Zmenit kategorie
-                </Button>
+                </button>
               </div>
             </motion.div>
           )}

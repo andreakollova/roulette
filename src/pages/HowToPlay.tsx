@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
-import { DecorativeDivider } from '../components/branding/DecorativeDivider';
 import { ChristmasTree } from '../components/branding/ChristmasTree';
 
 interface HowToPlayProps {
@@ -8,112 +7,77 @@ interface HowToPlayProps {
 }
 
 const steps = [
-  { num: '01', title: 'Zadajte vase mena', desc: 'Kazda hracka zada svoje meno alebo prezyvku.' },
-  { num: '02', title: 'Vyberte si mod', desc: 'Sweet & Soft, A Little Trouble, After Dark alebo Surprise Me.' },
-  { num: '03', title: 'Zapnite kategorie', desc: 'Vyberte si z bozkov, masazi, vyziev, tajomstiev a dalsich.' },
-  { num: '04', title: 'Roztocte ruletu', desc: 'Nahoda vyberie kategoriu a vyzvu len pre vas.' },
-  { num: '05', title: 'Uzite si to', desc: 'Splnte vyzvu, vymente ju alebo preskocte. Ziadne pravidla, ziadny tlak.' },
+  { title: 'Zadaj mena', desc: 'Stacia krstne mena alebo prezyvky.' },
+  { title: 'Vyber mod', desc: 'Od nezneho po odvazny - rozhodujete vy.' },
+  { title: 'Zapni kategorie', desc: 'Bozky, masaze, vyzvy, tajomstva...' },
+  { title: 'Roztoc ruletu', desc: 'Nahoda vyberie vyzvu len pre vas.' },
+  { title: 'Uzite si to', desc: 'Splnte, vymente alebo preskocte. Ziadny tlak.' },
 ];
 
 export function HowToPlay({ onBack }: HowToPlayProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="min-h-dvh px-6 py-8"
-      style={{ background: '#FFFFFF' }}
+      className="min-h-dvh flex flex-col"
+      style={{ background: '#FEFDFB' }}
     >
-      <div className="max-w-[400px] mx-auto">
-        <button onClick={onBack} className="mb-6 p-2 -ml-2 cursor-pointer">
-          <ArrowLeft size={22} strokeWidth={1.5} color="#172B20" />
+      <div className="px-5 pt-4">
+        <button onClick={onBack} className="p-2 -ml-2 cursor-pointer">
+          <ArrowLeft size={20} strokeWidth={1.5} color="#172B20" />
         </button>
+      </div>
 
-        <h1
-          className="font-serif text-[36px] font-semibold mb-2"
-          style={{ color: '#172B20' }}
-        >
-          Ako sa hra
+      <div className="flex-1 flex flex-col items-center px-8 pt-4 pb-8">
+        <h1 className="font-serif text-[28px] font-semibold text-center mb-8" style={{ color: '#172B20' }}>
+          Ako sa hra?
         </h1>
-        <p className="text-[14px] mb-6" style={{ color: '#777D73' }}>
-          Jednoduche pravidla pre vas spolocny vecer.
-        </p>
 
-        <DecorativeDivider />
-
-        <div className="mt-6 flex flex-col gap-6">
+        <div className="w-full max-w-[320px] flex flex-col gap-5 mb-10">
           {steps.map((step, i) => (
             <motion.div
-              key={step.num}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
+              key={i}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.08 }}
               className="flex gap-4"
             >
-              <span
-                className="text-[12px] font-semibold tracking-label mt-1 shrink-0"
-                style={{ color: '#C5A46D' }}
+              <div
+                className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-semibold"
+                style={{ background: '#123B28', color: '#FFFFFF' }}
               >
-                {step.num}
-              </span>
+                {i + 1}
+              </div>
               <div>
-                <h3
-                  className="font-serif text-[18px] font-semibold mb-1"
-                  style={{ color: '#172B20' }}
-                >
-                  {step.title}
-                </h3>
-                <p className="text-[14px] leading-relaxed" style={{ color: '#777D73' }}>
-                  {step.desc}
-                </p>
+                <h3 className="text-[15px] font-semibold" style={{ color: '#172B20' }}>{step.title}</h3>
+                <p className="text-[13px] mt-0.5 leading-relaxed" style={{ color: '#999D96' }}>{step.desc}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-10 mb-6">
-          <DecorativeDivider />
-        </div>
+        <ChristmasTree index={5} size={40} />
+        <p className="font-serif text-[14px] italic mt-4 text-center" style={{ color: '#B5B0A8' }}>
+          &bdquo;Ziadne body. Ziadne prehry. Len my dve.&ldquo;
+        </p>
 
-        <div className="text-center">
-          <div className="flex justify-center mb-3">
-            <ChristmasTree index={5} size={48} />
-          </div>
-          <p
-            className="font-serif text-[16px] italic"
-            style={{ color: '#777D73' }}
-          >
-            &bdquo;Ziadne body. Ziadne prehry. Len my dve.&ldquo;
-          </p>
-        </div>
-
-        {/* Invite feature */}
-        <div className="mt-8 rounded-xl border p-5 text-center" style={{ borderColor: '#E5E0D7', background: '#FAF7F1' }}>
-          <img src="/images/kiss.png" alt="" className="w-10 h-auto mx-auto mb-3 opacity-70" />
-          <h3 className="font-serif text-[18px] font-semibold mb-2" style={{ color: '#172B20' }}>
-            Pozvi ju na hru
-          </h3>
-          <p className="text-[13px] mb-4" style={{ color: '#777D73' }}>
-            Posli jej spravu a pozvi ju na vas spolocny vecer.
-          </p>
-          <button
-            onClick={() => {
-              const text = 'Ahoj lasko, mam na teba chut... Pripravila som pre nas malu hru. Prijdes si zahrat? \u2661';
-              if (navigator.share) {
-                navigator.share({ text }).catch(() => {});
-              } else {
-                // Fallback: copy to clipboard
-                navigator.clipboard.writeText(text).then(() => {
-                  alert('Sprava skopirnovana do schranky!');
-                }).catch(() => {});
-              }
-            }}
-            className="inline-flex items-center gap-2 h-11 px-6 rounded-lg text-[14px] font-medium cursor-pointer transition-colors"
-            style={{ background: '#B51D28', color: 'white' }}
-          >
-            Poslat pozvanie &#9825;
-          </button>
-        </div>
+        {/* Invite */}
+        <button
+          onClick={() => {
+            const text = 'Ahoj lasko, mam na teba chut... Pripravila som pre nas malu hru plnu rozkosse. Termin si vyberas ty. \u2661';
+            if (navigator.share) {
+              navigator.share({ text }).catch(() => {});
+            } else {
+              navigator.clipboard?.writeText(text).then(() => alert('Skopirnovane!')).catch(() => {});
+            }
+          }}
+          className="mt-8 flex items-center gap-2 px-6 py-3 rounded-xl cursor-pointer transition-all active:scale-[0.98]"
+          style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}
+        >
+          <img src="/images/kiss.png" alt="" className="w-5 h-auto" />
+          <span className="text-[13px] font-medium" style={{ color: '#B51D28' }}>Pozvi ju na hru</span>
+        </button>
       </div>
     </motion.div>
   );

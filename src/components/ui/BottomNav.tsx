@@ -1,4 +1,4 @@
-import { Home, Disc, BookOpen, Heart, Settings } from 'lucide-react';
+import { Home, Disc, BookOpen, Heart, MoreHorizontal } from 'lucide-react';
 import { Page } from '../../types/game';
 
 interface BottomNavProps {
@@ -11,7 +11,7 @@ const items: { page: Page; label: string; icon: typeof Home }[] = [
   { page: 'play', label: 'Hrat', icon: Disc },
   { page: 'cards', label: 'Karticky', icon: BookOpen },
   { page: 'favourites', label: 'Oblubene', icon: Heart },
-  { page: 'settings', label: 'Viac', icon: Settings },
+  { page: 'settings', label: 'Viac', icon: MoreHorizontal },
 ];
 
 export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
@@ -19,31 +19,31 @@ export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
     <nav
       className="fixed bottom-0 left-0 right-0 z-40"
       style={{
-        background: 'rgba(255,255,255,0.92)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        borderTop: '1px solid #E5E0D7',
-        paddingBottom: 'env(safe-area-inset-bottom, 6px)',
+        background: 'rgba(254,253,251,0.88)',
+        backdropFilter: 'blur(24px)',
+        WebkitBackdropFilter: 'blur(24px)',
+        borderTop: '0.5px solid rgba(0,0,0,0.06)',
+        paddingBottom: 'env(safe-area-inset-bottom, 4px)',
       }}
     >
-      <div className="flex items-center justify-around max-w-[480px] mx-auto h-[52px]">
+      <div className="flex items-center justify-around max-w-[420px] mx-auto h-[50px]">
         {items.map(({ page, label, icon: Icon }) => {
           const active = currentPage === page;
           return (
             <button
               key={page}
               onClick={() => onNavigate(page)}
-              className="flex flex-col items-center gap-[2px] px-4 py-1 cursor-pointer min-w-[56px]"
+              className="flex flex-col items-center gap-[1px] px-4 py-1 cursor-pointer"
             >
               <Icon
-                size={21}
+                size={20}
                 strokeWidth={active ? 2 : 1.5}
-                color={active ? '#123B28' : '#999D96'}
+                color={active ? '#123B28' : '#B5B0A8'}
               />
               <span
                 className="text-[9px]"
                 style={{
-                  color: active ? '#123B28' : '#999D96',
+                  color: active ? '#123B28' : '#B5B0A8',
                   fontWeight: active ? 600 : 400,
                 }}
               >

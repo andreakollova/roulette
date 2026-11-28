@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Download, Upload, Trash2 } from 'lucide-react';
 import { GameSettings, Player } from '../types/game';
 import { Toggle } from '../components/ui/Toggle';
 import { Button } from '../components/ui/Button';
@@ -15,10 +13,8 @@ interface SettingsProps {
   players: Player[] | null;
 }
 
-export function Settings({ settings, onUpdate, onReset, players }: SettingsProps) {
+export function Settings({ settings, onUpdate, onReset }: SettingsProps) {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
-  const [showImport, setShowImport] = useState(false);
-  const [importJson, setImportJson] = useState('');
 
   const handleExport = () => {
     const data = exportData();
@@ -31,12 +27,6 @@ export function Settings({ settings, onUpdate, onReset, players }: SettingsProps
     URL.revokeObjectURL(url);
   };
 
-  const handleImport = () => {
-    if (importData(importJson)) {
-      window.location.reload();
-    }
-  };
-
   const handleReset = () => {
     onReset();
     clearAllStorage();
@@ -44,190 +34,76 @@ export function Settings({ settings, onUpdate, onReset, players }: SettingsProps
   };
 
   return (
-    <div className="px-6 py-8 pb-24">
-      <div className="max-w-[400px] mx-auto">
-        <h1
-          className="font-serif text-[32px] font-semibold mb-6"
-          style={{ color: '#172B20' }}
-        >
+    <div className="min-h-dvh px-6 pt-6 pb-24" style={{ background: '#FEFDFB' }}>
+      <div className="max-w-[360px] mx-auto">
+        <h1 className="font-serif text-[28px] font-semibold text-center mb-8" style={{ color: '#172B20' }}>
           Nastavenia
         </h1>
 
-        {/* Players */}
-        {players && (
-          <section className="mb-8">
-            <h2 className="text-[12px] font-semibold tracking-label uppercase mb-3" style={{ color: '#777D73' }}>
-              Hracky
-            </h2>
-            <div className="rounded-xl border p-4" style={{ borderColor: '#E5E0D7' }}>
-              {players.map((p, i) => (
-                <div key={p.id} className="flex items-center gap-3 py-2">
-                  <span className="text-[14px] font-medium" style={{ color: '#172B20' }}>
-                    Hracka {i + 1}:
-                  </span>
-                  <span className="text-[14px]" style={{ color: '#777D73' }}>
-                    {p.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* Gameplay */}
-        <section className="mb-8">
-          <h2 className="text-[12px] font-semibold tracking-label uppercase mb-3" style={{ color: '#777D73' }}>
-            Hra
-          </h2>
-          <div className="rounded-xl border p-4 space-y-1" style={{ borderColor: '#E5E0D7' }}>
-            <Toggle
-              label="Vianocne specialy"
-              checked={settings.enableSpecialCards}
-              onChange={(v) => onUpdate({ enableSpecialCards: v })}
-            />
-            <Toggle
-              label="Neopakovat karticky"
-              checked={settings.preventRepeats}
-              onChange={(v) => onUpdate({ preventRepeats: v })}
-            />
-            <Toggle
-              label="Automaticky striedat hracky"
-              checked={settings.autoAlternate}
-              onChange={(v) => onUpdate({ autoAlternate: v })}
-            />
-            <div className="flex items-center justify-between py-2">
-              <span className="text-[15px]" style={{ color: '#172B20' }}>
-                Pocet kol
-              </span>
-              <select
-                value={settings.maxRounds ?? 'unlimited'}
-                onChange={(e) =>
-                  onUpdate({
-                    maxRounds: e.target.value === 'unlimited' ? null : parseInt(e.target.value),
-                  })
-                }
-                className="h-9 px-3 rounded-lg border text-[14px] outline-none cursor-pointer"
-                style={{ borderColor: '#E5E0D7', color: '#172B20' }}
-              >
-                <option value="unlimited">Bez limitu</option>
-                <option value="5">5</option>
-                <option value="10">10</option>
-                <option value="15">15</option>
-                <option value="20">20</option>
-                <option value="30">30</option>
-              </select>
-            </div>
+        <Section title="Hra">
+          <Toggle label="Vianocne specialy" checked={settings.enableSpecialCards} onChange={(v) => onUpdate({ enableSpecialCards: v })} />
+          <Toggle label="Neopakovat karticky" checked={settings.preventRepeats} onChange={(v) => onUpdate({ preventRepeats: v })} />
+          <Toggle label="Striedat hracky" checked={settings.autoAlternate} onChange={(v) => onUpdate({ autoAlternate: v })} />
+          <div className="flex items-center justify-between py-2">
+            <span className="text-[14px]" style={{ color: '#172B20' }}>Pocet kol</span>
+            <select
+              value={settings.maxRounds ?? 'unlimited'}
+              onChange={(e) => onUpdate({ maxRounds: e.target.value === 'unlimited' ? null : parseInt(e.target.value) })}
+              className="h-8 px-3 rounded-lg text-[13px] outline-none cursor-pointer"
+              style={{ background: '#FAF9F7', border: '1px solid #EDEBE6', color: '#172B20' }}
+            >
+              <option value="unlimited">Bez limitu</option>
+              {[5, 10, 15, 20, 30].map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
           </div>
-        </section>
+        </Section>
 
         {/* Experience */}
-        <section className="mb-8">
-          <h2 className="text-[12px] font-semibold tracking-label uppercase mb-3" style={{ color: '#777D73' }}>
-            Zazitok
-          </h2>
-          <div className="rounded-xl border p-4 space-y-1" style={{ borderColor: '#E5E0D7' }}>
-            <Toggle
-              label="Zvuky"
-              checked={settings.soundEnabled}
-              onChange={(v) => onUpdate({ soundEnabled: v })}
-            />
-            <Toggle
-              label="Vibrovanie"
-              checked={settings.hapticsEnabled}
-              onChange={(v) => onUpdate({ hapticsEnabled: v })}
-            />
-            <Toggle
-              label="Menej animacii"
-              checked={settings.reducedMotion}
-              onChange={(v) => onUpdate({ reducedMotion: v })}
-            />
-          </div>
-        </section>
+        <Section title="Zazitok">
+          <Toggle label="Zvuky" checked={settings.soundEnabled} onChange={(v) => onUpdate({ soundEnabled: v })} />
+          <Toggle label="Vibrovanie" checked={settings.hapticsEnabled} onChange={(v) => onUpdate({ hapticsEnabled: v })} />
+          <Toggle label="Menej animacii" checked={settings.reducedMotion} onChange={(v) => onUpdate({ reducedMotion: v })} />
+        </Section>
 
-        {/* Privacy */}
-        <section className="mb-8">
-          <h2 className="text-[12px] font-semibold tracking-label uppercase mb-3" style={{ color: '#777D73' }}>
-            Sukromie
-          </h2>
-          <div className="flex flex-col gap-2">
-            <Button
-              variant="secondary"
-              onClick={handleExport}
-              className="w-full"
-              icon={<Download size={16} />}
-            >
-              Exportovat data
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setShowImport(true)}
-              className="w-full"
-              icon={<Upload size={16} />}
-            >
-              Importovat data
-            </Button>
-            <Button
-              variant="text"
-              onClick={() => setShowResetConfirm(true)}
-              className="w-full text-[#B51D28]"
-              icon={<Trash2 size={16} />}
-            >
-              Vymazat vsetky data
-            </Button>
-          </div>
-        </section>
+        {/* Data */}
+        <Section title="Data">
+          <button onClick={handleExport} className="w-full text-left py-2.5 text-[14px] cursor-pointer" style={{ color: '#172B20' }}>
+            Exportovat data
+          </button>
+          <button onClick={() => setShowResetConfirm(true)} className="w-full text-left py-2.5 text-[14px] cursor-pointer" style={{ color: '#B51D28' }}>
+            Vymazat vsetko
+          </button>
+        </Section>
 
         {/* About */}
-        <section className="text-center py-6">
-          <div className="flex justify-center mb-3">
-            <ChristmasTree index={3} size={36} />
-          </div>
-          <p className="font-script text-[28px]" style={{ color: '#123B28' }}>
-            Sexy Roulette
-          </p>
-          <p className="text-[11px] tracking-label uppercase mt-1" style={{ color: '#C5A46D' }}>
-            CHRISTMAS EDITION
-          </p>
-          <p className="text-[11px] tracking-label uppercase mt-1" style={{ color: '#777D73' }}>
-            ADVENT '26 - N&#186; 025
-          </p>
-          <p
-            className="font-serif text-[14px] italic mt-3"
-            style={{ color: '#777D73' }}
-          >
-            &bdquo;Vytvorene s laskou, len pre nas dve.&ldquo;
-          </p>
-        </section>
+        <div className="text-center pt-8">
+          <ChristmasTree index={7} size={32} />
+          <p className="font-script text-[20px] mt-3" style={{ color: '#123B28' }}>Sexy Roulette</p>
+          <p className="text-[9px] uppercase mt-1" style={{ color: '#C5A46D', letterSpacing: '3px' }}>Christmas Edition</p>
+          <p className="text-[11px] italic mt-2" style={{ color: '#B5B0A8' }}>Vytvorene s laskou, len pre nas dve.</p>
+        </div>
 
-        {/* Reset confirm */}
         <Modal open={showResetConfirm} onClose={() => setShowResetConfirm(false)} title="Vymazat data?">
-          <p className="text-[14px] mb-4" style={{ color: '#777D73' }}>
-            Tymto sa vymazu vsetky nase karticky, oblubene a nastavenia. Tuto akciu nie je mozne vratit spat.
+          <p className="text-[14px] mb-5" style={{ color: '#777D73' }}>
+            Tymto sa vymazu vsetky karticky, oblubene a nastavenia.
           </p>
           <div className="flex gap-3">
-            <Button variant="romantic" onClick={handleReset} className="flex-1">
-              Vymazat
-            </Button>
-            <Button variant="secondary" onClick={() => setShowResetConfirm(false)} className="flex-1">
-              Zrusit
-            </Button>
+            <Button variant="romantic" onClick={handleReset} className="flex-1">Vymazat</Button>
+            <Button variant="secondary" onClick={() => setShowResetConfirm(false)} className="flex-1">Zrusit</Button>
           </div>
         </Modal>
+      </div>
+    </div>
+  );
+}
 
-        {/* Import modal */}
-        <Modal open={showImport} onClose={() => setShowImport(false)} title="Importovat data">
-          <textarea
-            value={importJson}
-            onChange={(e) => setImportJson(e.target.value)}
-            placeholder="Vloz JSON data..."
-            rows={6}
-            className="w-full p-3 rounded-lg border text-[13px] outline-none resize-none mb-4"
-            style={{ borderColor: '#E5E0D7', color: '#172B20' }}
-          />
-          <Button variant="primary" onClick={handleImport} disabled={!importJson.trim()} className="w-full">
-            Importovat
-          </Button>
-        </Modal>
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mb-6">
+      <h2 className="text-[10px] font-medium uppercase mb-3" style={{ color: '#B5B0A8', letterSpacing: '2px' }}>{title}</h2>
+      <div className="rounded-xl p-4" style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}>
+        {children}
       </div>
     </div>
   );

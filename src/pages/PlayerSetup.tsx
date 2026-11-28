@@ -1,29 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
-import { Player, AvatarType } from '../types/game';
+import { Player } from '../types/game';
 import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
 import { generateId } from '../utils/random';
-import { ChristmasTree } from '../components/branding/ChristmasTree';
-
-const avatars: { type: AvatarType; label: string; emoji: string }[] = [
-  { type: 'heart', label: 'Srdce', emoji: '&#9825;' },
-  { type: 'star', label: 'Hviezda', emoji: '&#9734;' },
-  { type: 'tree', label: 'Stromcek', emoji: '&#9670;' },
-  { type: 'ribbon', label: 'Maslicka', emoji: '&#9733;' },
-  { type: 'snowflake', label: 'Snehova vlocka', emoji: '&#10052;' },
-  { type: 'mistletoe', label: 'Imelo', emoji: '&#10047;' },
-];
-
-const avatarSymbols: Record<AvatarType, string> = {
-  heart: '\u2661',
-  star: '\u2606',
-  tree: '\u25C6',
-  ribbon: '\u2605',
-  snowflake: '\u2744',
-  mistletoe: '\u2740',
-};
 
 interface PlayerSetupProps {
   onContinue: (players: Player[], startingPlayer: number) => void;
@@ -34,139 +14,111 @@ interface PlayerSetupProps {
 export function PlayerSetup({ onContinue, onBack, initialPlayers }: PlayerSetupProps) {
   const [name1, setName1] = useState(initialPlayers?.[0]?.name || '');
   const [name2, setName2] = useState(initialPlayers?.[1]?.name || '');
-  const [avatar1, setAvatar1] = useState<AvatarType>(initialPlayers?.[0]?.avatar || 'heart');
-  const [avatar2, setAvatar2] = useState<AvatarType>(initialPlayers?.[1]?.avatar || 'star');
-  const [startOption, setStartOption] = useState<'p1' | 'p2' | 'random'>('random');
 
   const canContinue = name1.trim().length > 0 && name2.trim().length > 0;
 
   const handleContinue = () => {
     const players: Player[] = [
-      { id: initialPlayers?.[0]?.id || generateId(), name: name1.trim(), avatar: avatar1 },
-      { id: initialPlayers?.[1]?.id || generateId(), name: name2.trim(), avatar: avatar2 },
+      { id: initialPlayers?.[0]?.id || generateId(), name: name1.trim(), avatar: 'heart' },
+      { id: initialPlayers?.[1]?.id || generateId(), name: name2.trim(), avatar: 'star' },
     ];
-    let starting = 0;
-    if (startOption === 'p2') starting = 1;
-    if (startOption === 'random') starting = Math.random() < 0.5 ? 0 : 1;
+    const starting = Math.random() < 0.5 ? 0 : 1;
     onContinue(players, starting);
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="min-h-dvh px-6 py-8"
-      style={{ background: '#FFFFFF' }}
+      className="min-h-dvh flex flex-col"
+      style={{ background: '#FEFDFB' }}
     >
-      <div className="max-w-[400px] mx-auto">
-        <button onClick={onBack} className="mb-6 p-2 -ml-2 cursor-pointer">
-          <ArrowLeft size={22} strokeWidth={1.5} color="#172B20" />
+      {/* Header */}
+      <div className="px-5 pt-4">
+        <button onClick={onBack} className="p-2 -ml-2 cursor-pointer">
+          <ArrowLeft size={20} strokeWidth={1.5} color="#172B20" />
         </button>
+      </div>
 
-        <h1
-          className="font-serif text-[36px] font-semibold mb-2"
-          style={{ color: '#172B20' }}
+      {/* Content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="w-full max-w-[320px]"
         >
-          Just the two of us
-        </h1>
-        <p className="text-[14px] mb-8" style={{ color: '#777D73' }}>
-          Zadajte vase mena alebo prezyvky.
-        </p>
-
-        {/* Player 1 */}
-        <div className="mb-6">
-          <Input
-            value={name1}
-            onChange={setName1}
-            label="Hracka 1"
-            placeholder="Meno alebo prezyvka"
-          />
-          <div className="flex gap-2 mt-3">
-            {avatars.map((a) => (
-              <button
-                key={a.type}
-                onClick={() => setAvatar1(a.type)}
-                className="w-10 h-10 rounded-lg border flex items-center justify-center text-lg cursor-pointer transition-colors"
-                style={{
-                  borderColor: avatar1 === a.type ? '#123B28' : '#E5E0D7',
-                  background: avatar1 === a.type ? '#123B28' : 'transparent',
-                  color: avatar1 === a.type ? 'white' : '#777D73',
-                }}
-                aria-label={a.label}
-              >
-                {avatarSymbols[a.type]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Player 2 */}
-        <div className="mb-8">
-          <Input
-            value={name2}
-            onChange={setName2}
-            label="Hracka 2"
-            placeholder="Meno alebo prezyvka"
-          />
-          <div className="flex gap-2 mt-3">
-            {avatars.map((a) => (
-              <button
-                key={a.type}
-                onClick={() => setAvatar2(a.type)}
-                className="w-10 h-10 rounded-lg border flex items-center justify-center text-lg cursor-pointer transition-colors"
-                style={{
-                  borderColor: avatar2 === a.type ? '#123B28' : '#E5E0D7',
-                  background: avatar2 === a.type ? '#123B28' : 'transparent',
-                  color: avatar2 === a.type ? 'white' : '#777D73',
-                }}
-                aria-label={a.label}
-              >
-                {avatarSymbols[a.type]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Starting player */}
-        <div className="mb-8">
-          <p className="text-xs font-medium tracking-label uppercase mb-3" style={{ color: '#777D73' }}>
-            Kto zacina?
+          {/* Title */}
+          <h1 className="font-serif text-[28px] font-semibold text-center mb-2" style={{ color: '#172B20' }}>
+            Kto sa hra?
+          </h1>
+          <p className="text-[13px] text-center mb-10" style={{ color: '#999D96' }}>
+            Staci zadal mena.
           </p>
-          <div className="flex gap-2">
-            {[
-              { key: 'p1' as const, label: name1 || 'Hracka 1' },
-              { key: 'p2' as const, label: name2 || 'Hracka 2' },
-              { key: 'random' as const, label: 'Nahodny vyber' },
-            ].map((opt) => (
-              <button
-                key={opt.key}
-                onClick={() => setStartOption(opt.key)}
-                className="flex-1 h-10 rounded-lg border text-[13px] font-medium cursor-pointer transition-colors"
-                style={{
-                  borderColor: startOption === opt.key ? '#123B28' : '#E5E0D7',
-                  background: startOption === opt.key ? '#123B28' : 'transparent',
-                  color: startOption === opt.key ? 'white' : '#172B20',
-                }}
-              >
-                {opt.label}
-              </button>
-            ))}
+
+          {/* Player A */}
+          <div className="mb-6">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#123B28' }}>
+                <span className="text-[13px] font-semibold text-white">A</span>
+              </div>
+              <span className="text-[12px] font-medium uppercase" style={{ color: '#999D96', letterSpacing: '1.5px' }}>
+                Hracka 1
+              </span>
+            </div>
+            <input
+              type="text"
+              value={name1}
+              onChange={(e) => setName1(e.target.value)}
+              placeholder="Meno"
+              className="w-full h-[48px] px-4 rounded-xl text-[15px] outline-none transition-all"
+              style={{
+                background: '#FFFFFF',
+                border: `1.5px solid ${name1 ? '#123B28' : '#E8E4DC'}`,
+                color: '#172B20',
+              }}
+            />
           </div>
-        </div>
 
-        <div className="flex justify-center mb-6">
-          <ChristmasTree index={4} size={48} />
-        </div>
+          {/* Player N */}
+          <div className="mb-10">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#B51D28' }}>
+                <span className="text-[13px] font-semibold text-white">N</span>
+              </div>
+              <span className="text-[12px] font-medium uppercase" style={{ color: '#999D96', letterSpacing: '1.5px' }}>
+                Hracka 2
+              </span>
+            </div>
+            <input
+              type="text"
+              value={name2}
+              onChange={(e) => setName2(e.target.value)}
+              placeholder="Meno"
+              className="w-full h-[48px] px-4 rounded-xl text-[15px] outline-none transition-all"
+              style={{
+                background: '#FFFFFF',
+                border: `1.5px solid ${name2 ? '#B51D28' : '#E8E4DC'}`,
+                color: '#172B20',
+              }}
+            />
+          </div>
 
-        <Button
-          variant="primary"
-          onClick={handleContinue}
-          disabled={!canContinue}
-          className="w-full"
-        >
-          Pokracovat
-        </Button>
+          {/* Info */}
+          <p className="text-[11px] text-center mb-6" style={{ color: '#C5A46D' }}>
+            Kto zacina? Rozhodne nahoda &#9825;
+          </p>
+
+          <Button
+            variant="primary"
+            onClick={handleContinue}
+            disabled={!canContinue}
+            className="w-full"
+          >
+            Pokracovat
+          </Button>
+        </motion.div>
       </div>
     </motion.div>
   );

@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { Heart, RefreshCw, SkipForward, Clock } from 'lucide-react';
 import { Challenge, Category } from '../../types/game';
 import { Button } from '../ui/Button';
-import { ChristmasTree } from '../branding/ChristmasTree';
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -25,102 +24,56 @@ export function ChallengeCard({
   isFavourite,
   onStartTimer,
 }: ChallengeCardProps) {
-  const treeIndex = Math.floor(Math.random() * 24) + 1;
-
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.94, y: 16 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="rounded-xl overflow-hidden"
-      style={{
-        background: '#FAF7F1',
-        border: '1.5px solid #E5E0D7',
-        boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
-      }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35 }}
+      className="rounded-2xl overflow-hidden"
+      style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}
     >
-      {/* Top decorative bar */}
-      <div
-        className="h-1.5"
-        style={{ background: category?.color || '#123B28' }}
-      />
+      {/* Color accent */}
+      <div className="h-[3px]" style={{ background: category?.color || '#123B28' }} />
 
-      {/* Category label + favourite */}
-      <div className="px-5 pt-4 pb-2 flex items-center justify-between">
-        <span
-          className="text-[10px] font-semibold tracking-label uppercase"
-          style={{ color: category?.color || '#777D73', letterSpacing: '2px' }}
-        >
+      {/* Header */}
+      <div className="flex items-center justify-between px-5 pt-4">
+        <span className="text-[10px] font-medium uppercase" style={{ color: category?.color || '#999D96', letterSpacing: '2px' }}>
           {category?.name || 'Vyzva'}
         </span>
-        <button
-          onClick={onToggleFavourite}
-          className="p-1.5 -mr-1 cursor-pointer"
-          aria-label={isFavourite ? 'Odstranit z oblubenych' : 'Pridat medzi oblubene'}
-        >
-          <Heart
-            size={18}
-            strokeWidth={1.5}
-            color="#B51D28"
-            fill={isFavourite ? '#B51D28' : 'none'}
-          />
+        <button onClick={onToggleFavourite} className="p-1 cursor-pointer">
+          <Heart size={16} strokeWidth={1.5} color="#B51D28" fill={isFavourite ? '#B51D28' : 'none'} />
         </button>
       </div>
 
-      {/* Divider */}
-      <div className="mx-5 flex items-center gap-2">
-        <div className="flex-1 h-px" style={{ background: '#E5E0D7' }} />
-        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-          <path d="M4 0L5 3L8 4L5 5L4 8L3 5L0 4L3 3Z" fill="#B51D28" opacity="0.4" />
-        </svg>
-        <div className="flex-1 h-px" style={{ background: '#E5E0D7' }} />
-      </div>
-
-      {/* Challenge content */}
-      <div className="px-6 py-7 text-center">
-        <h2
-          className="font-serif text-[26px] font-semibold leading-snug mb-3"
-          style={{ color: '#172B20' }}
-        >
+      {/* Content */}
+      <div className="px-6 py-8 text-center">
+        <h2 className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#172B20' }}>
           {challenge.title}
         </h2>
         {challenge.description && (
-          <p className="text-[14px] leading-relaxed" style={{ color: '#777D73' }}>
+          <p className="text-[13px] mt-3 leading-relaxed" style={{ color: '#999D96' }}>
             {challenge.description}
           </p>
         )}
         {challenge.duration && (
           <div className="flex items-center justify-center gap-2 mt-4">
-            <Clock size={15} strokeWidth={1.5} color="#777D73" />
-            <span className="text-[13px]" style={{ color: '#777D73' }}>
-              {challenge.duration >= 60
-                ? `${Math.floor(challenge.duration / 60)} min`
-                : `${challenge.duration} sek`}
+            <Clock size={14} strokeWidth={1.5} color="#B5B0A8" />
+            <span className="text-[12px]" style={{ color: '#B5B0A8' }}>
+              {challenge.duration >= 60 ? `${Math.floor(challenge.duration / 60)} min` : `${challenge.duration} sek`}
             </span>
             {onStartTimer && (
-              <button
-                onClick={onStartTimer}
-                className="ml-2 text-[12px] font-medium cursor-pointer"
-                style={{ color: '#123B28', textDecoration: 'underline', textUnderlineOffset: '2px' }}
-              >
-                Spustit casovac
+              <button onClick={onStartTimer} className="ml-1 text-[11px] font-medium cursor-pointer underline" style={{ color: '#123B28', textUnderlineOffset: '2px' }}>
+                Spustit
               </button>
             )}
           </div>
         )}
-
-        {/* Small tree decoration */}
-        <div className="flex justify-center mt-5">
-          <ChristmasTree index={treeIndex} size={32} />
-        </div>
       </div>
 
-      {/* Consent note */}
-      <div className="px-6 pb-3">
-        <p className="text-[11px] text-center italic" style={{ color: '#A6B39D' }}>
-          Len ak je vam to obom prijemne.
-        </p>
-      </div>
+      {/* Consent */}
+      <p className="text-[10px] text-center italic px-6 pb-4" style={{ color: '#C5C0B8' }}>
+        Len ak je vam to obom prijemne.
+      </p>
 
       {/* Actions */}
       <div className="px-5 pb-5 flex flex-col gap-2">
@@ -128,22 +81,22 @@ export function ChallengeCard({
           Splnene &#9825;
         </Button>
         <div className="flex gap-2">
-          <Button
-            variant="secondary"
+          <button
             onClick={onReplace}
-            className="flex-1"
-            icon={<RefreshCw size={15} strokeWidth={1.5} />}
+            className="flex-1 h-[44px] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all active:bg-[#F5F3EE]"
+            style={{ border: '1px solid #EDEBE6', color: '#777D73' }}
           >
-            Vymenit
-          </Button>
-          <Button
-            variant="text"
+            <RefreshCw size={14} strokeWidth={1.5} />
+            <span className="text-[13px]">Vymenit</span>
+          </button>
+          <button
             onClick={onSkip}
-            className="flex-1"
-            icon={<SkipForward size={15} strokeWidth={1.5} />}
+            className="flex-1 h-[44px] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+            style={{ color: '#B5B0A8' }}
           >
-            Preskocit
-          </Button>
+            <SkipForward size={14} strokeWidth={1.5} />
+            <span className="text-[13px]">Preskocit</span>
+          </button>
         </div>
       </div>
     </motion.div>

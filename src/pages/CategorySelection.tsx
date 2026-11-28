@@ -1,18 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Heart, Hand, Sparkles, Users, Mail, Gift, TreePine } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 import { Category, GameMode } from '../types/game';
 import { Button } from '../components/ui/Button';
-
-const catIcons: Record<string, typeof Heart> = {
-  lips: Heart,
-  'hand-heart': Hand,
-  sparkles: Sparkles,
-  hearts: Users,
-  mail: Mail,
-  gift: Gift,
-  'tree-pine': TreePine,
-};
 
 interface CategorySelectionProps {
   categories: Category[];
@@ -41,90 +31,73 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="min-h-dvh px-6 py-8"
-      style={{ background: '#FFFFFF' }}
+      className="min-h-dvh flex flex-col"
+      style={{ background: '#FEFDFB' }}
     >
-      <div className="max-w-[400px] mx-auto">
-        <button onClick={onBack} className="mb-6 p-2 -ml-2 cursor-pointer">
-          <ArrowLeft size={22} strokeWidth={1.5} color="#172B20" />
+      <div className="px-5 pt-4">
+        <button onClick={onBack} className="p-2 -ml-2 cursor-pointer">
+          <ArrowLeft size={20} strokeWidth={1.5} color="#172B20" />
         </button>
+      </div>
 
-        <h1
-          className="font-serif text-[32px] font-semibold mb-2"
-          style={{ color: '#172B20' }}
-        >
-          Vyber kategorie
+      <div className="flex-1 flex flex-col px-6 pt-4 pb-8">
+        <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
+          Co chcete hrat?
         </h1>
-        <p className="text-[14px] mb-6" style={{ color: '#777D73' }}>
-          Zapni tie, ktore sa vam pacia. Aspon jedna musi byt zapnuta.
+        <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
+          Vyber kategorie. Aspon jedna musi byt zapnuta.
         </p>
 
-        <div className="flex flex-col gap-3 mb-8">
-          {availableCategories.map((cat) => {
-            const Icon = catIcons[cat.icon] || Heart;
-            const isSelected = selected.has(cat.id);
-
+        <div className="flex flex-col gap-2 max-w-[360px] mx-auto w-full mb-8">
+          {availableCategories.map((cat, i) => {
+            const isOn = selected.has(cat.id);
             return (
-              <button
+              <motion.button
                 key={cat.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.04 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => toggle(cat.id)}
-                className="flex items-center gap-4 p-4 rounded-xl border transition-colors cursor-pointer text-left"
+                className="w-full flex items-center gap-4 p-4 rounded-xl cursor-pointer transition-all text-left"
                 style={{
-                  borderColor: isSelected ? cat.color : '#E5E0D7',
-                  background: isSelected ? `${cat.color}08` : '#FFFFFF',
+                  background: isOn ? '#FFFFFF' : '#FAFAF8',
+                  border: `1.5px solid ${isOn ? cat.color : '#EDEBE6'}`,
                 }}
               >
                 <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all"
                   style={{
-                    background: isSelected ? cat.color : '#F4EEE4',
+                    background: isOn ? cat.color : '#F0EDE6',
                   }}
                 >
-                  <Icon
-                    size={18}
-                    strokeWidth={1.5}
-                    color={isSelected ? '#FFFFFF' : cat.color}
-                  />
+                  {isOn && <Check size={16} strokeWidth={2.5} color="#FFFFFF" />}
                 </div>
                 <div className="flex-1">
-                  <h3
-                    className="text-[15px] font-semibold"
-                    style={{ color: '#172B20' }}
-                  >
+                  <h3 className="text-[14px] font-semibold" style={{ color: '#172B20' }}>
                     {cat.name}
                   </h3>
-                  <p className="text-[12px]" style={{ color: '#777D73' }}>
+                  <p className="text-[11px] mt-0.5" style={{ color: '#999D96' }}>
                     {cat.description}
                   </p>
                 </div>
-                <div
-                  className="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0"
-                  style={{
-                    borderColor: isSelected ? cat.color : '#E5E0D7',
-                    background: isSelected ? cat.color : 'transparent',
-                  }}
-                >
-                  {isSelected && (
-                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
-                      <path d="M1 5L4.5 8.5L11 1.5" stroke="white" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                  )}
-                </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
-        <Button
-          variant="primary"
-          onClick={() => onConfirm(Array.from(selected))}
-          className="w-full"
-        >
-          Zacat hru
-        </Button>
+        <div className="max-w-[360px] mx-auto w-full">
+          <Button
+            variant="primary"
+            onClick={() => onConfirm(Array.from(selected))}
+            className="w-full"
+          >
+            Zacat hru
+          </Button>
+        </div>
       </div>
     </motion.div>
   );
