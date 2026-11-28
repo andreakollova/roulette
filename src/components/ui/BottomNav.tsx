@@ -1,4 +1,4 @@
-import { Home, Play, BookOpen, Heart, Settings } from 'lucide-react';
+import { Home, Disc, BookOpen, Heart, Settings } from 'lucide-react';
 import { Page } from '../../types/game';
 
 interface BottomNavProps {
@@ -8,38 +8,44 @@ interface BottomNavProps {
 
 const items: { page: Page; label: string; icon: typeof Home }[] = [
   { page: 'home', label: 'Domov', icon: Home },
-  { page: 'play', label: 'Hrat', icon: Play },
+  { page: 'play', label: 'Hrat', icon: Disc },
   { page: 'cards', label: 'Karticky', icon: BookOpen },
   { page: 'favourites', label: 'Oblubene', icon: Heart },
-  { page: 'settings', label: 'Nastavenia', icon: Settings },
+  { page: 'settings', label: 'Viac', icon: Settings },
 ];
 
 export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t z-40"
+      className="fixed bottom-0 left-0 right-0 z-40"
       style={{
-        borderColor: '#E5E0D7',
-        paddingBottom: 'env(safe-area-inset-bottom, 8px)',
+        background: 'rgba(255,255,255,0.92)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderTop: '1px solid #E5E0D7',
+        paddingBottom: 'env(safe-area-inset-bottom, 6px)',
       }}
     >
-      <div className="flex items-center justify-around max-w-[480px] mx-auto h-14">
+      <div className="flex items-center justify-around max-w-[480px] mx-auto h-[52px]">
         {items.map(({ page, label, icon: Icon }) => {
           const active = currentPage === page;
           return (
             <button
               key={page}
               onClick={() => onNavigate(page)}
-              className="flex flex-col items-center gap-0.5 px-3 py-1.5 cursor-pointer"
+              className="flex flex-col items-center gap-[2px] px-4 py-1 cursor-pointer min-w-[56px]"
             >
               <Icon
-                size={20}
-                strokeWidth={1.5}
-                color={active ? '#123B28' : '#777D73'}
+                size={21}
+                strokeWidth={active ? 2 : 1.5}
+                color={active ? '#123B28' : '#999D96'}
               />
               <span
-                className="text-[10px] font-medium"
-                style={{ color: active ? '#123B28' : '#777D73' }}
+                className="text-[9px]"
+                style={{
+                  color: active ? '#123B28' : '#999D96',
+                  fontWeight: active ? 600 : 400,
+                }}
               >
                 {label}
               </span>

@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, Heart, Ribbon, Moon, Gift } from 'lucide-react';
+import { ArrowLeft, Heart, Sparkles, Moon, Gift } from 'lucide-react';
 import { GameMode } from '../types/game';
-import { gameModes, GameModeInfo } from '../data/gameModes';
-import { Card } from '../components/ui/Card';
+import { gameModes } from '../data/gameModes';
 
 const modeIcons: Record<string, typeof Heart> = {
   heart: Heart,
-  ribbon: Ribbon,
+  ribbon: Sparkles,
   moon: Moon,
   gift: Gift,
 };
@@ -22,78 +21,78 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.3 }}
-      className="min-h-dvh px-6 py-8"
+      className="min-h-dvh px-5 py-8"
       style={{ background: '#FFFFFF' }}
     >
       <div className="max-w-[400px] mx-auto">
-        <button onClick={onBack} className="mb-6 p-2 -ml-2 cursor-pointer">
+        <button onClick={onBack} className="mb-5 p-2 -ml-2 cursor-pointer">
           <ArrowLeft size={22} strokeWidth={1.5} color="#172B20" />
         </button>
 
         <h1
-          className="font-serif text-[36px] font-semibold mb-2"
+          className="font-serif text-[32px] font-semibold mb-1"
           style={{ color: '#172B20' }}
         >
           Vyber si mod
         </h1>
-        <p className="text-[14px] mb-8" style={{ color: '#777D73' }}>
-          Kazdy mod ma inu naladu a kategoriu.
+        <p className="text-[14px] mb-7" style={{ color: '#777D73' }}>
+          Kazdy mod ma inu naladu a kategorie.
         </p>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           {gameModes.map((mode, i) => {
             const Icon = modeIcons[mode.icon] || Heart;
             const isDark = mode.id === 'after-dark';
 
             return (
-              <motion.div
+              <motion.button
                 key={mode.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.08 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onSelect(mode.id)}
+                className="w-full text-left rounded-xl border p-5 cursor-pointer transition-colors"
+                style={{
+                  background: mode.bgColor,
+                  borderColor: isDark ? '#1a4a35' : '#E5E0D7',
+                }}
               >
-                <Card
-                  bg={mode.bgColor}
-                  onClick={() => onSelect(mode.id)}
-                  className="active:scale-[0.98] transition-transform"
-                >
-                  <div className="flex items-start gap-4">
-                    <div
-                      className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
-                      style={{
-                        background: isDark ? '#123B28' : '#FFFFFF',
-                        border: `1px solid ${isDark ? '#1a4a35' : '#E5E0D7'}`,
-                      }}
-                    >
-                      <Icon
-                        size={20}
-                        strokeWidth={1.5}
-                        color={isDark ? '#FAF7F1' : mode.accentColor}
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <h3
-                        className="font-serif text-[20px] font-semibold mb-0.5"
-                        style={{ color: isDark ? '#FAF7F1' : '#172B20' }}
-                      >
-                        {mode.name}
-                      </h3>
-                      <p
-                        className="text-[12px] font-medium tracking-label uppercase mb-2"
-                        style={{ color: isDark ? '#A6B39D' : mode.accentColor }}
-                      >
-                        {mode.subtitle}
-                      </p>
-                      <p
-                        className="text-[13px] leading-relaxed"
-                        style={{ color: isDark ? '#A6B39D' : '#777D73' }}
-                      >
-                        {mode.description}
-                      </p>
-                    </div>
+                <div className="flex items-start gap-4">
+                  <div
+                    className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                    style={{
+                      background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.04)',
+                    }}
+                  >
+                    <Icon
+                      size={18}
+                      strokeWidth={1.5}
+                      color={isDark ? '#FAF7F1' : mode.accentColor}
+                    />
                   </div>
-                </Card>
-              </motion.div>
+                  <div className="flex-1 min-w-0">
+                    <h3
+                      className="font-serif text-[19px] font-semibold"
+                      style={{ color: isDark ? '#FAF7F1' : '#172B20' }}
+                    >
+                      {mode.name}
+                    </h3>
+                    <p
+                      className="text-[10px] font-semibold tracking-label uppercase mt-0.5 mb-1.5"
+                      style={{ color: isDark ? '#A6B39D' : mode.accentColor, letterSpacing: '1.5px' }}
+                    >
+                      {mode.subtitle}
+                    </p>
+                    <p
+                      className="text-[13px] leading-relaxed"
+                      style={{ color: isDark ? 'rgba(166,179,157,0.9)' : '#777D73' }}
+                    >
+                      {mode.description}
+                    </p>
+                  </div>
+                </div>
+              </motion.button>
             );
           })}
         </div>

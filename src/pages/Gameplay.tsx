@@ -80,26 +80,29 @@ export function Gameplay({
   return (
     <div className="min-h-dvh flex flex-col" style={{ background: '#FFFFFF' }}>
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-3">
+      <div className="flex items-center justify-between px-5 pt-3 pb-1">
         <Logo size="small" />
         <button
           onClick={onEnd}
-          className="p-2 rounded-full hover:bg-black/5 cursor-pointer"
+          className="p-2.5 rounded-full active:bg-black/5 cursor-pointer"
           aria-label="Ukoncit hru"
         >
-          <X size={22} strokeWidth={1.5} color="#777D73" />
+          <X size={20} strokeWidth={1.5} color="#777D73" />
         </button>
       </div>
 
       {/* Round info */}
-      <div className="text-center px-5 pb-2">
-        <p className="text-[10px] font-semibold tracking-label uppercase" style={{ color: '#C5A46D' }}>
-          CHRISTMAS EDITION
-        </p>
-        <p className="text-[11px] font-medium tracking-label uppercase mt-1" style={{ color: '#777D73' }}>
-          KOLO {String(session.round).padStart(2, '0')}
-        </p>
-        <p className="font-serif text-[20px] font-semibold mt-2" style={{ color: '#172B20' }}>
+      <div className="text-center px-5 pb-1">
+        <div className="flex items-center justify-center gap-3">
+          <span className="text-[9px] font-semibold tracking-label uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
+            CHRISTMAS EDITION
+          </span>
+          <span className="text-[9px]" style={{ color: '#E5E0D7' }}>|</span>
+          <span className="text-[9px] font-medium tracking-label uppercase" style={{ color: '#777D73', letterSpacing: '2px' }}>
+            KOLO {String(session.round).padStart(2, '0')}
+          </span>
+        </div>
+        <p className="font-serif text-[19px] font-semibold mt-2" style={{ color: '#172B20' }}>
           {currentPlayer.name}, si na rade.
         </p>
       </div>
