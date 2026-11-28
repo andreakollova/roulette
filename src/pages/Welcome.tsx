@@ -12,88 +12,52 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.4 }}
       className="min-h-dvh flex flex-col"
       style={{ background: '#FEFDFB' }}
     >
       {/* Main content */}
       <div className="flex-1 flex flex-col items-center justify-center px-8">
         {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="mb-4"
-        >
-          <img src="/images/logo.png" alt="Sexy Roulette" className="w-[220px]" style={{ objectFit: 'contain' }} />
-        </motion.div>
+        <img src="/images/logo.png" alt="Sexy Roulette" className="w-[220px] mb-4" style={{ objectFit: 'contain' }} />
 
         {/* Edition */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-[8px] font-medium uppercase mb-10"
+        <p
+          className="text-[8px] font-medium uppercase mb-12"
           style={{ color: '#C5A46D', letterSpacing: '4px' }}
         >
           Christmas Edition
-        </motion.p>
+        </p>
 
         {/* Roulette */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          className="mb-10"
-        >
+        <div className="mb-12">
           <MiniRoulette />
-        </motion.div>
+        </div>
 
         {/* Quote */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
+        <p
           className="font-serif text-[15px] italic text-center leading-relaxed mb-3"
           style={{ color: '#172B20' }}
         >
           &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="text-[12px] text-center mb-10"
-          style={{ color: '#999D96' }}
-        >
+        </p>
+        <p className="text-[12px] text-center mb-12" style={{ color: '#999D96' }}>
           A little game. Just for the two of us.
-        </motion.p>
+        </p>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9 }}
-          className="w-full max-w-[280px] flex flex-col items-center gap-4"
-        >
+        <div className="w-full max-w-[280px] flex flex-col items-center gap-4">
           <Button variant="primary" onClick={onStart} className="w-full">
             Poďme sa hrať
           </Button>
-          <button
-            onClick={onHowToPlay}
-            className="text-[12px] cursor-pointer"
-            style={{ color: '#999D96' }}
-          >
+          <button onClick={onHowToPlay} className="text-[12px] cursor-pointer" style={{ color: '#999D96' }}>
             Ako sa hrá?
           </button>
-        </motion.div>
+        </div>
       </div>
 
       {/* Bottom */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1 }}
+      <div
         className="flex flex-col items-center pb-8 pt-4"
         style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom, 0px) + 72px))' }}
       >
@@ -101,7 +65,7 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
         <p className="font-script text-[15px] mt-3" style={{ color: '#B51D28' }}>
           S láskou, tvoja škriatkyňa &#9825;
         </p>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

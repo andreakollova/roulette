@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ChevronLeft, Check } from 'lucide-react';
 import { Category, GameMode } from '../types/game';
 import { Button } from '../components/ui/Button';
 
@@ -33,87 +33,65 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25 }}
       className="min-h-dvh flex flex-col"
       style={{ background: '#FEFDFB' }}
     >
-      {/* Back button */}
-      <div
-        className="px-6"
-        style={{ paddingTop: 'max(16px, env(safe-area-inset-top, 16px))' }}
-      >
-        <button onClick={onBack} className="p-2 -ml-2 cursor-pointer">
-          <ArrowLeft size={20} strokeWidth={1.5} color="#172B20" />
+      {/* Back */}
+      <div style={{ paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }} className="px-4">
+        <button onClick={onBack} className="p-3 cursor-pointer">
+          <ChevronLeft size={22} strokeWidth={1.5} color="#172B20" />
         </button>
       </div>
 
-      {/* Content - centered */}
-      <div className="flex-1 flex flex-col items-center justify-center px-7">
-        {/* Heading image */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-10"
-        >
-          <img
-            src="/images/co-chcete-hrat.png"
-            alt="Čo chcete hrať?"
-            className="w-[180px]"
-            style={{ objectFit: 'contain' }}
-          />
-        </motion.div>
-
-        {/* Category list */}
-        <div className="flex flex-col gap-2.5 w-full max-w-[340px] mb-8">
-          {availableCategories.map((cat, i) => {
-            const isOn = selected.has(cat.id);
-            return (
-              <motion.button
-                key={cat.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 + i * 0.04 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => toggle(cat.id)}
-                className="w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl cursor-pointer transition-all text-left"
-                style={{
-                  background: isOn ? '#FFFFFF' : '#FAFAF8',
-                  border: `1.5px solid ${isOn ? cat.color : '#EDEBE6'}`,
-                }}
-              >
-                <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all"
-                  style={{ background: isOn ? cat.color : '#F0EDE6' }}
-                >
-                  {isOn && <Check size={14} strokeWidth={2.5} color="#FFFFFF" />}
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-[14px] font-semibold" style={{ color: '#172B20' }}>
-                    {cat.name}
-                  </h3>
-                  <p className="text-[11px] mt-0.5" style={{ color: '#999D96' }}>
-                    {cat.description}
-                  </p>
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-
-        <div className="w-full max-w-[340px]">
-          <Button
-            variant="primary"
-            onClick={() => onConfirm(Array.from(selected))}
-            className="w-full"
-          >
-            Začať hru
-          </Button>
-        </div>
+      {/* Heading */}
+      <div className="flex justify-center px-8 pt-6 pb-8">
+        <img src="/images/co-chcete-hrat.png" alt="Čo chcete hrať?" className="w-[160px]" style={{ objectFit: 'contain' }} />
       </div>
 
-      {/* Bottom spacer */}
-      <div style={{ height: 'max(24px, env(safe-area-inset-bottom, 24px))' }} />
+      {/* Category list */}
+      <div className="flex flex-col gap-3 px-6 pb-6">
+        {availableCategories.map((cat) => {
+          const isOn = selected.has(cat.id);
+          return (
+            <button
+              key={cat.id}
+              onClick={() => toggle(cat.id)}
+              className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl cursor-pointer active:scale-[0.98] transition-transform text-left"
+              style={{
+                background: isOn ? '#FFFFFF' : '#FAFAF8',
+                border: `1.5px solid ${isOn ? cat.color : '#EDEBE6'}`,
+              }}
+            >
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                style={{ background: isOn ? cat.color : '#F0EDE6' }}
+              >
+                {isOn && <Check size={16} strokeWidth={2.5} color="#FFFFFF" />}
+              </div>
+              <div className="flex-1">
+                <h3 className="text-[15px] font-semibold" style={{ color: '#172B20' }}>
+                  {cat.name}
+                </h3>
+                <p className="text-[12px] mt-0.5" style={{ color: '#999D96' }}>
+                  {cat.description}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Button */}
+      <div className="px-6 pb-10 mt-auto">
+        <Button
+          variant="primary"
+          onClick={() => onConfirm(Array.from(selected))}
+          className="w-full"
+        >
+          Začať hru
+        </Button>
+      </div>
     </motion.div>
   );
 }

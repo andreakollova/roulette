@@ -47,14 +47,11 @@ export const defaultChallenges: Challenge[] = [
   { id: 't19', categoryId: 'touch-massage', title: 'Striedaj masáž ramien s jemnými bozkami', modes: allModes, enabled: true, custom: false, favourite: false },
 
   // POSITIONS
-  { id: 'p1', categoryId: 'positions', title: 'Pritúľte sa tvárou k sebe', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'p2', categoryId: 'positions', title: 'Objatie zozadu', description: 'Polož hlavu na jej rameno.', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'p3', categoryId: 'positions', title: 'Polož si hlavu do jej lona', duration: 120, modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'p4', categoryId: 'positions', title: 'Vyberte si obľúbenú polohu na maznanie', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'p5', categoryId: 'positions', title: 'Lyžičky - túlenie zozadu', duration: 120, modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'p6', categoryId: 'positions', title: 'Čelo na čelo, nos na nos', duration: 60, modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
-  { id: 'p7', categoryId: 'positions', title: 'Objímte sa v stoji na jednu pieseň', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'p8', categoryId: 'positions', title: 'Držanie sa za ruky a spoločné dýchanie', description: 'Synchronizujte dych na 1 minútu.', duration: 60, modes: ['sweet-soft', 'surprise-me'], enabled: true, custom: false, favourite: false },
+  { id: 'p1', categoryId: 'positions', title: 'Jazdecká poloha', image: '/images/positions/p1.png', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'p2', categoryId: 'positions', title: 'Tvárou v tvár', image: '/images/positions/p2.png', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'p3', categoryId: 'positions', title: 'Lyžičky', image: '/images/positions/p3.png', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'p4', categoryId: 'positions', title: 'V náručí', image: '/images/positions/p4.png', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'p5', categoryId: 'positions', title: 'Zo zadu', image: '/images/positions/p5.png', modes: allModes, enabled: true, custom: false, favourite: false },
 
   // WILDCARD
   { id: 'w1', categoryId: 'wildcard', title: 'Zaviaž jej oči svojím tričkom a zisti, či je vlhká', modes: allModes, enabled: true, custom: false, favourite: false },

@@ -46,7 +46,17 @@ export function ChallengeCard({
       </div>
 
       {/* Content */}
-      <div className="px-6 py-8 text-center">
+      <div className="px-6 py-6 text-center">
+        {challenge.image && (
+          <div className="flex justify-center mb-5">
+            <img
+              src={challenge.image}
+              alt={challenge.title}
+              className="w-[180px] h-auto"
+              style={{ objectFit: 'contain' }}
+            />
+          </div>
+        )}
         <h2 className="font-serif text-[24px] font-semibold leading-snug" style={{ color: '#172B20' }}>
           {challenge.title}
         </h2>

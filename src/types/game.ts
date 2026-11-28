@@ -25,6 +25,7 @@ export interface Challenge {
   title: string;
   description?: string;
   duration?: number;
+  image?: string;
   modes: GameMode[];
   enabled: boolean;
   custom: boolean;

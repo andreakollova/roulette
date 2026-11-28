@@ -22,8 +22,8 @@ export function HowToPlay({ onBack }: HowToPlayProps) {
       className="min-h-dvh flex flex-col"
       style={{ background: '#FEFDFB' }}
     >
-      <div className="px-5 pt-4">
-        <button onClick={onBack} className="p-2 -ml-2 cursor-pointer">
+      <div style={{ paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }} className="px-4">
+        <button onClick={onBack} className="p-3 cursor-pointer">
           <ArrowLeft size={20} strokeWidth={1.5} color="#172B20" />
         </button>
       </div>
