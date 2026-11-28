@@ -16,22 +16,6 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
       className="min-h-dvh flex flex-col"
       style={{ background: '#FEFDFB' }}
     >
-      {/* Top bar - safe area padding */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1 }}
-        className="flex items-center justify-between"
-        style={{ padding: '16px 24px', paddingTop: 'max(16px, env(safe-area-inset-top, 16px))' }}
-      >
-        <span className="text-[9px] font-medium uppercase" style={{ color: '#B5B0A8', letterSpacing: '2px' }}>
-          Advent '26
-        </span>
-        <span className="text-[9px] font-medium uppercase" style={{ color: '#B5B0A8', letterSpacing: '2px' }}>
-          N&#186; 025
-        </span>
-      </motion.div>
-
       {/* Main content */}
       <div className="flex-1 flex flex-col items-center justify-center px-8">
         {/* Logo */}
@@ -39,7 +23,7 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="mb-2"
+          className="mb-4"
         >
           <img src="/images/logo.png" alt="Sexy Roulette" className="w-[220px]" style={{ objectFit: 'contain' }} />
         </motion.div>
@@ -49,18 +33,18 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="text-[8px] font-medium uppercase mb-6"
+          className="text-[8px] font-medium uppercase mb-10"
           style={{ color: '#C5A46D', letterSpacing: '4px' }}
         >
           Christmas Edition
         </motion.p>
 
-        {/* Decorative roulette preview */}
+        {/* Roulette */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
-          className="mb-6"
+          className="mb-10"
         >
           <MiniRoulette />
         </motion.div>
@@ -70,7 +54,7 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="font-serif text-[15px] italic text-center leading-relaxed mb-1"
+          className="font-serif text-[15px] italic text-center leading-relaxed mb-3"
           style={{ color: '#172B20' }}
         >
           &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
@@ -79,7 +63,7 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
-          className="text-[12px] text-center mb-8"
+          className="text-[12px] text-center mb-10"
           style={{ color: '#999D96' }}
         >
           A little game. Just for the two of us.
@@ -122,7 +106,6 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
   );
 }
 
-/* Mini decorative roulette for homepage */
 function MiniRoulette() {
   const SIZE = 150;
   const CX = SIZE / 2;
