@@ -47,9 +47,9 @@ export const defaultChallenges: Challenge[] = [
   { id: 't19', categoryId: 'touch-massage', title: 'Striedaj masáž ramien s jemnými bozkami', modes: allModes, enabled: true, custom: false, favourite: false },
 
   // POSITIONS
-  { id: 'p1', categoryId: 'positions', title: 'Jazdecká poloha', image: '/images/positions/p1.png', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'p1', categoryId: 'positions', title: 'Jazdecká', image: '/images/positions/p1.png', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'p2', categoryId: 'positions', title: 'Tvárou v tvár', image: '/images/positions/p2.png', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 'p3', categoryId: 'positions', title: 'Lyžičky', image: '/images/positions/p3.png', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'p3', categoryId: 'positions', title: '69', image: '/images/positions/p3.png', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'p4', categoryId: 'positions', title: 'V náručí', image: '/images/positions/p4.png', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'p5', categoryId: 'positions', title: 'Zo zadu', image: '/images/positions/p5.png', modes: allModes, enabled: true, custom: false, favourite: false },
 
