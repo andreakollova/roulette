@@ -34,7 +34,7 @@ export function Settings({ settings, onUpdate, onReset }: SettingsProps) {
   };
 
   return (
-    <div className="min-h-dvh px-6 pt-6 pb-24" style={{ background: '#FEFDFB' }}>
+    <div className="min-h-dvh" style={{ background: '#FEFDFB', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '96px' }}>
       <div className="max-w-[360px] mx-auto">
         <h1 className="font-serif text-[28px] font-semibold text-center mb-8" style={{ color: '#172B20' }}>
           Nastavenia

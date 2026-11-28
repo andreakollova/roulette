@@ -31,7 +31,7 @@ export const defaultCategories: Category[] = [
     color: '#123B28',
     enabled: true,
     custom: false,
-    modes: ['sweet-soft', 'after-dark', 'surprise-me'],
+    modes: allModes,
   },
   {
     id: 'wildcard',

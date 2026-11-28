@@ -82,11 +82,6 @@ export function ChallengeCard({
         )}
       </div>
 
-      {/* Consent */}
-      <p className="text-[10px] text-center italic px-6 pb-4" style={{ color: '#C5C0B8' }}>
-        Len ak je vám to obom príjemné.
-      </p>
-
       {/* Actions */}
       <div className="px-5 pb-5 flex flex-col gap-2">
         <Button variant="romantic" onClick={onComplete} className="w-full">

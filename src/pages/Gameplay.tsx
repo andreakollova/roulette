@@ -76,11 +76,11 @@ export function Gameplay({
     : null;
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: '#FEFDFB' }}>
+    <div className="min-h-dvh flex flex-col" style={{ background: '#FEFDFB', padding: '0 24px' }}>
       {/* Minimal header */}
       <div
-        className="flex items-center justify-between px-6"
-        style={{ paddingTop: 'max(16px, env(safe-area-inset-top, 16px))' }}
+        className="flex items-center justify-between"
+        style={{ paddingTop: 'max(14px, env(safe-area-inset-top, 14px))' }}
       >
         <span className="text-[9px] font-medium uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
           Kolo {String(session.round).padStart(2, '0')}
