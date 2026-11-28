@@ -31,14 +31,14 @@ export function ChallengeTimer({ duration, onFinish, onClose }: ChallengeTimerPr
           className="font-serif text-[28px] font-semibold mb-2"
           style={{ color: '#172B20' }}
         >
-          Cas len pre nas &#9825;
+          Čas len pre nás &#9825;
         </h3>
         <div className="flex justify-center gap-3 mt-6">
           <Button variant="primary" onClick={onFinish}>
-            Pokracovat
+            Pokračovať
           </Button>
           <Button variant="secondary" onClick={() => reset(duration)}>
-            Este raz
+            Ešte raz
           </Button>
         </div>
       </motion.div>
@@ -86,7 +86,7 @@ export function ChallengeTimer({ duration, onFinish, onClose }: ChallengeTimerPr
       <div className="flex items-center gap-3">
         {!isRunning && seconds === duration && (
           <Button variant="primary" onClick={start} icon={<Play size={18} />}>
-            Spustit
+            Spustiť
           </Button>
         )}
         {isRunning && (
@@ -96,7 +96,7 @@ export function ChallengeTimer({ duration, onFinish, onClose }: ChallengeTimerPr
         )}
         {!isRunning && seconds < duration && seconds > 0 && (
           <Button variant="primary" onClick={resume} icon={<Play size={18} />}>
-            Pokracovat
+            Pokračovať
           </Button>
         )}
         <Button

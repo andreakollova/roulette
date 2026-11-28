@@ -78,16 +78,17 @@ export function Gameplay({
   return (
     <div className="min-h-dvh flex flex-col" style={{ background: '#FEFDFB' }}>
       {/* Minimal header */}
-      <div className="flex items-center justify-between px-5 pt-4 pb-2">
-        <div>
-          <span className="text-[9px] font-medium uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
-            Kolo {String(session.round).padStart(2, '0')}
-          </span>
-        </div>
+      <div
+        className="flex items-center justify-between px-6"
+        style={{ paddingTop: 'max(16px, env(safe-area-inset-top, 16px))' }}
+      >
+        <span className="text-[9px] font-medium uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
+          Kolo {String(session.round).padStart(2, '0')}
+        </span>
         <button
           onClick={onEnd}
           className="p-2 -mr-2 cursor-pointer"
-          aria-label="Ukoncit"
+          aria-label="Ukončiť"
         >
           <X size={18} strokeWidth={1.5} color="#B5B0A8" />
         </button>

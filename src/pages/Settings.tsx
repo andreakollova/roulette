@@ -42,11 +42,11 @@ export function Settings({ settings, onUpdate, onReset }: SettingsProps) {
 
         {/* Gameplay */}
         <Section title="Hra">
-          <Toggle label="Vianocne specialy" checked={settings.enableSpecialCards} onChange={(v) => onUpdate({ enableSpecialCards: v })} />
-          <Toggle label="Neopakovat karticky" checked={settings.preventRepeats} onChange={(v) => onUpdate({ preventRepeats: v })} />
-          <Toggle label="Striedat hracky" checked={settings.autoAlternate} onChange={(v) => onUpdate({ autoAlternate: v })} />
+          <Toggle label="Vianočné špeciály" checked={settings.enableSpecialCards} onChange={(v) => onUpdate({ enableSpecialCards: v })} />
+          <Toggle label="Neopakovať kartičky" checked={settings.preventRepeats} onChange={(v) => onUpdate({ preventRepeats: v })} />
+          <Toggle label="Striedať hráčky" checked={settings.autoAlternate} onChange={(v) => onUpdate({ autoAlternate: v })} />
           <div className="flex items-center justify-between py-2">
-            <span className="text-[14px]" style={{ color: '#172B20' }}>Pocet kol</span>
+            <span className="text-[14px]" style={{ color: '#172B20' }}>Počet kôl</span>
             <select
               value={settings.maxRounds ?? 'unlimited'}
               onChange={(e) => onUpdate({ maxRounds: e.target.value === 'unlimited' ? null : parseInt(e.target.value) })}
@@ -63,16 +63,16 @@ export function Settings({ settings, onUpdate, onReset }: SettingsProps) {
         <Section title="Zazitok">
           <Toggle label="Zvuky" checked={settings.soundEnabled} onChange={(v) => onUpdate({ soundEnabled: v })} />
           <Toggle label="Vibrovanie" checked={settings.hapticsEnabled} onChange={(v) => onUpdate({ hapticsEnabled: v })} />
-          <Toggle label="Menej animacii" checked={settings.reducedMotion} onChange={(v) => onUpdate({ reducedMotion: v })} />
+          <Toggle label="Menej animácií" checked={settings.reducedMotion} onChange={(v) => onUpdate({ reducedMotion: v })} />
         </Section>
 
         {/* Data */}
         <Section title="Data">
           <button onClick={handleExport} className="w-full text-left py-2.5 text-[14px] cursor-pointer" style={{ color: '#172B20' }}>
-            Exportovat data
+            Exportovať dáta
           </button>
           <button onClick={() => setShowResetConfirm(true)} className="w-full text-left py-2.5 text-[14px] cursor-pointer" style={{ color: '#B51D28' }}>
-            Vymazat vsetko
+            Vymazať všetko
           </button>
         </Section>
 
@@ -81,16 +81,16 @@ export function Settings({ settings, onUpdate, onReset }: SettingsProps) {
           <ChristmasTree index={7} size={32} />
           <p className="font-script text-[20px] mt-3" style={{ color: '#123B28' }}>Sexy Roulette</p>
           <p className="text-[9px] uppercase mt-1" style={{ color: '#C5A46D', letterSpacing: '3px' }}>Christmas Edition</p>
-          <p className="text-[11px] italic mt-2" style={{ color: '#B5B0A8' }}>Vytvorene s laskou, len pre nas dve.</p>
+          <p className="text-[11px] italic mt-2" style={{ color: '#B5B0A8' }}>Vytvorené s láskou, len pre nás dve.</p>
         </div>
 
         <Modal open={showResetConfirm} onClose={() => setShowResetConfirm(false)} title="Vymazat data?">
           <p className="text-[14px] mb-5" style={{ color: '#777D73' }}>
-            Tymto sa vymazu vsetky karticky, oblubene a nastavenia.
+            Týmto sa vymažú všetky kartičky, obľúbené a nastavenia.
           </p>
           <div className="flex gap-3">
-            <Button variant="romantic" onClick={handleReset} className="flex-1">Vymazat</Button>
-            <Button variant="secondary" onClick={() => setShowResetConfirm(false)} className="flex-1">Zrusit</Button>
+            <Button variant="romantic" onClick={handleReset} className="flex-1">Vymazať</Button>
+            <Button variant="secondary" onClick={() => setShowResetConfirm(false)} className="flex-1">Zrušiť</Button>
           </div>
         </Modal>
       </div>

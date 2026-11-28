@@ -15,8 +15,8 @@ export const gameModes: GameModeInfo[] = [
   {
     id: 'sweet-soft',
     name: 'Sweet & Soft',
-    subtitle: 'Nezne a romanticke',
-    description: 'Trochu romantiky, neznosti a casu len pre nas.',
+    subtitle: 'Nežné a romantické',
+    description: 'Trochu romantiky, nežností a času len pre nás.',
     bgColor: '#FAF7F1',
     accentColor: '#123B28',
     icon: 'heart',
@@ -25,8 +25,8 @@ export const gameModes: GameModeInfo[] = [
   {
     id: 'little-trouble',
     name: 'A Little Trouble',
-    subtitle: 'Hrave a odvazne',
-    description: 'Trochu odvahy, trochu smiechu a vela prekvapeni.',
+    subtitle: 'Hravé a odvážne',
+    description: 'Trochu odvahy, trochu smiechu a veľa prekvapení.',
     bgColor: '#F8E9E7',
     accentColor: '#B51D28',
     icon: 'ribbon',
@@ -35,8 +35,8 @@ export const gameModes: GameModeInfo[] = [
   {
     id: 'after-dark',
     name: 'After Dark',
-    subtitle: 'Sukromne a osobne',
-    description: 'Nase pravidla. Nase zelania. Nas vecer.',
+    subtitle: 'Súkromné a osobné',
+    description: 'Naše pravidlá. Naše želania. Náš večer.',
     bgColor: '#09291B',
     accentColor: '#FAF7F1',
     icon: 'moon',
@@ -45,8 +45,8 @@ export const gameModes: GameModeInfo[] = [
   {
     id: 'surprise-me',
     name: 'Surprise Me',
-    subtitle: 'Nech rozhodne nahoda',
-    description: 'Tentoraz rozhodne nahoda.',
+    subtitle: 'Nech rozhodne náhoda',
+    description: 'Tentokrát rozhodne náhoda.',
     bgColor: '#FFFFFF',
     accentColor: '#C5A46D',
     icon: 'gift',

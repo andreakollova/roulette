@@ -33,27 +33,27 @@ export function GameComplete({ session, onPlayAgain, onContinue, onHome }: GameC
         </h2>
 
         <p className="text-[13px] mb-2" style={{ color: '#999D96' }}>
-          {session.completedChallenges} splnenych vyziev
+          {session.completedChallenges} splnených výziev
         </p>
 
         <p className="font-serif text-[15px] italic leading-relaxed mt-4 mb-10" style={{ color: '#172B20' }}>
-          &bdquo;Najkrajsie na tejto hre je, ze ju mozem hrat prave s tebou.&ldquo;
+          &bdquo;Najkrajšie na tejto hre je, že ju môžem hrať práve s tebou.&ldquo;
         </p>
 
         <div className="w-full flex flex-col gap-3">
           <Button variant="primary" onClick={onPlayAgain} className="w-full">
-            Zahrat si znova
+            Zahrať si znova
           </Button>
           <Button variant="secondary" onClick={onContinue} className="w-full">
-            Pokracovat v hre
+            Pokračovať v hre
           </Button>
           <button onClick={onHome} className="text-[12px] mt-2 cursor-pointer" style={{ color: '#999D96' }}>
-            Spat domov
+            Späť domov
           </button>
         </div>
 
         <p className="font-script text-[15px] mt-8" style={{ color: '#B51D28' }}>
-          S laskou, tvoja skriatkyna &#9825;
+          S láskou, tvoja škriatkyňa &#9825;
         </p>
       </div>
     </motion.div>

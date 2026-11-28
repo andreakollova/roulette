@@ -42,10 +42,10 @@ export function CustomCards({ challenges, categories, onAdd, onRemove, onToggleF
     <div className="min-h-dvh px-6 pt-6 pb-24" style={{ background: '#FEFDFB' }}>
       <div className="max-w-[360px] mx-auto">
         <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
-          Nase karticky
+          Naše kartičky
         </h1>
         <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
-          Vlastne vyzvy len pre vas.
+          Vlastné výzvy len pre vás.
         </p>
 
         <button
@@ -54,7 +54,7 @@ export function CustomCards({ challenges, categories, onAdd, onRemove, onToggleF
           style={{ borderColor: '#D4D0C8', color: '#999D96' }}
         >
           <Plus size={16} strokeWidth={1.5} />
-          <span className="text-[13px] font-medium">Pridat karticku</span>
+          <span className="text-[13px] font-medium">Pridať kartičku</span>
         </button>
 
         {customChallenges.length > 0 && (
@@ -84,13 +84,13 @@ export function CustomCards({ challenges, categories, onAdd, onRemove, onToggleF
           </div>
         )}
 
-        <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Nova karticka">
+        <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Nová kartička">
           <div className="flex flex-col gap-4">
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Nazov vyzvy"
+              placeholder="Názov výzvy"
               className="w-full h-[48px] px-4 rounded-xl text-[15px] outline-none"
               style={{ background: '#FAF9F7', border: '1.5px solid #E8E4DC', color: '#172B20' }}
             />
@@ -105,7 +105,7 @@ export function CustomCards({ challenges, categories, onAdd, onRemove, onToggleF
               ))}
             </select>
             <Button variant="primary" onClick={handleAdd} disabled={!title.trim()} className="w-full">
-              Pridat
+              Pridať
             </Button>
           </div>
         </Modal>

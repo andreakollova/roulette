@@ -17,7 +17,7 @@ export function Favourites({ favourites, categories, onRemove }: FavouritesProps
           Oblubene
         </h1>
         <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
-          Vase najoblubenejsie karticky.
+          Vaše najobľúbenejšie kartičky.
         </p>
 
         {favourites.length === 0 ? (
@@ -26,7 +26,7 @@ export function Favourites({ favourites, categories, onRemove }: FavouritesProps
               <ChristmasTree index={12} size={56} />
             </div>
             <p className="font-serif text-[15px] italic" style={{ color: '#B5B0A8' }}>
-              &bdquo;Nase oblubene chvile este len vzniknu.&ldquo;
+              &bdquo;Naše obľúbené chvíle ešte len vzniknú.&ldquo;
             </p>
           </div>
         ) : (

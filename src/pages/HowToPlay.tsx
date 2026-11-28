@@ -7,11 +7,10 @@ interface HowToPlayProps {
 }
 
 const steps = [
-  { title: 'Zadaj mena', desc: 'Stacia krstne mena alebo prezyvky.' },
-  { title: 'Vyber mod', desc: 'Od nezneho po odvazny - rozhodujete vy.' },
-  { title: 'Zapni kategorie', desc: 'Bozky, masaze, vyzvy, tajomstva...' },
-  { title: 'Roztoc ruletu', desc: 'Nahoda vyberie vyzvu len pre vas.' },
-  { title: 'Uzite si to', desc: 'Splnte, vymente alebo preskocte. Ziadny tlak.' },
+  { title: 'Vyber mód', desc: 'Od nežného po odvážny - rozhodujete vy.' },
+  { title: 'Zapni kategórie', desc: 'Bozky, masáže, výzvy, tajomstvá...' },
+  { title: 'Roztoč ruletu', desc: 'Náhoda vyberie výzvu len pre vás.' },
+  { title: 'Užite si to', desc: 'Splňte, vymeňte alebo preskočte. Žiadny tlak.' },
 ];
 
 export function HowToPlay({ onBack }: HowToPlayProps) {
@@ -31,7 +30,7 @@ export function HowToPlay({ onBack }: HowToPlayProps) {
 
       <div className="flex-1 flex flex-col items-center px-8 pt-4 pb-8">
         <h1 className="font-serif text-[28px] font-semibold text-center mb-8" style={{ color: '#172B20' }}>
-          Ako sa hra?
+          Ako sa hrá?
         </h1>
 
         <div className="w-full max-w-[320px] flex flex-col gap-5 mb-10">
@@ -59,7 +58,7 @@ export function HowToPlay({ onBack }: HowToPlayProps) {
 
         <ChristmasTree index={5} size={40} />
         <p className="font-serif text-[14px] italic mt-4 text-center" style={{ color: '#B5B0A8' }}>
-          &bdquo;Ziadne body. Ziadne prehry. Len my dve.&ldquo;
+          &bdquo;Žiadne body. Žiadne prehry. Len my dve.&ldquo;
         </p>
 
         {/* Invite */}
@@ -76,7 +75,7 @@ export function HowToPlay({ onBack }: HowToPlayProps) {
           style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}
         >
           <img src="/images/kiss.png" alt="" className="w-5 h-auto" />
-          <span className="text-[13px] font-medium" style={{ color: '#B51D28' }}>Pozvi ju na hru</span>
+          <span className="text-[13px] font-medium" style={{ color: '#B51D28' }}>Pozvi ju na hru &#9825;</span>
         </button>
       </div>
     </motion.div>

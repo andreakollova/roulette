@@ -11,16 +11,26 @@ interface RouletteWheelProps {
   reducedMotion?: boolean;
 }
 
-// Voucher-inspired: alternating deep red and warm cream
 const COLORS_A = '#B51D28';
 const COLORS_B = '#FAF7F1';
 
-const SIZE = 300;
+const SIZE = 290;
 const CX = SIZE / 2;
 const CY = SIZE / 2;
 const OUTER_RING = SIZE / 2 - 2;
 const RADIUS = SIZE / 2 - 14;
-const INNER_RADIUS = 32;
+const INNER_RADIUS = 30;
+
+// Split long names into two lines
+function splitLabel(name: string): string[] {
+  if (name.length <= 8) return [name];
+  const words = name.split(/[\s&]+/);
+  if (words.length >= 2) {
+    const mid = Math.ceil(words.length / 2);
+    return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+  }
+  return [name];
+}
 
 export function RouletteWheel({
   categories,
@@ -53,8 +63,8 @@ export function RouletteWheel({
   if (count === 0) {
     return (
       <div className="flex items-center justify-center" style={{ width: SIZE, height: SIZE }}>
-        <p className="text-[14px] text-center" style={{ color: '#777D73' }}>
-          Zapni aspon jednu kategoriu
+        <p className="text-[14px] text-center" style={{ color: '#999D96' }}>
+          Zapni aspoň jednu kategóriu
         </p>
       </div>
     );
@@ -64,15 +74,14 @@ export function RouletteWheel({
 
   return (
     <div className="relative flex items-center justify-center" style={{ width: SIZE + 8, height: SIZE + 8 }}>
-      {/* Pointer at top */}
+      {/* Pointer */}
       <div className="absolute -top-1 left-1/2 -translate-x-1/2 z-10">
-        <svg width="20" height="30" viewBox="0 0 20 30">
-          <path d="M10 30L1 6C0.5 4 2 1.5 4 1.5H16C18 1.5 19.5 4 19 6L10 30Z" fill="#C5A46D" />
-          <path d="M10 26L3 6C2.5 4.5 3.5 3 5 3H15C16.5 3 17.5 4.5 17 6L10 26Z" fill="#D4A94E" />
+        <svg width="18" height="26" viewBox="0 0 18 26">
+          <path d="M9 26L1 5C0.5 3 2 1 4 1H14C16 1 17.5 3 17 5L9 26Z" fill="#C5A46D" />
+          <path d="M9 22L3 5C2.5 3.5 3.5 2.5 5 2.5H13C14.5 2.5 15.5 3.5 15 5L9 22Z" fill="#D4A94E" />
         </svg>
       </div>
 
-      {/* Wheel container with wooden ring effect */}
       <motion.div
         animate={{ rotate: rotation }}
         transition={{
@@ -82,12 +91,10 @@ export function RouletteWheel({
         style={{ width: SIZE, height: SIZE }}
       >
         <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
-          {/* Wooden ring - outer */}
-          <circle cx={CX} cy={CY} r={OUTER_RING} fill="none" stroke="#8B6914" strokeWidth="6" opacity="0.3" />
-          <circle cx={CX} cy={CY} r={OUTER_RING - 3} fill="none" stroke="#A67C2E" strokeWidth="2" opacity="0.25" />
-          {/* Inner border */}
+          {/* Outer rings */}
+          <circle cx={CX} cy={CY} r={OUTER_RING} fill="none" stroke="#8B6914" strokeWidth="5" opacity="0.25" />
+          <circle cx={CX} cy={CY} r={OUTER_RING - 3} fill="none" stroke="#A67C2E" strokeWidth="1.5" opacity="0.2" />
           <circle cx={CX} cy={CY} r={RADIUS + 1} fill="none" stroke="#123B28" strokeWidth="2" />
-          <circle cx={CX} cy={CY} r={RADIUS - 0.5} fill="none" stroke="#C5A46D" strokeWidth="0.5" opacity="0.4" />
 
           {/* Segments */}
           {categories.map((cat, i) => {
@@ -99,75 +106,62 @@ export function RouletteWheel({
             const textColor = isRed ? '#FAF7F1' : '#172B20';
             const heartColor = isRed ? '#FAF7F1' : '#B51D28';
             const midAngle = (startAngle + endAngle) / 2;
-            const labelPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.62);
-            const heartPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.35);
+            const labelPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.6);
+            const heartPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.32);
+            const lines = splitLabel(cat.name);
+            const fontSize = count > 5 ? 6.5 : 8;
 
             return (
               <g key={cat.id}>
-                <path d={path} fill={fillColor} stroke={isRed ? '#8F1721' : '#E5E0D7'} strokeWidth="0.5" />
-                {/* Heart icon */}
+                <path d={path} fill={fillColor} stroke={isRed ? '#8F1721' : '#E5E0D7'} strokeWidth="0.4" />
                 <text
-                  x={heartPos.x}
-                  y={heartPos.y}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize="13"
-                  fill={heartColor}
-                  opacity={isRed ? 0.5 : 0.6}
+                  x={heartPos.x} y={heartPos.y}
+                  textAnchor="middle" dominantBaseline="central"
+                  fontSize="11" fill={heartColor} opacity={isRed ? 0.4 : 0.5}
                   transform={`rotate(${midAngle}, ${heartPos.x}, ${heartPos.y})`}
-                >
-                  &#9829;
-                </text>
-                {/* Label */}
-                <text
-                  x={labelPos.x}
-                  y={labelPos.y}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize={count > 5 ? '7.5' : '9.5'}
-                  fontFamily="'DM Sans', sans-serif"
-                  fontWeight="600"
-                  fill={textColor}
-                  transform={`rotate(${midAngle}, ${labelPos.x}, ${labelPos.y})`}
-                  style={{ letterSpacing: '0.3px', textTransform: 'uppercase' } as React.CSSProperties}
-                >
-                  {cat.name.length > 12 ? cat.name.substring(0, 11) + '..' : cat.name}
-                </text>
+                >&#9829;</text>
+                {/* Label - supports two lines */}
+                {lines.map((line, li) => {
+                  const yOffset = lines.length > 1 ? (li - 0.5) * (fontSize + 2) : 0;
+                  return (
+                    <text
+                      key={li}
+                      x={labelPos.x}
+                      y={labelPos.y + yOffset}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize={fontSize}
+                      fontFamily="'DM Sans', sans-serif"
+                      fontWeight="600"
+                      fill={textColor}
+                      transform={`rotate(${midAngle}, ${labelPos.x}, ${labelPos.y})`}
+                      style={{ textTransform: 'uppercase' } as React.CSSProperties}
+                    >
+                      {line}
+                    </text>
+                  );
+                })}
               </g>
             );
           })}
 
-          {/* Thin divider lines */}
+          {/* Divider lines */}
           {categories.map((_, i) => {
             const angle = i * anglePerSegment;
             const rad = ((angle - 90) * Math.PI) / 180;
-            const x1 = CX + INNER_RADIUS * Math.cos(rad);
-            const y1 = CY + INNER_RADIUS * Math.sin(rad);
-            const x2 = CX + RADIUS * Math.cos(rad);
-            const y2 = CY + RADIUS * Math.sin(rad);
             return (
-              <line
-                key={`line-${i}`}
-                x1={x1} y1={y1} x2={x2} y2={y2}
-                stroke="#C5A46D" strokeWidth="0.5" opacity="0.3"
+              <line key={`l-${i}`}
+                x1={CX + INNER_RADIUS * Math.cos(rad)} y1={CY + INNER_RADIUS * Math.sin(rad)}
+                x2={CX + RADIUS * Math.cos(rad)} y2={CY + RADIUS * Math.sin(rad)}
+                stroke="#C5A46D" strokeWidth="0.4" opacity="0.25"
               />
             );
           })}
 
-          {/* Center circle */}
+          {/* Center */}
           <circle cx={CX} cy={CY} r={INNER_RADIUS} fill="#FAF7F1" stroke="#C5A46D" strokeWidth="1.5" />
           <circle cx={CX} cy={CY} r={INNER_RADIUS - 4} fill="#FFFFFF" stroke="#E5E0D7" strokeWidth="0.5" />
-          {/* Center heart */}
-          <text
-            x={CX}
-            y={CY + 1}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize="18"
-            fill="#B51D28"
-          >
-            &#9829;
-          </text>
+          <text x={CX} y={CY + 1} textAnchor="middle" dominantBaseline="central" fontSize="16" fill="#B51D28">&#9829;</text>
         </svg>
       </motion.div>
     </div>

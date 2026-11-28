@@ -6,7 +6,7 @@ export const defaultCategories: Category[] = [
   {
     id: 'kisses',
     name: 'Bozky',
-    description: 'Romanticke bozkavanie',
+    description: 'Romantické bozkávanie',
     icon: 'lips',
     color: '#B51D28',
     enabled: true,
@@ -15,8 +15,8 @@ export const defaultCategories: Category[] = [
   },
   {
     id: 'touch-massage',
-    name: 'Dotyky & Masaz',
-    description: 'Nezne masaze a dotyky',
+    name: 'Dotyky & Masáž',
+    description: 'Nežné masáže a dotyky',
     icon: 'hand-heart',
     color: '#A6B39D',
     enabled: true,
@@ -25,8 +25,8 @@ export const defaultCategories: Category[] = [
   },
   {
     id: 'dares',
-    name: 'Vyzvy',
-    description: 'Hrave a romanticke vyzvy',
+    name: 'Výzvy',
+    description: 'Hravé a romantické výzvy',
     icon: 'sparkles',
     color: '#8F1721',
     enabled: true,
@@ -36,7 +36,7 @@ export const defaultCategories: Category[] = [
   {
     id: 'positions',
     name: 'Polohy',
-    description: 'Tulenie a maznavky',
+    description: 'Túlenie a maznávky',
     icon: 'hearts',
     color: '#123B28',
     enabled: true,
@@ -45,8 +45,8 @@ export const defaultCategories: Category[] = [
   },
   {
     id: 'secrets',
-    name: 'Tajomstva & Zelania',
-    description: 'Osobne otazky a zelania',
+    name: 'Tajomstvá & Želania',
+    description: 'Osobné otázky a želania',
     icon: 'mail',
     color: '#C5A46D',
     enabled: true,
@@ -55,8 +55,8 @@ export const defaultCategories: Category[] = [
   },
   {
     id: 'wildcard',
-    name: 'Zivelna karta',
-    description: 'Prekvapenia a flexibilne vyzvy',
+    name: 'Živeľná karta',
+    description: 'Prekvapenia a flexibilné výzvy',
     icon: 'gift',
     color: '#B51D28',
     enabled: true,
@@ -65,8 +65,8 @@ export const defaultCategories: Category[] = [
   },
   {
     id: 'christmas',
-    name: 'Vianocne specialy',
-    description: 'Bonusove vianocne karticky',
+    name: 'Vianočné špeciály',
+    description: 'Bonusové vianočné kartičky',
     icon: 'tree-pine',
     color: '#09291B',
     enabled: true,
