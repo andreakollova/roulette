@@ -31,7 +31,7 @@ export function Welcome({ onStart }: WelcomeProps) {
         </div>
 
         {/* Quote */}
-        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '17px', fontStyle: 'italic', color: '#172B20', textAlign: 'center', lineHeight: 1.5, marginBottom: '28px' }}>
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '17px', fontStyle: 'italic', color: '#172B20', textAlign: 'center', lineHeight: 1.5, marginBottom: '24px' }}>
           &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
         </p>
 
