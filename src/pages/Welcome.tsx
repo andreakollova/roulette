@@ -36,9 +36,11 @@ export function Welcome({ onStart }: WelcomeProps) {
         </p>
 
         {/* CTA */}
-        <Button variant="primary" onClick={onStart} className="w-full" style={{ maxWidth: '280px' }}>
-          Poďme sa hrať
-        </Button>
+        <div style={{ width: '100%', maxWidth: '280px' }}>
+          <Button variant="primary" onClick={onStart} className="w-full">
+            Poďme sa hrať
+          </Button>
+        </div>
       </div>
 
       {/* Bottom */}
