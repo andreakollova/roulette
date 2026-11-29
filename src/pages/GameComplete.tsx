@@ -32,12 +32,8 @@ export function GameComplete({ session, onPlayAgain, onContinue, onHome }: GameC
           Just us. Always.
         </h2>
 
-        <p className="text-[13px] mb-2" style={{ color: '#999D96' }}>
+        <p style={{ fontSize: '13px', color: '#999D96', marginBottom: '32px' }}>
           {session.completedChallenges} splnených výziev
-        </p>
-
-        <p className="font-serif text-[15px] italic leading-relaxed mt-4 mb-10" style={{ color: '#172B20' }}>
-          &bdquo;Najkrajšie na tejto hre je, že ju môžem hrať práve s tebou.&ldquo;
         </p>
 
         <div className="w-full flex flex-col gap-3">
