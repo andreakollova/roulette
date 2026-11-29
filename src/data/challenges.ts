@@ -69,5 +69,6 @@ export const defaultChallenges: Challenge[] = [
   { id: 'w13', categoryId: 'wildcard', title: 'Pomaly jej bozkávaj prsia, až kým jej bradavky nestvrdnú', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w14', categoryId: 'wildcard', title: 'Otoč ju na brucho a pomaly ju bozkávaj po celom zadku', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w15', categoryId: 'wildcard', title: 'Chyť ju zozadu za boky, pritiahni si ju zadkom k sebe a bozkávaj ju na krku', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w16', categoryId: 'wildcard', title: 'Pritlač ju jemne k stene a vášnivo ju pobozkaj', modes: allModes, enabled: true, custom: false, favourite: false },
 
 ];
