@@ -14,7 +14,7 @@ export function Favourites({ favourites, categories, onRemove }: FavouritesProps
     <div className="min-h-dvh pb-24" style={{ background: '#FEFDFB', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '96px' }}>
       <div className="max-w-[360px] mx-auto">
         <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
-          Oblubene
+          Obľúbené
         </h1>
         <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
           Vaše najobľúbenejšie kartičky.
