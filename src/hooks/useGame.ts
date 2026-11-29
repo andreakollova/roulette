@@ -52,7 +52,7 @@ export function useGame() {
     const newSession: GameSession = {
       id: generateId(),
       players,
-      currentPlayerIndex: 0,
+      currentPlayerIndex: Math.random() < 0.5 ? 0 : 1,
       round: 1,
       completedChallenges: 0,
       usedChallengeIds: [],
