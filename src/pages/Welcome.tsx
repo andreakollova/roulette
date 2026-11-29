@@ -4,10 +4,9 @@ import { Button } from '../components/ui/Button';
 
 interface WelcomeProps {
   onStart: () => void;
-  onHowToPlay: () => void;
 }
 
-export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
+export function Welcome({ onStart }: WelcomeProps) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -41,9 +40,6 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
           <Button variant="primary" onClick={onStart} className="w-full">
             Poďme sa hrať
           </Button>
-          <button onClick={onHowToPlay} style={{ fontSize: '13px', cursor: 'pointer', color: '#999D96', background: 'none', border: 'none', fontFamily: "'DM Sans', sans-serif" }}>
-            Ako sa hrá?
-          </button>
         </div>
       </div>
 

@@ -68,7 +68,7 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
                     {mode.id === 'surprise-me' && 'Nech rozhodne náhoda'}
                   </p>
                 </div>
-                <ChevronRight size={16} strokeWidth={1.5} color={isDark ? 'rgba(255,255,255,0.3)' : '#D4D0C8'} className="shrink-0" />
+                <ChevronRight size={14} strokeWidth={1.5} color={isDark ? 'rgba(255,255,255,0.25)' : '#999D96'} className="shrink-0" />
               </div>
             </button>
           );

@@ -20,7 +20,7 @@ export default function App() {
   const [setupMode, setSetupMode] = useState<GameMode>('sweet-soft');
 
   const [flow, setFlow] = useState<
-    'idle' | 'mode-select' | 'category-select' | 'how-to-play'
+    'idle' | 'mode-select' | 'category-select'
   >('idle');
 
   const isInGame = game.session !== null &&
@@ -75,9 +75,6 @@ export default function App() {
   };
 
   // Setup flow
-  if (flow === 'how-to-play') {
-    return <HowToPlay onBack={() => setFlow('idle')} />;
-  }
 
   if (flow === 'mode-select') {
     return (
@@ -144,7 +141,6 @@ export default function App() {
           <Welcome
             key="home"
             onStart={handleStart}
-            onHowToPlay={() => setFlow('how-to-play')}
           />
         )}
         {page === 'cards' && (
