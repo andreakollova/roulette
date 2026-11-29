@@ -82,7 +82,7 @@ export function Gameplay({
         className="flex items-center justify-between"
         style={{ paddingTop: 'max(14px, env(safe-area-inset-top, 14px))' }}
       >
-        <span className="text-[9px] font-medium uppercase" style={{ color: '#C5A46D', letterSpacing: '2px' }}>
+        <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: currentPlayer.name === 'A' ? '#B51D28' : '#123B28' }}>
           Kolo {String(session.round).padStart(2, '0')}
         </span>
         <button
