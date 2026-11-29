@@ -11,7 +11,6 @@ const items: { page: Page; label: string; icon: typeof Home }[] = [
   { page: 'play', label: 'Hrať', icon: Disc },
   { page: 'cards', label: 'Kartičky', icon: BookOpen },
   { page: 'favourites', label: 'Obľúbené', icon: Heart },
-  { page: 'settings', label: 'Viac', icon: MoreHorizontal },
 ];
 
 export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
