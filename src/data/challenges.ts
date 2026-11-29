@@ -63,5 +63,7 @@ export const defaultChallenges: Challenge[] = [
   { id: 'w7', categoryId: 'wildcard', title: 'Zlíž jej kvapku medu z kľúčnej kosti', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w8', categoryId: 'wildcard', title: 'Zviaz jej ruky mäkkou šatkou a pobozkaj ju tam, kam ti povie', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w9', categoryId: 'wildcard', title: 'Zaviaž jej oči mäkkou šatkou a prejdi jej jazykom po mieste, ktoré si sama vyberie', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w10', categoryId: 'wildcard', title: 'Sadni si jej jemne na tvár a nech ti pomaly prejde jazykom presne tam, kde to najviac cítiš', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w11', categoryId: 'wildcard', title: 'Polož jej ruku na krk a prstami zisti, či je vlhká', modes: allModes, enabled: true, custom: false, favourite: false },
 
 ];
