@@ -26,7 +26,7 @@ export const defaultCategories: Category[] = [
 {
     id: 'positions',
     name: 'Polohy',
-    description: 'Túlenie a maznávky',
+    description: 'Výber rôznych polôh',
     icon: 'hearts',
     color: '#123B28',
     enabled: true,
