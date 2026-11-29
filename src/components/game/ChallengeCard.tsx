@@ -31,15 +31,10 @@ export function ChallengeCard({
       transition={{ duration: 0.3 }}
       className="flex flex-col items-center"
     >
-      {/* Category + fav */}
-      <div className="flex items-center justify-between w-full mb-4">
-        <span className="text-[10px] font-medium uppercase" style={{ color: category?.color || '#999D96', letterSpacing: '2px' }}>
-          {category?.name || ''}
-        </span>
-        <button onClick={onToggleFavourite} className="p-1 cursor-pointer">
-          <Heart size={16} strokeWidth={1.5} color="#B51D28" fill={isFavourite ? '#B51D28' : 'none'} />
-        </button>
-      </div>
+      {/* Category */}
+      <span className="text-[10px] font-medium uppercase mb-4" style={{ color: category?.color || '#999D96', letterSpacing: '2px', textAlign: 'center' }}>
+        {category?.name || ''}
+      </span>
 
       {/* Image */}
       {challenge.image && (
