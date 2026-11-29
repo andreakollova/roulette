@@ -12,7 +12,7 @@ interface RouletteWheelProps {
   accentColor?: string;
 }
 
-const SIZE = 290;
+const SIZE = 320;
 const CX = SIZE / 2;
 const CY = SIZE / 2;
 const OUTER_RING = SIZE / 2 - 2;
