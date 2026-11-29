@@ -116,7 +116,7 @@ export function RouletteWheel({
                 <text
                   x={heartPos.x} y={heartPos.y}
                   textAnchor="middle" dominantBaseline="central"
-                  fontSize="11" fill={heartColor} opacity={isRed ? 0.4 : 0.5}
+                  fontSize="11" fill={heartColor} opacity={isColored ? 0.4 : 0.5}
                   transform={`rotate(${midAngle}, ${heartPos.x}, ${heartPos.y})`}
                 >&#9829;</text>
                 {/* Label - supports two lines */}
