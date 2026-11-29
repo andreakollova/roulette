@@ -61,15 +61,15 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
                 border: `1.5px solid ${isOn ? cat.color : '#EDEBE6'}`,
               }}
             >
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors"
-                style={{ background: isOn ? cat.color : '#F0EDE6' }}
-              >
-                {isOn && <Check size={16} strokeWidth={2.5} color="#FFFFFF" />}
-              </div>
               <div className="flex-1">
                 <h3 className="text-[14px] font-semibold" style={{ color: '#172B20' }}>{cat.name}</h3>
                 <p className="text-[11px] mt-0.5" style={{ color: '#999D96' }}>{cat.description}</p>
+              </div>
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors"
+                style={{ background: isOn ? cat.color : '#F0EDE6' }}
+              >
+                {isOn && <Check size={14} strokeWidth={2.5} color="#FFFFFF" />}
               </div>
             </button>
           );

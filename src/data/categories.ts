@@ -35,7 +35,7 @@ export const defaultCategories: Category[] = [
   },
   {
     id: 'wildcard',
-    name: 'Živeľná karta',
+    name: 'Živelná karta',
     description: 'Prekvapenia a flexibilné výzvy',
     icon: 'gift',
     color: '#C5A46D',
