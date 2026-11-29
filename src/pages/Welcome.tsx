@@ -19,38 +19,29 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
       {/* Main content */}
       <div className="flex-1 flex flex-col items-center justify-center px-8">
         {/* Logo */}
-        <img src="/images/logo.png" alt="Sexy Roulette" className="w-[220px] mb-4" style={{ objectFit: 'contain' }} />
+        <img src="/images/logo.png" alt="Sexy Roulette" style={{ width: '220px', objectFit: 'contain', marginBottom: '16px' }} />
 
         {/* Edition */}
-        <p
-          className="text-[8px] font-medium uppercase"
-          style={{ color: '#C5A46D', letterSpacing: '4px', marginBottom: '48px' }}
-        >
+        <p style={{ fontSize: '9px', fontWeight: 500, textTransform: 'uppercase', color: '#C5A46D', letterSpacing: '4px', marginBottom: '32px' }}>
           Christmas Edition
         </p>
 
         {/* Roulette */}
-        <div className="mb-12">
+        <div style={{ marginBottom: '40px' }}>
           <MiniRoulette />
         </div>
 
         {/* Quote */}
-        <p
-          className="font-serif text-[15px] italic text-center leading-relaxed mb-3"
-          style={{ color: '#172B20' }}
-        >
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '17px', fontStyle: 'italic', color: '#172B20', textAlign: 'center', lineHeight: 1.5, marginBottom: '6px' }}>
           &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
-        </p>
-        <p className="text-[12px] text-center mb-14" style={{ color: '#999D96' }}>
-          A little game. Just for the two of us.
         </p>
 
         {/* CTA */}
-        <div className="w-full max-w-[280px] flex flex-col items-center gap-4">
+        <div style={{ width: '100%', maxWidth: '280px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginTop: '48px' }}>
           <Button variant="primary" onClick={onStart} className="w-full">
             Poďme sa hrať
           </Button>
-          <button onClick={onHowToPlay} className="text-[12px] cursor-pointer" style={{ color: '#999D96' }}>
+          <button onClick={onHowToPlay} style={{ fontSize: '13px', cursor: 'pointer', color: '#999D96', background: 'none', border: 'none', fontFamily: "'DM Sans', sans-serif" }}>
             Ako sa hrá?
           </button>
         </div>
@@ -58,11 +49,11 @@ export function Welcome({ onStart, onHowToPlay }: WelcomeProps) {
 
       {/* Bottom */}
       <div
-        className="flex flex-col items-center pb-8 pt-4"
-        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom, 0px) + 72px))' }}
+        className="flex flex-col items-center"
+        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom, 0px) + 72px))', paddingTop: '16px' }}
       >
         <ChristmasTrees count={3} size={26} />
-        <p className="font-script text-[15px] mt-3" style={{ color: '#B51D28' }}>
+        <p style={{ fontFamily: "'Pinyon Script', cursive", fontSize: '16px', color: '#B51D28', marginTop: '12px' }}>
           S láskou, tvoja škriatkyňa &#9825;
         </p>
       </div>
