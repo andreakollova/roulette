@@ -100,18 +100,22 @@ export default function App() {
   // Game complete
   if (game.session?.state === 'game-complete' && page === 'play') {
     return (
-      <GameComplete
-        session={game.session}
-        onPlayAgain={handlePlayAgain}
-        onContinue={handleContinue}
-        onHome={handleHome}
-      />
+      <>
+        <GameComplete
+          session={game.session}
+          onPlayAgain={handlePlayAgain}
+          onContinue={handleContinue}
+          onHome={handleHome}
+        />
+        <BottomNav currentPage={page} onNavigate={handleNavigate} />
+      </>
     );
   }
 
   // Active gameplay
   if (isInGame) {
     return (
+      <>
       <Gameplay
         session={game.session!}
         categories={game.categories}
@@ -130,6 +134,8 @@ export default function App() {
           setFlow('category-select');
         }}
       />
+      <BottomNav currentPage={page} onNavigate={handleNavigate} />
+      </>
     );
   }
 
