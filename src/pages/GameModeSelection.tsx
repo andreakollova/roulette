@@ -25,17 +25,17 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
       style={{ background: '#FEFDFB', padding: '0 24px', paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }}
     >
       {/* Back */}
-      <button onClick={onBack} className="p-2 -ml-1 cursor-pointer mb-4">
+      <button onClick={onBack} style={{ padding: '8px', marginLeft: '-4px', cursor: 'pointer', background: 'none', border: 'none', marginBottom: '16px' }}>
         <ChevronLeft size={22} strokeWidth={1.5} color="#172B20" />
       </button>
 
       {/* Heading */}
-      <div className="flex justify-center pb-10">
-        <img src="/images/aka-bude-nalada.png" alt="Aká bude nálada?" className="w-[170px]" style={{ objectFit: 'contain' }} />
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '36px' }}>
+        <img src="/images/aka-bude-nalada.png" alt="Aká bude nálada?" style={{ width: '170px', objectFit: 'contain' }} />
       </div>
 
       {/* Mode cards */}
-      <div className="flex flex-col gap-3 pb-10">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingBottom: '100px' }}>
         {gameModes.map((mode) => {
           const Icon = modeIcons[mode.icon] || Heart;
           const isDark = mode.id === 'after-dark';
@@ -44,32 +44,44 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
             <button
               key={mode.id}
               onClick={() => onSelect(mode.id)}
-              className="w-full text-left rounded-2xl px-5 py-5 cursor-pointer active:scale-[0.98] transition-transform"
               style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '16px',
+                padding: '20px',
+                borderRadius: '16px',
+                border: 'none',
                 background: isDark ? '#09291B' : '#FFFFFF',
-                border: `1px solid ${isDark ? 'transparent' : '#EDEBE6'}`,
+                cursor: 'pointer',
+                textAlign: 'left',
+                outline: isDark ? 'none' : '1px solid #EDEBE6',
               }}
             >
-              <div className="flex items-center gap-4">
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: isDark ? 'rgba(255,255,255,0.08)' : '#FAF7F1' }}
-                >
-                  <Icon size={18} strokeWidth={1.5} color={isDark ? '#C5A46D' : mode.accentColor} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-[15px] font-semibold" style={{ color: isDark ? '#FAF7F1' : '#172B20' }}>
-                    {mode.name}
-                  </h3>
-                  <p className="text-[11px] mt-0.5" style={{ color: isDark ? 'rgba(255,255,255,0.4)' : '#B5B0A8' }}>
-                    {mode.id === 'sweet-soft' && 'Nežné bozky a dotyky'}
-                    {mode.id === 'little-trouble' && 'Odvážnejšie výzvy'}
-                    {mode.id === 'after-dark' && 'Len pre nás dve'}
-                    {mode.id === 'surprise-me' && 'Nech rozhodne náhoda'}
-                  </p>
-                </div>
-                <ChevronRight size={14} strokeWidth={1.5} color={isDark ? 'rgba(255,255,255,0.25)' : '#999D96'} className="shrink-0" />
+              <div style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: isDark ? 'rgba(255,255,255,0.08)' : '#FAF7F1',
+                flexShrink: 0,
+              }}>
+                <Icon size={18} strokeWidth={1.5} color={isDark ? '#C5A46D' : mode.accentColor} />
               </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: '15px', fontWeight: 600, color: isDark ? '#FAF7F1' : '#172B20' }}>
+                  {mode.name}
+                </div>
+                <div style={{ fontSize: '11px', color: isDark ? 'rgba(255,255,255,0.4)' : '#B5B0A8', marginTop: '2px' }}>
+                  {mode.id === 'sweet-soft' && 'Nežné bozky a dotyky'}
+                  {mode.id === 'little-trouble' && 'Odvážnejšie výzvy'}
+                  {mode.id === 'after-dark' && 'Len pre nás dve'}
+                  {mode.id === 'surprise-me' && 'Nech rozhodne náhoda'}
+                </div>
+              </div>
+              <ChevronRight size={14} strokeWidth={1.5} color={isDark ? 'rgba(255,255,255,0.2)' : '#C5C0B8'} style={{ flexShrink: 0 }} />
             </button>
           );
         })}
