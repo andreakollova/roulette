@@ -16,40 +16,35 @@ export function Welcome({ onStart }: WelcomeProps) {
       style={{ background: '#FEFDFB' }}
     >
       {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-8">
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 24px' }}>
         {/* Logo */}
-        <img src="/images/logo.png" alt="Sexy Roulette" style={{ width: '220px', objectFit: 'contain', marginBottom: '16px' }} />
+        <img src="/images/logo.png" alt="Sexy Roulette" style={{ width: '200px', objectFit: 'contain', marginBottom: '10px' }} />
 
         {/* Edition */}
-        <p style={{ fontSize: '9px', fontWeight: 500, textTransform: 'uppercase', color: '#C5A46D', letterSpacing: '4px', marginBottom: '32px' }}>
+        <p style={{ fontSize: '9px', fontWeight: 500, textTransform: 'uppercase', color: '#C5A46D', letterSpacing: '4px', marginBottom: '24px' }}>
           Christmas Edition
         </p>
 
-        {/* Roulette */}
-        <div style={{ marginBottom: '40px' }}>
+        {/* Roulette - bigger */}
+        <div style={{ marginBottom: '28px' }}>
           <MiniRoulette />
         </div>
 
         {/* Quote */}
-        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '17px', fontStyle: 'italic', color: '#172B20', textAlign: 'center', lineHeight: 1.5, marginBottom: '6px' }}>
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '17px', fontStyle: 'italic', color: '#172B20', textAlign: 'center', lineHeight: 1.5, marginBottom: '28px' }}>
           &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
         </p>
 
         {/* CTA */}
-        <div style={{ width: '100%', maxWidth: '280px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginTop: '48px' }}>
-          <Button variant="primary" onClick={onStart} className="w-full">
-            Poďme sa hrať
-          </Button>
-        </div>
+        <Button variant="primary" onClick={onStart} className="w-full" style={{ maxWidth: '280px' }}>
+          Poďme sa hrať
+        </Button>
       </div>
 
       {/* Bottom */}
-      <div
-        className="flex flex-col items-center"
-        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom, 0px) + 72px))', paddingTop: '16px' }}
-      >
-        <ChristmasTrees count={3} size={26} />
-        <p style={{ fontFamily: "'Pinyon Script', cursive", fontSize: '16px', color: '#B51D28', marginTop: '12px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom, 0px) + 64px))', paddingTop: '12px' }}>
+        <ChristmasTrees count={3} size={24} />
+        <p style={{ fontFamily: "'Pinyon Script', cursive", fontSize: '15px', color: '#B51D28', marginTop: '10px' }}>
           S láskou, tvoja škriatkyňa &#9825;
         </p>
       </div>
@@ -58,7 +53,7 @@ export function Welcome({ onStart }: WelcomeProps) {
 }
 
 function MiniRoulette() {
-  const SIZE = 150;
+  const SIZE = 180;
   const CX = SIZE / 2;
   const CY = SIZE / 2;
   const R = SIZE / 2 - 6;
@@ -75,8 +70,8 @@ function MiniRoulette() {
   return (
     <div className="relative">
       <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10">
-        <svg width="14" height="18" viewBox="0 0 14 18">
-          <path d="M7 18L1 3C0.5 1.5 2 0 3.5 0H10.5C12 0 13.5 1.5 13 3L7 18Z" fill="#C5A46D" />
+        <svg width="16" height="20" viewBox="0 0 16 20">
+          <path d="M8 20L1.5 3.5C1 2 2.5 0.5 4 0.5H12C13.5 0.5 15 2 14.5 3.5L8 20Z" fill="#C5A46D" />
         </svg>
       </div>
       <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}>
@@ -90,14 +85,14 @@ function MiniRoulette() {
             return (
               <g key={i}>
                 <path d={segPath(i)} fill={c} stroke={i % 2 === 0 ? '#8F1721' : '#E5E0D7'} strokeWidth="0.3" />
-                <text x={hx} y={hy} textAnchor="middle" dominantBaseline="central" fontSize="10"
+                <text x={hx} y={hy} textAnchor="middle" dominantBaseline="central" fontSize="12"
                   fill={i % 2 === 0 ? '#FAF7F1' : '#B51D28'} opacity="0.5">&#9829;</text>
               </g>
             );
           })}
-          <circle cx={CX} cy={CY} r={20} fill="#FAF7F1" stroke="#C5A46D" strokeWidth="1" />
-          <circle cx={CX} cy={CY} r={16} fill="#FFFFFF" />
-          <text x={CX} y={CY + 1} textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#B51D28">&#9829;</text>
+          <circle cx={CX} cy={CY} r={24} fill="#FAF7F1" stroke="#C5A46D" strokeWidth="1" />
+          <circle cx={CX} cy={CY} r={20} fill="#FFFFFF" />
+          <text x={CX} y={CY + 1} textAnchor="middle" dominantBaseline="central" fontSize="15" fill="#B51D28">&#9829;</text>
         </svg>
       </motion.div>
     </div>
