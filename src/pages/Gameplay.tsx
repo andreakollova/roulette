@@ -175,17 +175,29 @@ export function Gameplay({
                 spinning={isSpinning}
                 onSpinComplete={handleSpinComplete}
                 reducedMotion={settings.reducedMotion}
+                accentColor={currentPlayer.name === 'A' ? '#B51D28' : '#123B28'}
               />
 
               <div style={{ marginTop: '32px' }} className="w-full max-w-[280px] flex flex-col items-center gap-4">
-                <Button
-                  variant="romantic"
+                <button
                   onClick={handleSpin}
                   disabled={isSpinning}
-                  className="w-full"
+                  style={{
+                    width: '100%',
+                    height: '54px',
+                    borderRadius: '14px',
+                    border: 'none',
+                    background: currentPlayer.name === 'A' ? '#B51D28' : '#123B28',
+                    color: '#FFFFFF',
+                    fontSize: '15px',
+                    fontWeight: 600,
+                    cursor: isSpinning ? 'not-allowed' : 'pointer',
+                    opacity: isSpinning ? 0.5 : 1,
+                    fontFamily: "'DM Sans', sans-serif",
+                  }}
                 >
                   {isSpinning ? 'Točí sa...' : 'Roztočiť'}
-                </Button>
+                </button>
                 <button
                   onClick={onChangeCategories}
                   className="text-[11px] cursor-pointer"

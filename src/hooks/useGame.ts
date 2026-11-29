@@ -10,7 +10,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   mode: 'sweet-soft',
   enabledCategories: defaultCategories.filter((c) => c.enabled).map((c) => c.id),
   enableSpecialCards: true,
-  specialCardProbability: 0.12,
+  specialCardProbability: 0.05,
   preventRepeats: true,
   soundEnabled: false,
   hapticsEnabled: true,

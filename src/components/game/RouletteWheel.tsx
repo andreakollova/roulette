@@ -9,10 +9,8 @@ interface RouletteWheelProps {
   spinning: boolean;
   onSpinComplete: () => void;
   reducedMotion?: boolean;
+  accentColor?: string;
 }
-
-const COLORS_A = '#B51D28';
-const COLORS_B = '#FAF7F1';
 
 const SIZE = 290;
 const CX = SIZE / 2;
@@ -38,6 +36,7 @@ export function RouletteWheel({
   spinning,
   onSpinComplete,
   reducedMotion = false,
+  accentColor = '#B51D28',
 }: RouletteWheelProps) {
   const [rotation, setRotation] = useState(0);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -101,10 +100,10 @@ export function RouletteWheel({
             const startAngle = i * anglePerSegment;
             const endAngle = (i + 1) * anglePerSegment;
             const path = getSegmentPath(CX, CY, RADIUS, startAngle, endAngle);
-            const isRed = i % 2 === 0;
-            const fillColor = isRed ? COLORS_A : COLORS_B;
-            const textColor = isRed ? '#FAF7F1' : '#172B20';
-            const heartColor = isRed ? '#FAF7F1' : '#B51D28';
+            const isColored = i % 2 === 0;
+            const fillColor = isColored ? accentColor : '#FAF7F1';
+            const textColor = isColored ? '#FAF7F1' : '#172B20';
+            const heartColor = isColored ? '#FAF7F1' : accentColor;
             const midAngle = (startAngle + endAngle) / 2;
             const labelPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.6);
             const heartPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.32);
@@ -113,7 +112,7 @@ export function RouletteWheel({
 
             return (
               <g key={cat.id}>
-                <path d={path} fill={fillColor} stroke={isRed ? '#8F1721' : '#E5E0D7'} strokeWidth="0.4" />
+                <path d={path} fill={fillColor} stroke={isColored ? accentColor : '#E5E0D7'} strokeWidth="0.4" />
                 <text
                   x={heartPos.x} y={heartPos.y}
                   textAnchor="middle" dominantBaseline="central"
