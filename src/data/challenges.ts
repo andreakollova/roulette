@@ -26,8 +26,7 @@ export const defaultChallenges: Challenge[] = [
   { id: 'k20', categoryId: 'kisses', title: 'Nechaj ju zavrieť oči a prekvap ju miestom bozku', modes: allModes, enabled: true, custom: false, favourite: false },
 
   // TOUCH & MASSAGE
-  { id: 't1', categoryId: 'touch-massage', title: 'Jemne jej prejdi končekmi prstov po chrbte', modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 't2', categoryId: 'touch-massage', title: 'Pohlaď ju po krku so zatvorenými očami', modes: allModes, enabled: true, custom: false, favourite: false },
+{ id: 't2', categoryId: 'touch-massage', title: 'Pohlaď ju po krku so zatvorenými očami', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't3', categoryId: 'touch-massage', title: 'Nakresli jej prstom srdce na chrbát', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't4', categoryId: 'touch-massage', title: 'Pomaly jej prejdi rukou po vlasoch', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't5', categoryId: 'touch-massage', title: 'Pohlaď ju po vnútornej strane predlaktia', modes: allModes, enabled: true, custom: false, favourite: false },

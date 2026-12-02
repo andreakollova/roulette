@@ -12,6 +12,7 @@ interface ChallengeCardProps {
   onToggleFavourite: () => void;
   isFavourite: boolean;
   onStartTimer?: () => void;
+  playerColor?: string;
 }
 
 export function ChallengeCard({
@@ -23,6 +24,7 @@ export function ChallengeCard({
   onToggleFavourite,
   isFavourite,
   onStartTimer,
+  playerColor = '#B51D28',
 }: ChallengeCardProps) {
   return (
     <motion.div
@@ -76,9 +78,23 @@ export function ChallengeCard({
 
       {/* Actions */}
       <div className="w-full flex flex-col gap-2" style={{ marginTop: '32px' }}>
-        <Button variant="romantic" onClick={onComplete} className="w-full">
+        <button
+          onClick={onComplete}
+          style={{
+            width: '100%',
+            height: '54px',
+            borderRadius: '14px',
+            border: 'none',
+            background: playerColor,
+            color: '#FFFFFF',
+            fontSize: '15px',
+            fontWeight: 600,
+            cursor: 'pointer',
+            fontFamily: "'DM Sans', sans-serif",
+          }}
+        >
           Splnené &#9825;
-        </Button>
+        </button>
         <div className="flex gap-3">
           <button
             onClick={onReplace}

@@ -142,6 +142,7 @@ export function Gameplay({
                 onReplace={onReplace}
                 onToggleFavourite={() => onToggleFavourite(session.currentChallenge!)}
                 isFavourite={isFavourite(session.currentChallenge.id)}
+                playerColor={currentPlayer.name === 'A' ? '#B51D28' : '#123B28'}
                 onStartTimer={
                   session.currentChallenge.duration ? () => setShowTimer(true) : undefined
                 }
