@@ -74,5 +74,6 @@ export const defaultChallenges: Challenge[] = [
   { id: 'w20', categoryId: 'wildcard', title: 'Sadni si jej obkročmo na stehná, pritlač sa k nej a pomaly ju bozkávaj po krku', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w21', categoryId: 'wildcard', title: 'Jemne ju chyť za vlasy, zakloň jej hlavu a pomaly ju bozkávaj po krku', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 'w22', categoryId: 'wildcard', title: 'Chyť ju zozadu za boky, pritiahni si ju zadkom tesne k sebe a pomaly ju bozkávaj po celom chrbte', modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 'w23', categoryId: 'wildcard', title: 'Jemne ju kusni do spodnej pery a potom ju pomaly pobozkaj', modes: allModes, enabled: true, custom: false, favourite: false },
 
 ];
