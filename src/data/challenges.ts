@@ -38,7 +38,7 @@ export const defaultChallenges: Challenge[] = [
   { id: 't11', categoryId: 'touch-massage', title: 'Nechaj ju zavrieť oči a prekvap ju nežným dotykom', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't12', categoryId: 'touch-massage', title: 'Prstom jej nakresli na dlaň tajný odkaz, ktorý musí uhádnuť', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't13', categoryId: 'touch-massage', title: 'Pridrž si ju v objatí na 30 sekúnd', duration: 30, modes: allModes, enabled: true, custom: false, favourite: false },
-  { id: 't14', categoryId: 'touch-massage', title: 'Masíruj jej krk 60 sekúnd', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
+  { id: 't14', categoryId: 'touch-massage', title: 'Zvodnе jej masíruj krk 60 sekúnd', duration: 60, modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't15', categoryId: 'touch-massage', title: 'Jemne jej masíruj pokožku hlavy', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't16', categoryId: 'touch-massage', title: 'Masíruj jej ramená a šepkaj jej komplimenty', modes: allModes, enabled: true, custom: false, favourite: false },
   { id: 't17', categoryId: 'touch-massage', title: 'Dopraj jej masáž dlaní', modes: allModes, enabled: true, custom: false, favourite: false },
