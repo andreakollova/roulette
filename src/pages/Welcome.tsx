@@ -36,15 +36,15 @@ export function Welcome({ onStart }: WelcomeProps) {
           style={{ width: '200px', objectFit: 'contain', marginBottom: '16px', filter: 'invert(1) brightness(2)' }}
         />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '48px' }}>
-          <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
-            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" opacity="0.3" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '48px' }}>
+          <svg width="10" height="12" viewBox="0 0 14 16" fill="none">
+            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" />
           </svg>
-          <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#FFFFFF', letterSpacing: '5px', opacity: 0.6 }}>
+          <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#FFFFFF', letterSpacing: '5px' }}>
             Christmas Edition
           </span>
-          <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
-            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" opacity="0.3" />
+          <svg width="10" height="12" viewBox="0 0 14 16" fill="none">
+            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" />
           </svg>
         </div>
 
