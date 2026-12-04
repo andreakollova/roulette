@@ -24,9 +24,13 @@ export function Welcome({ onStart }: WelcomeProps) {
           style={{ width: '200px', objectFit: 'contain', marginBottom: '16px', filter: 'invert(1) brightness(2)' }}
         />
 
-        <p style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px', marginBottom: '48px' }}>
-          Christmas Edition
-        </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '48px' }}>
+          <span style={{ fontSize: '14px' }}>&#127876;</span>
+          <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px' }}>
+            Christmas Edition
+          </span>
+          <span style={{ fontSize: '14px' }}>&#127876;</span>
+        </div>
 
         {/* Spinning wheel */}
         <motion.div style={{ marginBottom: '48px' }}>
@@ -39,7 +43,7 @@ export function Welcome({ onStart }: WelcomeProps) {
           fontSize: '15px',
           fontWeight: 400,
           fontStyle: 'italic',
-          color: '#CCCCCC',
+          color: '#FFFFFF',
           textAlign: 'center',
           lineHeight: 1.5,
           marginBottom: '24px',
