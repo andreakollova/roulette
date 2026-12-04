@@ -9,8 +9,8 @@ import { pickRandom, generateId } from '../utils/random';
 const DEFAULT_SETTINGS: GameSettings = {
   mode: 'sweet-soft',
   enabledCategories: defaultCategories.filter((c) => c.enabled).map((c) => c.id),
-  enableSpecialCards: true,
-  specialCardProbability: 0.05,
+  enableSpecialCards: false,
+  specialCardProbability: 0,
   preventRepeats: true,
   soundEnabled: false,
   hapticsEnabled: true,
@@ -67,22 +67,55 @@ export function useGame() {
     updateSettings({ mode, enabledCategories: enabledCats });
   }, [updateSettings]);
 
+  // Words that mark "vlhká" challenges - only after round 3
+  const isVlhkaChallenge = useCallback((ch: Challenge) => {
+    const t = ch.title.toLowerCase();
+    return t.includes('vlhká') || t.includes('vlož jeden prst') || t.includes('hraj sa s ňou');
+  }, []);
+
   const getAvailableChallenges = useCallback((): Challenge[] => {
     if (!session) return [];
     const enabledCats = session.enabledCategories;
     let available = challenges.filter(
       (ch) => ch.enabled && enabledCats.includes(ch.categoryId) && ch.modes.includes(session.mode)
     );
+    // Filter out vlhká challenges before round 3
+    if (session.completedChallenges < 3) {
+      available = available.filter((ch) => !isVlhkaChallenge(ch));
+    }
     if (settings.preventRepeats && available.length > 0) {
       const unused = available.filter((ch) => !session.usedChallengeIds.includes(ch.id));
       if (unused.length > 0) available = unused;
-      // If all used, reset the pool
+      // If all used, return empty to trigger final card
     }
     return available;
-  }, [session, challenges, settings.preventRepeats]);
+  }, [session, challenges, settings.preventRepeats, isVlhkaChallenge]);
+
+  const FINAL_CHALLENGE: Challenge = {
+    id: 'final',
+    categoryId: 'wildcard',
+    title: 'Fuck her.',
+    description: 'Jemne či vášnivo. Interpretuj si to po svojom.\n\nPrešli ste všetkými výzvami. Ak sa ešte chcete hrať, zatočte znova.',
+    modes: ['sweet-soft', 'little-trouble', 'after-dark', 'surprise-me'],
+    enabled: true,
+    custom: false,
+    favourite: false,
+  };
 
   const spinWheel = useCallback((): { categoryId: string; challenge: Challenge | null; specialCard: SpecialCard | null } => {
     if (!session) return { categoryId: '', challenge: null, specialCard: null };
+
+    const available = getAvailableChallenges();
+
+    // All challenges used → show final card
+    const enabledCats = session.enabledCategories;
+    const allForMode = challenges.filter(
+      (ch) => ch.enabled && enabledCats.includes(ch.categoryId) && ch.modes.includes(session.mode)
+    );
+    const unused = allForMode.filter((ch) => !session.usedChallengeIds.includes(ch.id));
+    if (unused.length === 0) {
+      return { categoryId: 'wildcard', challenge: FINAL_CHALLENGE, specialCard: null };
+    }
 
     // Check for special card
     if (settings.enableSpecialCards && Math.random() < settings.specialCardProbability) {
@@ -90,13 +123,12 @@ export function useGame() {
       return { categoryId: 'special', challenge: null, specialCard: special };
     }
 
-    const available = getAvailableChallenges();
     if (available.length === 0) return { categoryId: '', challenge: null, specialCard: null };
 
     // Pick random challenge
     const challenge = pickRandom(available);
     return { categoryId: challenge.categoryId, challenge, specialCard: null };
-  }, [session, settings, getAvailableChallenges]);
+  }, [session, settings, getAvailableChallenges, challenges]);
 
   const revealChallenge = useCallback((challenge: Challenge | null, specialCard: SpecialCard | null) => {
     setSession((prev) => {
@@ -121,6 +153,8 @@ export function useGame() {
         : prev.currentPlayerIndex;
       const newRound = nextPlayerIndex === 0 ? prev.round + 1 : prev.round;
       const isComplete = settings.maxRounds !== null && newRound > settings.maxRounds;
+      // If final card was just completed, reset the pool for replay
+      const wasFinal = prev.currentChallenge?.id === 'final';
       return {
         ...prev,
         currentChallenge: null,
@@ -128,6 +162,7 @@ export function useGame() {
         completedChallenges: prev.completedChallenges + 1,
         currentPlayerIndex: nextPlayerIndex,
         round: newRound,
+        usedChallengeIds: wasFinal ? [] : prev.usedChallengeIds,
         state: isComplete ? 'game-complete' : 'ready',
       };
     });
