@@ -35,8 +35,8 @@ export function Welcome({ onStart }: WelcomeProps) {
 
         {/* Quote */}
         <p style={{
-          fontFamily: "'DM Sans', sans-serif",
-          fontSize: '15px',
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: '18px',
           fontWeight: 400,
           fontStyle: 'italic',
           color: '#888',
