@@ -69,6 +69,7 @@ export default function App() {
   };
 
   const handleNavigate = (p: Page) => {
+    setFlow('idle');
     if (p === 'play') {
       if (game.session && game.session.state !== 'game-complete') {
         setPage('play');
@@ -149,7 +150,7 @@ export default function App() {
         onToggleFavourite={game.toggleFavourite}
         isFavourite={game.isFavourite}
         onSetState={game.setState}
-        onEnd={game.endGame}
+        onEnd={handleHome}
         onChangeCategories={() => {
           setSetupMode(game.session!.mode);
           setFlow('category-select');
