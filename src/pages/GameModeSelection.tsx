@@ -78,7 +78,7 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>{mode.name}</span>
                   {mode.id === 'after-dark' && (
-                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#B51D28', background: '#B51D2818', padding: '2px 8px', borderRadius: '10px' }}>
+                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#FFFFFF', background: '#B51D28', padding: '3px 8px', borderRadius: '10px' }}>
                       Recommended
                     </span>
                   )}
