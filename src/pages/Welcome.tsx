@@ -15,14 +15,23 @@ export function Welcome({ onStart }: WelcomeProps) {
     >
       <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px' }}>
         {/* Logo */}
-        <motion.img
+        <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          src="/images/logo.png"
-          alt="Sexy Roulette"
-          style={{ width: '200px', objectFit: 'contain', marginBottom: '16px', filter: 'brightness(1.1) invert(1)' }}
-        />
+          style={{ marginBottom: '16px', textAlign: 'center' }}
+        >
+          <h1 style={{
+            fontFamily: "'Pinyon Script', cursive",
+            fontSize: '56px',
+            fontWeight: 400,
+            color: '#FFFFFF',
+            lineHeight: 0.85,
+          }}>
+            <span style={{ display: 'block' }}>Sexy</span>
+            <span style={{ display: 'block' }}>Roulette</span>
+          </h1>
+        </motion.div>
 
         <p style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px', marginBottom: '48px' }}>
           Christmas Edition
