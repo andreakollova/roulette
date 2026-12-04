@@ -15,23 +15,14 @@ export function Welcome({ onStart }: WelcomeProps) {
     >
       <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px' }}>
         {/* Logo */}
-        <motion.div
+        <motion.img
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          style={{ marginBottom: '16px', textAlign: 'center' }}
-        >
-          <h1 style={{
-            fontFamily: "'Pinyon Script', cursive",
-            fontSize: '56px',
-            fontWeight: 400,
-            color: '#FFFFFF',
-            lineHeight: 0.85,
-          }}>
-            <span style={{ display: 'block' }}>Sexy</span>
-            <span style={{ display: 'block' }}>Roulette</span>
-          </h1>
-        </motion.div>
+          src="/images/logo.png"
+          alt="Sexy Roulette"
+          style={{ width: '200px', objectFit: 'contain', marginBottom: '16px', filter: 'invert(1) brightness(2)' }}
+        />
 
         <p style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px', marginBottom: '48px' }}>
           Christmas Edition
@@ -45,13 +36,13 @@ export function Welcome({ onStart }: WelcomeProps) {
         {/* Quote */}
         <p style={{
           fontFamily: "'Cormorant Garamond', serif",
-          fontSize: '18px',
+          fontSize: '15px',
           fontWeight: 400,
           fontStyle: 'italic',
-          color: '#888',
+          color: '#CCCCCC',
           textAlign: 'center',
           lineHeight: 1.5,
-          marginBottom: '48px',
+          marginBottom: '24px',
         }}>
           Dnes necháme trochu rozhodovať náhodu.
         </p>
