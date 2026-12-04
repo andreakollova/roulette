@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
-import { Heart, RefreshCw, SkipForward, Clock } from 'lucide-react';
+import { RefreshCw, SkipForward, Clock } from 'lucide-react';
 import { Challenge, Category } from '../../types/game';
-import { Button } from '../ui/Button';
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -21,96 +20,74 @@ export function ChallengeCard({
   onComplete,
   onSkip,
   onReplace,
-  onToggleFavourite,
-  isFavourite,
-  onStartTimer,
   playerColor = '#B51D28',
 }: ChallengeCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.35 }}
       className="flex flex-col items-center"
     >
       {/* Category */}
-      <span className="text-[10px] font-medium uppercase mb-4" style={{ color: category?.color || '#999D96', letterSpacing: '2px', textAlign: 'center' }}>
+      <span style={{ fontSize: '10px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '3px', color: playerColor, marginBottom: '20px', textAlign: 'center' }}>
         {category?.name || ''}
       </span>
 
       {/* Image */}
       {challenge.image && (
-        <img
-          src={challenge.image}
-          alt=""
-          style={{ width: '220px', height: 'auto', objectFit: 'contain', marginBottom: '24px' }}
-        />
+        <img src={challenge.image} alt="" style={{ width: '220px', height: 'auto', objectFit: 'contain', marginBottom: '24px' }} />
       )}
 
       {/* Title */}
       {challenge.title && (
-        <h2 className="font-serif text-[22px] font-semibold leading-snug text-center" style={{ color: '#172B20', marginBottom: '8px' }}>
+        <h2 style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: '24px',
+          fontWeight: 700,
+          color: '#FFFFFF',
+          textAlign: 'center',
+          lineHeight: 1.35,
+          marginBottom: '8px',
+        }}>
           {challenge.title}
         </h2>
       )}
 
       {/* Description */}
       {challenge.description && (
-        <p className="text-[13px] leading-relaxed text-center" style={{ color: '#999D96', marginBottom: '8px' }}>
+        <p style={{ fontSize: '14px', color: '#888', textAlign: 'center', lineHeight: 1.5, marginBottom: '8px', whiteSpace: 'pre-line' }}>
           {challenge.description}
         </p>
       )}
 
-      {/* Timer */}
-      {challenge.duration && (
-        <div className="flex items-center justify-center gap-2" style={{ marginBottom: '8px' }}>
-          <Clock size={14} strokeWidth={1.5} color="#B5B0A8" />
-          <span className="text-[12px]" style={{ color: '#B5B0A8' }}>
-            {challenge.duration >= 60 ? `${Math.floor(challenge.duration / 60)} min` : `${challenge.duration} sek`}
-          </span>
-          {onStartTimer && (
-            <button onClick={onStartTimer} className="ml-1 text-[11px] font-medium cursor-pointer underline" style={{ color: '#123B28', textUnderlineOffset: '2px' }}>
-              Spustiť
-            </button>
-          )}
-        </div>
-      )}
-
       {/* Actions */}
-      <div className="w-full flex flex-col gap-2" style={{ marginTop: '32px' }}>
-        <button
+      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '40px' }}>
+        <motion.button
+          whileTap={{ scale: 0.96 }}
           onClick={onComplete}
           style={{
-            width: '100%',
-            height: '54px',
-            borderRadius: '14px',
-            border: 'none',
-            background: playerColor,
-            color: '#FFFFFF',
-            fontSize: '15px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            fontFamily: "'DM Sans', sans-serif",
+            width: '100%', height: '56px', borderRadius: '28px', border: 'none',
+            background: playerColor, color: '#FFFFFF', fontSize: '16px', fontWeight: 700,
+            cursor: 'pointer', fontFamily: "'DM Sans', sans-serif",
           }}
         >
-          Splnené &#9825;
-        </button>
-        <div className="flex gap-3">
+          Splnené
+        </motion.button>
+        <div style={{ display: 'flex', gap: '8px' }}>
           <button
             onClick={onReplace}
-            className="flex-1 flex items-center justify-center gap-1.5 cursor-pointer py-3"
-            style={{ color: '#777D73' }}
+            style={{ flex: 1, padding: '14px', borderRadius: '28px', border: '1px solid #222', background: 'none', fontSize: '13px', color: '#888', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif" }}
           >
             <RefreshCw size={14} strokeWidth={1.5} />
-            <span className="text-[13px]">Vymeniť</span>
+            Ďalšia
           </button>
           <button
             onClick={onSkip}
-            className="flex-1 flex items-center justify-center gap-1.5 cursor-pointer py-3"
-            style={{ color: '#B5B0A8' }}
+            style={{ flex: 1, padding: '14px', borderRadius: '28px', border: 'none', background: 'none', fontSize: '13px', color: '#555', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif" }}
           >
             <SkipForward size={14} strokeWidth={1.5} />
-            <span className="text-[13px]">Preskočiť</span>
+            Preskočiť
           </button>
         </div>
       </div>

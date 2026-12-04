@@ -6,7 +6,6 @@ import { RouletteWheel } from '../components/game/RouletteWheel';
 import { ChallengeCard } from '../components/game/ChallengeCard';
 import { SpecialCardDisplay } from '../components/game/SpecialCardDisplay';
 import { ChallengeTimer } from '../components/game/ChallengeTimer';
-import { Button } from '../components/ui/Button';
 
 interface GameplayProps {
   session: GameSession;
@@ -25,25 +24,12 @@ interface GameplayProps {
 }
 
 export function Gameplay({
-  session,
-  categories,
-  settings,
-  onSpin,
-  onReveal,
-  onComplete,
-  onSkip,
-  onReplace,
-  onToggleFavourite,
-  isFavourite,
-  onSetState,
-  onEnd,
-  onChangeCategories,
+  session, categories, settings, onSpin, onReveal, onComplete, onSkip, onReplace,
+  onToggleFavourite, isFavourite, onSetState, onEnd, onChangeCategories,
 }: GameplayProps) {
   const [showTimer, setShowTimer] = useState(false);
   const [spinResult, setSpinResult] = useState<{
-    categoryId: string;
-    challenge: Challenge | null;
-    specialCard: SpecialCard | null;
+    categoryId: string; challenge: Challenge | null; specialCard: SpecialCard | null;
   } | null>(null);
 
   const currentPlayer = session.players[session.currentPlayerIndex];
@@ -54,6 +40,7 @@ export function Gameplay({
 
   const isSpinning = session.state === 'spinning';
   const isRevealed = session.state === 'challenge-revealed';
+  const playerColor = currentPlayer.name === 'A' ? '#B51D28' : '#1DB954';
 
   const handleSpin = useCallback(() => {
     if (isSpinning) return;
@@ -76,50 +63,34 @@ export function Gameplay({
     : null;
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: '#FEFDFB', padding: '0 24px' }}>
-      {/* Minimal header */}
-      <div
-        className="flex items-center justify-between"
-        style={{ paddingTop: 'max(14px, env(safe-area-inset-top, 14px))' }}
-      >
-        <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: currentPlayer.name === 'A' ? '#B51D28' : '#123B28' }}>
+    <div className="min-h-dvh flex flex-col" style={{ background: '#0A0A0A', padding: '0 24px', paddingBottom: '80px' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 'max(14px, env(safe-area-inset-top, 14px))' }}>
+        <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: playerColor }}>
           Kolo {String(session.round).padStart(2, '0')}
         </span>
-        <button
-          onClick={onEnd}
-          className="p-2 -mr-2 cursor-pointer"
-          aria-label="Ukončiť"
-        >
-          <X size={18} strokeWidth={1.5} color="#B5B0A8" />
+        <button onClick={onEnd} style={{ padding: '8px', cursor: 'pointer', background: 'none', border: 'none' }}>
+          <X size={18} strokeWidth={1.5} color="#444" />
         </button>
       </div>
 
-      {/* Player indicator */}
-      <div className="text-center px-6 pb-3">
-        <div className="flex items-center justify-center gap-2">
-          <div
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-semibold text-white"
-            style={{ background: currentPlayer.name === 'A' ? '#B51D28' : '#123B28' }}
-          >
-            {currentPlayer.name}
-          </div>
-          <p className="font-serif text-[18px] font-semibold" style={{ color: '#172B20' }}>
-            si na rade &#9825;
-          </p>
+      {/* Player */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '12px 0' }}>
+        <div style={{
+          width: '32px', height: '32px', borderRadius: '50%',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: playerColor, fontSize: '13px', fontWeight: 700, color: '#FFFFFF',
+        }}>
+          {currentPlayer.name}
         </div>
+        <span style={{ fontSize: '16px', fontWeight: 600, color: '#FFFFFF' }}>si na rade</span>
       </div>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-5">
+      {/* Main */}
+      <div className="flex-1 flex flex-col items-center justify-center">
         <AnimatePresence mode="wait">
           {showTimer && session.currentChallenge?.duration ? (
-            <motion.div
-              key="timer"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="w-full max-w-[340px]"
-            >
+            <motion.div key="timer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="w-full max-w-[340px]">
               <ChallengeTimer
                 duration={session.currentChallenge.duration}
                 onFinish={() => { setShowTimer(false); onComplete(); }}
@@ -127,13 +98,7 @@ export function Gameplay({
               />
             </motion.div>
           ) : isRevealed && session.currentChallenge ? (
-            <motion.div
-              key="challenge"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="w-full max-w-[340px]"
-            >
+            <motion.div key="challenge" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="w-full max-w-[340px]">
               <ChallengeCard
                 challenge={session.currentChallenge}
                 category={currentCategory}
@@ -142,68 +107,39 @@ export function Gameplay({
                 onReplace={onReplace}
                 onToggleFavourite={() => onToggleFavourite(session.currentChallenge!)}
                 isFavourite={isFavourite(session.currentChallenge.id)}
-                playerColor={currentPlayer.name === 'A' ? '#B51D28' : '#123B28'}
-                onStartTimer={
-                  session.currentChallenge.duration ? () => setShowTimer(true) : undefined
-                }
+                onStartTimer={session.currentChallenge.duration ? () => setShowTimer(true) : undefined}
+                playerColor={playerColor}
               />
             </motion.div>
           ) : isRevealed && session.currentSpecialCard ? (
-            <motion.div
-              key="special"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="w-full max-w-[340px]"
-            >
-              <SpecialCardDisplay
-                card={session.currentSpecialCard}
-                onAccept={onComplete}
-                onSkip={onSkip}
-              />
+            <motion.div key="special" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="w-full max-w-[340px]">
+              <SpecialCardDisplay card={session.currentSpecialCard} onAccept={onComplete} onSkip={onSkip} />
             </motion.div>
           ) : (
-            <motion.div
-              key="wheel"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex flex-col items-center"
-            >
+            <motion.div key="wheel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center">
               <RouletteWheel
                 categories={enabledCats}
                 targetCategoryId={targetCategoryId}
                 spinning={isSpinning}
                 onSpinComplete={handleSpinComplete}
                 reducedMotion={settings.reducedMotion}
-                accentColor={currentPlayer.name === 'A' ? '#B51D28' : '#123B28'}
+                accentColor={playerColor}
               />
-
-              <div style={{ marginTop: '32px' }} className="w-full max-w-[280px] flex flex-col items-center gap-4">
-                <button
+              <div style={{ marginTop: '32px', width: '100%', maxWidth: '280px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
+                <motion.button
+                  whileTap={{ scale: 0.96 }}
                   onClick={handleSpin}
                   disabled={isSpinning}
                   style={{
-                    width: '100%',
-                    height: '54px',
-                    borderRadius: '14px',
-                    border: 'none',
-                    background: currentPlayer.name === 'A' ? '#B51D28' : '#123B28',
-                    color: '#FFFFFF',
-                    fontSize: '15px',
-                    fontWeight: 600,
-                    cursor: isSpinning ? 'not-allowed' : 'pointer',
-                    opacity: isSpinning ? 0.5 : 1,
+                    width: '100%', height: '56px', borderRadius: '28px', border: 'none',
+                    background: playerColor, color: '#FFFFFF', fontSize: '16px', fontWeight: 700,
+                    cursor: isSpinning ? 'not-allowed' : 'pointer', opacity: isSpinning ? 0.5 : 1,
                     fontFamily: "'DM Sans', sans-serif",
                   }}
                 >
                   {isSpinning ? 'Točí sa...' : 'Roztočiť'}
-                </button>
-                <button
-                  onClick={onChangeCategories}
-                  className="text-[11px] cursor-pointer"
-                  style={{ color: '#B5B0A8' }}
-                >
+                </motion.button>
+                <button onClick={onChangeCategories} style={{ fontSize: '12px', color: '#444', cursor: 'pointer', background: 'none', border: 'none', fontFamily: "'DM Sans', sans-serif" }}>
                   Zmeniť kategórie
                 </button>
               </div>

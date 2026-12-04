@@ -11,11 +11,8 @@ interface ModalProps {
 
 export function Modal({ open, onClose, children, title }: ModalProps) {
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (open) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
@@ -27,8 +24,7 @@ export function Modal({ open, onClose, children, title }: ModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
-          style={{ background: 'rgba(0,0,0,0.3)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: 'rgba(0,0,0,0.6)' }}
           onClick={onClose}
         >
           <motion.div
@@ -37,24 +33,15 @@ export function Modal({ open, onClose, children, title }: ModalProps) {
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-t-2xl sm:rounded-2xl w-full sm:max-w-[440px] max-h-[85vh] overflow-y-auto"
-            style={{ paddingBottom: 'env(safe-area-inset-bottom, 16px)' }}
+            style={{ background: '#1A1A1A', borderTopLeftRadius: '20px', borderTopRightRadius: '20px', width: '100%', maxWidth: '440px', maxHeight: '85vh', overflow: 'auto', paddingBottom: 'env(safe-area-inset-bottom, 16px)' }}
           >
-            <div className="flex items-center justify-between p-5 pb-0">
-              {title && (
-                <h3 className="font-serif text-xl font-semibold" style={{ color: '#172B20' }}>
-                  {title}
-                </h3>
-              )}
-              <button
-                onClick={onClose}
-                className="ml-auto p-2 rounded-full hover:bg-black/5 transition-colors cursor-pointer"
-                aria-label="Zavriet"
-              >
-                <X size={20} strokeWidth={1.5} color="#777D73" />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 0' }}>
+              {title && <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#FFFFFF' }}>{title}</h3>}
+              <button onClick={onClose} style={{ marginLeft: 'auto', padding: '8px', cursor: 'pointer', background: 'none', border: 'none' }}>
+                <X size={20} strokeWidth={1.5} color="#666" />
               </button>
             </div>
-            <div className="p-5">{children}</div>
+            <div style={{ padding: '20px' }}>{children}</div>
           </motion.div>
         </motion.div>
       )}

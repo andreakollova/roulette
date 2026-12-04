@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Plus, Trash2, Heart } from 'lucide-react';
+import { Plus, Trash2, Heart, Eye, EyeOff } from 'lucide-react';
 import { Challenge, Category, GameMode } from '../types/game';
-import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
 import { generateId } from '../utils/random';
 
@@ -16,100 +14,100 @@ interface CustomCardsProps {
   isFavourite: (id: string) => boolean;
 }
 
-export function CustomCards({ challenges, categories, onAdd, onRemove, onToggleFavourite, isFavourite }: CustomCardsProps) {
+export function CustomCards({ challenges, categories, onAdd, onRemove, onUpdate, onToggleFavourite, isFavourite }: CustomCardsProps) {
   const [showAdd, setShowAdd] = useState(false);
   const [title, setTitle] = useState('');
   const [categoryId, setCategoryId] = useState(categories[0]?.id || '');
-
-  const customChallenges = challenges.filter((c) => c.custom);
+  const [viewCategory, setViewCategory] = useState<string | null>(null);
 
   const handleAdd = () => {
     if (!title.trim()) return;
     onAdd({
-      id: generateId(),
-      categoryId,
-      title: title.trim(),
+      id: generateId(), categoryId, title: title.trim(),
       modes: ['sweet-soft', 'little-trouble', 'after-dark', 'surprise-me'] as GameMode[],
-      enabled: true,
-      custom: true,
-      favourite: false,
+      enabled: true, custom: true, favourite: false,
     });
     setTitle('');
     setShowAdd(false);
   };
 
+  // Group by category
+  const grouped = categories.map((cat) => ({
+    ...cat,
+    items: challenges.filter((ch) => ch.categoryId === cat.id),
+  }));
+
   return (
-    <div className="min-h-dvh" style={{ background: '#FEFDFB', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '96px' }}>
-      <div className="max-w-[360px] mx-auto">
-        <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
-          Naše kartičky
-        </h1>
-        <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
-          Vlastné výzvy len pre vás.
-        </p>
+    <div style={{ background: '#0A0A0A', minHeight: '100dvh', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '100px' }}>
+      <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>Kartičky</h1>
+      <p style={{ fontSize: '14px', color: '#555', marginBottom: '24px' }}>Všetky výzvy podľa kategórií.</p>
 
-        <button
-          onClick={() => setShowAdd(true)}
-          className="w-full flex items-center justify-center gap-2 h-[48px] rounded-xl border border-dashed cursor-pointer transition-all active:bg-white"
-          style={{ borderColor: '#D4D0C8', color: '#999D96' }}
-        >
-          <Plus size={16} strokeWidth={1.5} />
-          <span className="text-[13px] font-medium">Pridať kartičku</span>
-        </button>
+      {/* Add button */}
+      <button
+        onClick={() => setShowAdd(true)}
+        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', height: '48px', borderRadius: '14px', border: '1px dashed #333', background: 'none', color: '#666', cursor: 'pointer', fontSize: '13px', fontFamily: "'DM Sans'", marginBottom: '24px' }}
+      >
+        <Plus size={16} strokeWidth={1.5} />
+        Pridať kartičku
+      </button>
 
-        {customChallenges.length > 0 && (
-          <div className="flex flex-col gap-2 mt-6">
-            {customChallenges.map((ch) => {
-              const cat = categories.find((c) => c.id === ch.categoryId);
-              return (
-                <div
-                  key={ch.id}
-                  className="flex items-center gap-3 p-4 rounded-xl"
-                  style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}
-                >
-                  <div className="w-1 h-8 rounded-full shrink-0" style={{ background: cat?.color || '#E5E0D7' }} />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-medium truncate" style={{ color: '#172B20' }}>{ch.title}</p>
-                    <p className="text-[11px] mt-0.5" style={{ color: '#999D96' }}>{cat?.name}</p>
-                  </div>
-                  <button onClick={() => onToggleFavourite(ch)} className="p-1.5 cursor-pointer">
-                    <Heart size={15} strokeWidth={1.5} color="#B51D28" fill={isFavourite(ch.id) ? '#B51D28' : 'none'} />
-                  </button>
-                  <button onClick={() => onRemove(ch.id)} className="p-1.5 cursor-pointer">
-                    <Trash2 size={15} strokeWidth={1.5} color="#B5B0A8" />
+      {/* Categories */}
+      {grouped.map((cat) => (
+        <div key={cat.id} style={{ marginBottom: '24px' }}>
+          <button
+            onClick={() => setViewCategory(viewCategory === cat.id ? null : cat.id)}
+            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 0', cursor: 'pointer', background: 'none', border: 'none', borderBottom: '1px solid #1A1A1A' }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: cat.color }} />
+              <span style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF' }}>{cat.name}</span>
+              <span style={{ fontSize: '12px', color: '#555' }}>{cat.items.length}</span>
+            </div>
+            {viewCategory === cat.id ? <EyeOff size={16} color="#444" /> : <Eye size={16} color="#444" />}
+          </button>
+
+          {viewCategory === cat.id && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', paddingTop: '8px' }}>
+              {cat.items.map((ch) => (
+                <div key={ch.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 14px', borderRadius: '10px', background: '#141414' }}>
+                  <p style={{ flex: 1, fontSize: '13px', color: ch.enabled ? '#CCC' : '#555', lineHeight: 1.4 }}>{ch.title || '(obrázok)'}</p>
+                  {ch.custom && (
+                    <button onClick={() => onRemove(ch.id)} style={{ padding: '4px', cursor: 'pointer', background: 'none', border: 'none' }}>
+                      <Trash2 size={14} color="#444" />
+                    </button>
+                  )}
+                  <button onClick={() => onUpdate(ch.id, { enabled: !ch.enabled })} style={{ padding: '4px', cursor: 'pointer', background: 'none', border: 'none' }}>
+                    {ch.enabled ? <Eye size={14} color="#666" /> : <EyeOff size={14} color="#333" />}
                   </button>
                 </div>
-              );
-            })}
-          </div>
-        )}
-
-        <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Nová kartička">
-          <div className="flex flex-col gap-4">
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Názov výzvy"
-              className="w-full h-[48px] px-4 rounded-xl text-[15px] outline-none"
-              style={{ background: '#FAF9F7', border: '1.5px solid #E8E4DC', color: '#172B20' }}
-            />
-            <select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full h-[48px] px-4 rounded-xl text-[15px] outline-none cursor-pointer"
-              style={{ background: '#FAF9F7', border: '1.5px solid #E8E4DC', color: '#172B20' }}
-            >
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>{c.name}</option>
               ))}
-            </select>
-            <Button variant="primary" onClick={handleAdd} disabled={!title.trim()} className="w-full">
-              Pridať
-            </Button>
-          </div>
-        </Modal>
-      </div>
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* Add modal */}
+      <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Nová kartička">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <input
+            type="text" value={title} onChange={(e) => setTitle(e.target.value)}
+            placeholder="Názov výzvy"
+            style={{ width: '100%', height: '48px', padding: '0 16px', borderRadius: '12px', background: '#141414', border: '1px solid #222', color: '#FFFFFF', fontSize: '15px', outline: 'none', fontFamily: "'DM Sans'" }}
+          />
+          <select
+            value={categoryId} onChange={(e) => setCategoryId(e.target.value)}
+            style={{ width: '100%', height: '48px', padding: '0 16px', borderRadius: '12px', background: '#141414', border: '1px solid #222', color: '#FFFFFF', fontSize: '15px', outline: 'none', cursor: 'pointer', fontFamily: "'DM Sans'" }}
+          >
+            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          <button
+            onClick={handleAdd} disabled={!title.trim()}
+            style={{ width: '100%', height: '56px', borderRadius: '28px', border: 'none', background: title.trim() ? '#B51D28' : '#222', color: '#FFFFFF', fontSize: '16px', fontWeight: 700, cursor: title.trim() ? 'pointer' : 'not-allowed', fontFamily: "'DM Sans'" }}
+          >
+            Pridať
+          </button>
+        </div>
+      </Modal>
     </div>
   );
 }

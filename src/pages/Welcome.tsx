@@ -1,6 +1,4 @@
 import { motion } from 'framer-motion';
-import { ChristmasTrees } from '../components/branding/ChristmasTree';
-import { Button } from '../components/ui/Button';
 
 interface WelcomeProps {
   onStart: () => void;
@@ -13,40 +11,67 @@ export function Welcome({ onStart }: WelcomeProps) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
       className="min-h-dvh flex flex-col"
-      style={{ background: '#FEFDFB' }}
+      style={{ background: 'linear-gradient(180deg, #0A0A0A 0%, #1a0a0a 50%, #0A0A0A 100%)' }}
     >
-      {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 24px' }}>
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px' }}>
         {/* Logo */}
-        <img src="/images/logo.png" alt="Sexy Roulette" style={{ width: '200px', objectFit: 'contain', marginBottom: '10px' }} />
+        <motion.img
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          src="/images/logo.png"
+          alt="Sexy Roulette"
+          style={{ width: '200px', objectFit: 'contain', marginBottom: '16px', filter: 'brightness(1.1) invert(1)' }}
+        />
 
-        {/* Edition */}
-        <p style={{ fontSize: '9px', fontWeight: 500, textTransform: 'uppercase', color: '#C5A46D', letterSpacing: '4px', marginBottom: '24px' }}>
+        <p style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px', marginBottom: '48px' }}>
           Christmas Edition
         </p>
 
-        {/* Roulette - bigger */}
-        <div style={{ marginBottom: '28px' }}>
+        {/* Spinning wheel */}
+        <motion.div style={{ marginBottom: '48px' }}>
           <MiniRoulette />
-        </div>
+        </motion.div>
 
         {/* Quote */}
-        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '17px', fontStyle: 'italic', color: '#172B20', textAlign: 'center', lineHeight: 1.5, marginBottom: '24px' }}>
-          &bdquo;Dnes necháme trochu rozhodovať náhodu.&ldquo;
+        <p style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: '20px',
+          fontStyle: 'italic',
+          color: '#FFFFFF',
+          textAlign: 'center',
+          lineHeight: 1.4,
+          marginBottom: '48px',
+        }}>
+          &bdquo;Dnes necháme trochu<br />rozhodovať náhodu.&ldquo;
         </p>
 
         {/* CTA */}
-        <div style={{ width: '100%', maxWidth: '280px' }}>
-          <Button variant="primary" onClick={onStart} className="w-full">
-            Poďme sa hrať
-          </Button>
-        </div>
+        <motion.button
+          whileTap={{ scale: 0.96 }}
+          onClick={onStart}
+          style={{
+            width: '100%',
+            maxWidth: '280px',
+            height: '56px',
+            borderRadius: '28px',
+            border: 'none',
+            background: '#B51D28',
+            color: '#FFFFFF',
+            fontSize: '16px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            fontFamily: "'DM Sans', sans-serif",
+            letterSpacing: '0.5px',
+          }}
+        >
+          Poďme sa hrať
+        </motion.button>
       </div>
 
       {/* Bottom */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom, 0px) + 64px))', paddingTop: '12px' }}>
-        <ChristmasTrees count={3} size={24} />
-        <p style={{ fontFamily: "'Pinyon Script', cursive", fontSize: '15px', color: '#B51D28', marginTop: '10px' }}>
+      <div style={{ textAlign: 'center', paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom, 0px) + 64px))', paddingTop: '8px' }}>
+        <p style={{ fontFamily: "'Pinyon Script', cursive", fontSize: '15px', color: '#B51D28', opacity: 0.7 }}>
           S láskou, tvoja škriatkyňa &#9825;
         </p>
       </div>
@@ -55,13 +80,14 @@ export function Welcome({ onStart }: WelcomeProps) {
 }
 
 function MiniRoulette() {
-  const SIZE = 180;
+  const SIZE = 160;
   const CX = SIZE / 2;
   const CY = SIZE / 2;
   const R = SIZE / 2 - 6;
   const segments = 6;
   const anglePerSeg = 360 / segments;
-  const colors = ['#B51D28', '#FAF7F1', '#B51D28', '#FAF7F1', '#B51D28', '#FAF7F1'];
+  const colorsA = '#B51D28';
+  const colorsB = '#1A1A1A';
 
   function segPath(i: number) {
     const s = ((i * anglePerSeg - 90) * Math.PI) / 180;
@@ -72,29 +98,28 @@ function MiniRoulette() {
   return (
     <div className="relative">
       <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10">
-        <svg width="16" height="20" viewBox="0 0 16 20">
-          <path d="M8 20L1.5 3.5C1 2 2.5 0.5 4 0.5H12C13.5 0.5 15 2 14.5 3.5L8 20Z" fill="#C5A46D" />
+        <svg width="14" height="18" viewBox="0 0 14 18">
+          <path d="M7 18L1 3C0.5 1.5 2 0 3.5 0H10.5C12 0 13.5 1.5 13 3L7 18Z" fill="#B51D28" />
         </svg>
       </div>
       <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}>
         <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
-          <circle cx={CX} cy={CY} r={R + 3} fill="none" stroke="#123B28" strokeWidth="2" />
-          <circle cx={CX} cy={CY} r={R + 0.5} fill="none" stroke="#C5A46D" strokeWidth="0.5" opacity="0.4" />
-          {colors.map((c, i) => {
+          <circle cx={CX} cy={CY} r={R + 3} fill="none" stroke="#333" strokeWidth="2" />
+          {Array.from({ length: segments }).map((_, i) => {
             const mid = ((i * anglePerSeg + anglePerSeg / 2 - 90) * Math.PI) / 180;
             const hx = CX + R * 0.55 * Math.cos(mid);
             const hy = CY + R * 0.55 * Math.sin(mid);
             return (
               <g key={i}>
-                <path d={segPath(i)} fill={c} stroke={i % 2 === 0 ? '#8F1721' : '#E5E0D7'} strokeWidth="0.3" />
-                <text x={hx} y={hy} textAnchor="middle" dominantBaseline="central" fontSize="12"
-                  fill={i % 2 === 0 ? '#FAF7F1' : '#B51D28'} opacity="0.5">&#9829;</text>
+                <path d={segPath(i)} fill={i % 2 === 0 ? colorsA : colorsB} stroke="#222" strokeWidth="0.5" />
+                <text x={hx} y={hy} textAnchor="middle" dominantBaseline="central" fontSize="11"
+                  fill={i % 2 === 0 ? '#fff' : '#B51D28'} opacity="0.4">&#9829;</text>
               </g>
             );
           })}
-          <circle cx={CX} cy={CY} r={24} fill="#FAF7F1" stroke="#C5A46D" strokeWidth="1" />
-          <circle cx={CX} cy={CY} r={20} fill="#FFFFFF" />
-          <text x={CX} y={CY + 1} textAnchor="middle" dominantBaseline="central" fontSize="15" fill="#B51D28">&#9829;</text>
+          <circle cx={CX} cy={CY} r={22} fill="#1A1A1A" stroke="#333" strokeWidth="1" />
+          <circle cx={CX} cy={CY} r={18} fill="#0A0A0A" />
+          <text x={CX} y={CY + 1} textAnchor="middle" dominantBaseline="central" fontSize="14" fill="#B51D28">&#9829;</text>
         </svg>
       </motion.div>
     </div>

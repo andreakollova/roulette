@@ -1,7 +1,5 @@
-import { motion } from 'framer-motion';
 import { Trash2 } from 'lucide-react';
 import { Challenge, Category } from '../types/game';
-import { ChristmasTree } from '../components/branding/ChristmasTree';
 
 interface FavouritesProps {
   favourites: Challenge[];
@@ -11,51 +9,36 @@ interface FavouritesProps {
 
 export function Favourites({ favourites, categories, onRemove }: FavouritesProps) {
   return (
-    <div className="min-h-dvh pb-24" style={{ background: '#FEFDFB', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '96px' }}>
-      <div className="max-w-[360px] mx-auto">
-        <h1 className="font-serif text-[28px] font-semibold text-center mb-1" style={{ color: '#172B20' }}>
-          Obľúbené
-        </h1>
-        <p className="text-[13px] text-center mb-8" style={{ color: '#999D96' }}>
-          Vaše najobľúbenejšie kartičky.
-        </p>
+    <div style={{ background: '#0A0A0A', minHeight: '100dvh', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '100px' }}>
+      <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>Obľúbené</h1>
+      <p style={{ fontSize: '14px', color: '#555', marginBottom: '24px' }}>Vaše najobľúbenejšie kartičky.</p>
 
-        {favourites.length === 0 ? (
-          <div className="text-center pt-16">
-            <div className="flex justify-center mb-5">
-              <ChristmasTree index={12} size={56} />
-            </div>
-            <p className="font-serif text-[15px] italic" style={{ color: '#B5B0A8' }}>
-              &bdquo;Naše obľúbené chvíle ešte len vzniknú.&ldquo;
-            </p>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {favourites.map((ch, i) => {
-              const cat = categories.find((c) => c.id === ch.categoryId);
-              return (
-                <motion.div
-                  key={ch.id}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.03 }}
-                  className="flex items-center gap-3 p-4 rounded-xl"
-                  style={{ background: '#FFFFFF', border: '1px solid #EDEBE6' }}
-                >
-                  <div className="w-1 h-8 rounded-full shrink-0" style={{ background: cat?.color || '#E5E0D7' }} />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-medium truncate" style={{ color: '#172B20' }}>{ch.title}</p>
-                    <p className="text-[11px] mt-0.5" style={{ color: '#999D96' }}>{cat?.name}</p>
-                  </div>
-                  <button onClick={() => onRemove(ch)} className="p-2 cursor-pointer shrink-0">
-                    <Trash2 size={15} strokeWidth={1.5} color="#B5B0A8" />
-                  </button>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      {favourites.length === 0 ? (
+        <div style={{ textAlign: 'center', paddingTop: '64px' }}>
+          <p style={{ fontSize: '48px', marginBottom: '16px' }}>&#9825;</p>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', fontStyle: 'italic', color: '#555' }}>
+            Naše obľúbené chvíle ešte len vzniknú.
+          </p>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {favourites.map((ch) => {
+            const cat = categories.find((c) => c.id === ch.categoryId);
+            return (
+              <div key={ch.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', borderRadius: '14px', background: '#141414' }}>
+                <div style={{ width: '3px', height: '32px', borderRadius: '2px', background: cat?.color || '#333', flexShrink: 0 }} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <p style={{ fontSize: '14px', fontWeight: 600, color: '#FFFFFF', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ch.title}</p>
+                  <p style={{ fontSize: '11px', color: '#555', marginTop: '2px' }}>{cat?.name}</p>
+                </div>
+                <button onClick={() => onRemove(ch)} style={{ padding: '8px', cursor: 'pointer', background: 'none', border: 'none' }}>
+                  <Trash2 size={15} strokeWidth={1.5} color="#444" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Home, Disc, BookOpen, Heart, MoreHorizontal } from 'lucide-react';
+import { Home, Disc, BookOpen, Heart } from 'lucide-react';
 import { Page } from '../../types/game';
 
 interface BottomNavProps {
@@ -15,37 +15,25 @@ const items: { page: Page; label: string; icon: typeof Home }[] = [
 
 export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
   return (
-    <nav
-      className="fixed bottom-0 left-0 right-0 z-40"
-      style={{
-        background: 'rgba(254,253,251,0.88)',
-        backdropFilter: 'blur(24px)',
-        WebkitBackdropFilter: 'blur(24px)',
-        borderTop: '0.5px solid rgba(0,0,0,0.06)',
-        paddingBottom: 'env(safe-area-inset-bottom, 4px)',
-      }}
-    >
-      <div className="flex items-center justify-around max-w-[420px] mx-auto h-[50px]">
+    <nav style={{
+      position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 40,
+      background: 'rgba(10,10,10,0.92)',
+      backdropFilter: 'blur(24px)',
+      WebkitBackdropFilter: 'blur(24px)',
+      borderTop: '1px solid #1A1A1A',
+      paddingBottom: 'env(safe-area-inset-bottom, 4px)',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', maxWidth: '420px', margin: '0 auto', height: '50px' }}>
         {items.map(({ page, label, icon: Icon }) => {
           const active = currentPage === page;
           return (
             <button
               key={page}
               onClick={() => onNavigate(page)}
-              className="flex flex-col items-center gap-[1px] px-4 py-1 cursor-pointer"
+              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1px', padding: '4px 16px', cursor: 'pointer', background: 'none', border: 'none' }}
             >
-              <Icon
-                size={20}
-                strokeWidth={active ? 2 : 1.5}
-                color={active ? '#123B28' : '#B5B0A8'}
-              />
-              <span
-                className="text-[9px]"
-                style={{
-                  color: active ? '#123B28' : '#B5B0A8',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
+              <Icon size={20} strokeWidth={active ? 2 : 1.5} color={active ? '#B51D28' : '#444'} />
+              <span style={{ fontSize: '9px', color: active ? '#B51D28' : '#444', fontWeight: active ? 600 : 400 }}>
                 {label}
               </span>
             </button>

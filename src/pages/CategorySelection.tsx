@@ -19,11 +19,7 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
   const toggle = (id: string) => {
     setSelected((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) {
-        if (next.size > 1) next.delete(id);
-      } else {
-        next.add(id);
-      }
+      if (next.has(id)) { if (next.size > 1) next.delete(id); } else { next.add(id); }
       return next;
     });
   };
@@ -34,25 +30,29 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
       className="min-h-dvh flex flex-col"
-      style={{ background: '#FEFDFB', padding: '0 24px', paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }}
+      style={{ background: '#0A0A0A', padding: '0 24px', paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }}
     >
-      {/* Back */}
-      <button onClick={onBack} style={{ padding: '8px', marginLeft: '-4px', cursor: 'pointer', background: 'none', border: 'none', marginBottom: '16px', alignSelf: 'flex-start' }}>
-        <ChevronLeft size={22} strokeWidth={1.5} color="#172B20" />
+      <button onClick={onBack} style={{ padding: '8px', marginLeft: '-4px', cursor: 'pointer', background: 'none', border: 'none', marginBottom: '24px' }}>
+        <ChevronLeft size={22} strokeWidth={1.5} color="#666" />
       </button>
 
-      {/* Heading */}
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '36px' }}>
-        <img src="/images/co-chcete-hrat.png" alt="Čo chcete hrať?" style={{ width: '150px', objectFit: 'contain' }} />
-      </div>
+      <h1 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
+        Čo chcete hrať?
+      </h1>
+      <p style={{ fontSize: '14px', color: '#555', marginBottom: '32px' }}>
+        Vyber kategórie.
+      </p>
 
-      {/* Category list */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        {availableCategories.map((cat) => {
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        {availableCategories.map((cat, i) => {
           const isOn = selected.has(cat.id);
           return (
-            <button
+            <motion.button
               key={cat.id}
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.05 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => toggle(cat.id)}
               style={{
                 width: '100%',
@@ -62,59 +62,41 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
                 padding: '18px 20px',
                 borderRadius: '16px',
                 border: 'none',
-                background: isOn ? '#FFFFFF' : '#F8F7F5',
+                background: isOn ? '#1A1A1A' : '#111',
                 cursor: 'pointer',
                 textAlign: 'left',
-                outline: isOn ? `2px solid ${cat.color}` : '1px solid #EDEBE6',
+                outline: isOn ? `2px solid ${cat.color}` : 'none',
               }}
             >
               <div>
-                <div style={{ fontSize: '15px', fontWeight: 600, color: '#172B20' }}>{cat.name}</div>
-                <div style={{ fontSize: '12px', color: '#999D96', marginTop: '2px' }}>{cat.description}</div>
+                <div style={{ fontSize: '15px', fontWeight: 700, color: isOn ? '#FFFFFF' : '#666' }}>{cat.name}</div>
+                <div style={{ fontSize: '11px', color: isOn ? '#888' : '#444', marginTop: '2px' }}>{cat.description}</div>
               </div>
-              {/* Checkbox */}
               <div style={{
-                width: '24px',
-                height: '24px',
-                borderRadius: '7px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: isOn ? cat.color : '#E8E4DC',
-                flexShrink: 0,
-                marginLeft: '16px',
-                transition: 'background 0.15s',
+                width: '22px', height: '22px', borderRadius: '6px',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: isOn ? cat.color : '#222',
+                flexShrink: 0, marginLeft: '16px', transition: 'all 0.15s',
               }}>
-                {isOn && (
-                  <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
-                    <path d="M1 5L4.5 8.5L11 1.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
+                {isOn && <svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5L4.5 8.5L11 1.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
               </div>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
-      {/* Button at bottom */}
       <div style={{ marginTop: 'auto', paddingTop: '32px', paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom, 0px) + 16px))' }}>
-        <button
+        <motion.button
+          whileTap={{ scale: 0.96 }}
           onClick={() => onConfirm(Array.from(selected))}
           style={{
-            width: '100%',
-            height: '54px',
-            borderRadius: '14px',
-            border: 'none',
-            background: '#123B28',
-            color: '#FFFFFF',
-            fontSize: '15px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            fontFamily: "'DM Sans', sans-serif",
+            width: '100%', height: '56px', borderRadius: '28px', border: 'none',
+            background: '#B51D28', color: '#FFFFFF', fontSize: '16px', fontWeight: 700,
+            cursor: 'pointer', fontFamily: "'DM Sans', sans-serif",
           }}
         >
           Začať hru
-        </button>
+        </motion.button>
       </div>
     </motion.div>
   );
