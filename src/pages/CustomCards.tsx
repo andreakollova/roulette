@@ -40,7 +40,7 @@ export function CustomCards({ challenges, categories, onAdd, onRemove, onUpdate,
   return (
     <div style={{ background: '#0A0A0A', minHeight: '100dvh', padding: '0 24px', paddingTop: 'max(24px, env(safe-area-inset-top, 24px))', paddingBottom: '100px' }}>
       <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>Kartičky</h1>
-      <p style={{ fontSize: '14px', color: '#B51D28', marginBottom: '24px' }}>Všetky výzvy podľa kategórií.</p>
+      <p style={{ fontSize: '14px', color: '#CCCCCC', marginBottom: '24px' }}>Všetky výzvy podľa kategórií.</p>
 
       {/* Add button */}
       <button

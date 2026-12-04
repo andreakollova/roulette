@@ -224,8 +224,17 @@ function PreGame({ onStart }: { onStart: () => void }) {
   }, []);
 
   const goTo = (i: number) => setCurrent(i);
-  const prev = () => setCurrent((c) => (c - 1 + tips.length) % tips.length);
-  const next = () => setCurrent((c) => (c + 1) % tips.length);
+
+  // Swipe handling
+  const [touchStart, setTouchStart] = useState(0);
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.touches[0].clientX);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) setCurrent((c) => (c + 1) % tips.length);
+      else setCurrent((c) => (c - 1 + tips.length) % tips.length);
+    }
+  };
 
   return (
     <motion.div
@@ -239,21 +248,16 @@ function PreGame({ onStart }: { onStart: () => void }) {
         <h2 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', textAlign: 'center', marginBottom: '8px' }}>
           Nalaďte sa
         </h2>
-        <p style={{ fontSize: '13px', color: '#B51D28', textAlign: 'center', lineHeight: 1.5, marginBottom: '40px' }}>
+        <p style={{ fontSize: '13px', color: '#CCCCCC', textAlign: 'center', lineHeight: 1.5, marginBottom: '40px' }}>
           Pár tipov pred začiatkom.
         </p>
 
         {/* Carousel */}
-        <div style={{ position: 'relative', marginBottom: '32px' }}>
-          {/* Arrows */}
-          <button onClick={prev} style={{ position: 'absolute', left: '-8px', top: '50%', transform: 'translateY(-50%)', zIndex: 2, width: '32px', height: '32px', borderRadius: '50%', background: '#1A1A1A', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7L9 11" stroke="#888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          </button>
-          <button onClick={next} style={{ position: 'absolute', right: '-8px', top: '50%', transform: 'translateY(-50%)', zIndex: 2, width: '32px', height: '32px', borderRadius: '50%', background: '#1A1A1A', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="#888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          </button>
-
-          {/* Card */}
+        <div
+          style={{ marginBottom: '32px' }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -273,7 +277,7 @@ function PreGame({ onStart }: { onStart: () => void }) {
                 justifyContent: 'center',
               }}
             >
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#B51D28', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '12px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#CCCCCC', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '12px' }}>
                 Tip {current + 1}
               </div>
               <p style={{ fontSize: '16px', fontWeight: 500, color: '#FFFFFF', lineHeight: 1.5 }}>

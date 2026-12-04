@@ -39,7 +39,7 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
       <h1 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
         Čo chcete hrať?
       </h1>
-      <p style={{ fontSize: '14px', color: '#B51D28', marginBottom: '24px' }}>
+      <p style={{ fontSize: '14px', color: '#CCCCCC', marginBottom: '24px' }}>
         Vyber kategórie.
       </p>
 

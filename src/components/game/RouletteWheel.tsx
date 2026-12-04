@@ -12,7 +12,7 @@ interface RouletteWheelProps {
   accentColor?: string;
 }
 
-const SIZE = 300;
+const SIZE = 330;
 const CX = SIZE / 2;
 const CY = SIZE / 2;
 const OUTER_RING = SIZE / 2 - 2;
@@ -68,7 +68,7 @@ export function RouletteWheel({ categories, targetCategoryId, spinning, onSpinCo
             const path = getSegmentPath(CX, CY, RADIUS, startAngle, endAngle);
             const isColored = i % 2 === 0;
             const fillColor = isColored ? accentColor : '#1A1A1A';
-            const textColor = isColored ? '#FFFFFF' : '#999';
+            const textColor = '#FFFFFF';
             const midAngle = (startAngle + endAngle) / 2;
             const labelPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.6);
             const heartPos = getLabelPosition(CX, CY, RADIUS, midAngle, 0.32);

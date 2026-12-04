@@ -18,7 +18,7 @@ const modeIcons: Record<string, typeof Heart> = {
 const modeColors: Record<string, string> = {
   'sweet-soft': '#E8456B',
   'little-trouble': '#F59E0B',
-  'after-dark': '#7C6FAB',
+  'after-dark': '#B51D28',
   'surprise-me': '#1DB954',
 };
 
@@ -45,7 +45,7 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
       <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
         Aká bude nálada?
       </h1>
-      <p style={{ fontSize: '14px', color: '#B51D28', marginBottom: '32px' }}>
+      <p style={{ fontSize: '14px', color: '#CCCCCC', marginBottom: '32px' }}>
         Vyber si mód pre váš večer.
       </p>
 
@@ -78,7 +78,7 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>{mode.name}</span>
                   {mode.id === 'after-dark' && (
-                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#7C6FAB', background: '#7C6FAB18', padding: '2px 8px', borderRadius: '10px' }}>
+                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#B51D28', background: '#B51D2818', padding: '2px 8px', borderRadius: '10px' }}>
                       Recommended
                     </span>
                   )}
