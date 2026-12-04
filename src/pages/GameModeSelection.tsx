@@ -45,7 +45,7 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
       <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
         Aká bude nálada?
       </h1>
-      <p style={{ fontSize: '14px', color: '#555', marginBottom: '32px' }}>
+      <p style={{ fontSize: '14px', color: '#B51D28', marginBottom: '32px' }}>
         Vyber si mód pre váš večer.
       </p>
 
@@ -75,7 +75,14 @@ export function GameModeSelection({ onSelect, onBack }: GameModeSelectionProps) 
                 <Icon size={20} strokeWidth={1.5} color={color} />
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>{mode.name}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>{mode.name}</span>
+                  {mode.id === 'after-dark' && (
+                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#7C6FAB', background: '#7C6FAB18', padding: '2px 8px', borderRadius: '10px' }}>
+                      Recommended
+                    </span>
+                  )}
+                </div>
                 <div style={{ fontSize: '12px', color: '#666', marginTop: '2px' }}>{subtitles[mode.id]}</div>
               </div>
             </motion.button>

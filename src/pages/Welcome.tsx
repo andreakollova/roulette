@@ -11,7 +11,7 @@ export function Welcome({ onStart }: WelcomeProps) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
       className="min-h-dvh flex flex-col"
-      style={{ background: 'linear-gradient(180deg, #0A0A0A 0%, #1a0a0a 50%, #0A0A0A 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #0A0A0A 0%, #111113 50%, #0A0A0A 100%)' }}
     >
       <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px' }}>
         {/* Logo */}
@@ -35,15 +35,16 @@ export function Welcome({ onStart }: WelcomeProps) {
 
         {/* Quote */}
         <p style={{
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: '20px',
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: '15px',
+          fontWeight: 400,
           fontStyle: 'italic',
-          color: '#FFFFFF',
+          color: '#888',
           textAlign: 'center',
-          lineHeight: 1.4,
+          lineHeight: 1.5,
           marginBottom: '48px',
         }}>
-          &bdquo;Dnes necháme trochu<br />rozhodovať náhodu.&ldquo;
+          Dnes necháme trochu rozhodovať náhodu.
         </p>
 
         {/* CTA */}
@@ -63,15 +64,20 @@ export function Welcome({ onStart }: WelcomeProps) {
             cursor: 'pointer',
             fontFamily: "'DM Sans', sans-serif",
             letterSpacing: '0.5px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
           }}
         >
           Poďme sa hrať
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </motion.button>
       </div>
 
       {/* Bottom */}
       <div style={{ textAlign: 'center', paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom, 0px) + 64px))', paddingTop: '8px' }}>
-        <p style={{ fontFamily: "'Pinyon Script', cursive", fontSize: '15px', color: '#B51D28', opacity: 0.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 400, color: '#555', letterSpacing: '0.5px' }}>
           S láskou, tvoja škriatkyňa &#9825;
         </p>
       </div>

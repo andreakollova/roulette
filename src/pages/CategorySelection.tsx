@@ -39,7 +39,7 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
       <h1 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '28px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
         Čo chcete hrať?
       </h1>
-      <p style={{ fontSize: '14px', color: '#555', marginBottom: '32px' }}>
+      <p style={{ fontSize: '14px', color: '#B51D28', marginBottom: '24px' }}>
         Vyber kategórie.
       </p>
 
@@ -85,7 +85,7 @@ export function CategorySelection({ categories, mode, onConfirm, onBack }: Categ
         })}
       </div>
 
-      <div style={{ marginTop: 'auto', paddingTop: '32px', paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom, 0px) + 16px))' }}>
+      <div style={{ marginTop: 'auto', paddingTop: '24px', paddingBottom: 'max(80px, calc(env(safe-area-inset-bottom, 0px) + 72px))' }}>
         <motion.button
           whileTap={{ scale: 0.96 }}
           onClick={() => onConfirm(Array.from(selected))}
