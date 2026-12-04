@@ -66,7 +66,7 @@ export function Gameplay({
     <div className="min-h-dvh flex flex-col" style={{ background: '#0A0A0A', padding: '0 24px', paddingBottom: '80px' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 'max(14px, env(safe-area-inset-top, 14px))' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: playerColor }}>
+        <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: '#CCCCCC' }}>
           Kolo {String(session.round).padStart(2, '0')}
         </span>
         <button onClick={onEnd} style={{ padding: '8px', cursor: 'pointer', background: 'none', border: 'none' }}>
