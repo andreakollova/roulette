@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Page, GameMode } from './types/game';
 import { useGame } from './hooks/useGame';
@@ -214,6 +214,19 @@ function PreGame({ onStart }: { onStart: () => void }) {
     'Stlmte svetlá alebo zapáľte sviečky.',
   ];
 
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % tips.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const goTo = (i: number) => setCurrent(i);
+  const prev = () => setCurrent((c) => (c - 1 + tips.length) % tips.length);
+  const next = () => setCurrent((c) => (c + 1) % tips.length);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -222,31 +235,81 @@ function PreGame({ onStart }: { onStart: () => void }) {
       className="min-h-dvh flex flex-col items-center justify-center"
       style={{ background: '#0A0A0A', padding: '0 32px' }}
     >
-      <div style={{ width: '100%', maxWidth: '320px' }}>
+      <div style={{ width: '100%', maxWidth: '340px' }}>
         <h2 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', textAlign: 'center', marginBottom: '8px' }}>
           Nalaďte sa
         </h2>
-        <p style={{ fontSize: '13px', color: '#555', textAlign: 'center', lineHeight: 1.5, marginBottom: '36px' }}>
+        <p style={{ fontSize: '13px', color: '#B51D28', textAlign: 'center', lineHeight: 1.5, marginBottom: '40px' }}>
           Pár tipov pred začiatkom.
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '40px' }}>
-          {tips.map((tip, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '16px 18px', borderRadius: '14px', background: '#141414' }}>
-              <div style={{ width: '28px', height: '28px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#1A1A1A', fontSize: '11px', fontWeight: 700, color: '#B51D28', flexShrink: 0 }}>
-                {i + 1}
+        {/* Carousel */}
+        <div style={{ position: 'relative', marginBottom: '32px' }}>
+          {/* Arrows */}
+          <button onClick={prev} style={{ position: 'absolute', left: '-8px', top: '50%', transform: 'translateY(-50%)', zIndex: 2, width: '32px', height: '32px', borderRadius: '50%', background: '#1A1A1A', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7L9 11" stroke="#888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+          <button onClick={next} style={{ position: 'absolute', right: '-8px', top: '50%', transform: 'translateY(-50%)', zIndex: 2, width: '32px', height: '32px', borderRadius: '50%', background: '#1A1A1A', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="#888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+
+          {/* Card */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.25 }}
+              style={{
+                padding: '32px 24px',
+                borderRadius: '20px',
+                background: '#141414',
+                textAlign: 'center',
+                minHeight: '120px',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#B51D28', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '12px' }}>
+                Tip {current + 1}
               </div>
-              <p style={{ fontSize: '14px', color: '#CCC', lineHeight: 1.4 }}>{tip}</p>
-            </div>
-          ))}
+              <p style={{ fontSize: '16px', fontWeight: 500, color: '#FFFFFF', lineHeight: 1.5 }}>
+                {tips[current]}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Dots */}
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginTop: '16px' }}>
+            {tips.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                style={{
+                  width: i === current ? '20px' : '6px',
+                  height: '6px',
+                  borderRadius: '3px',
+                  background: i === current ? '#B51D28' : '#333',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  padding: 0,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
         <motion.button
           whileTap={{ scale: 0.96 }}
           onClick={onStart}
-          style={{ width: '100%', height: '56px', borderRadius: '28px', border: 'none', background: '#B51D28', color: '#FFFFFF', fontSize: '16px', fontWeight: 700, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif" }}
+          style={{ width: '100%', height: '56px', borderRadius: '28px', border: 'none', background: '#B51D28', color: '#FFFFFF', fontSize: '16px', fontWeight: 700, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           Sme pripravené
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </motion.button>
       </div>
     </motion.div>
