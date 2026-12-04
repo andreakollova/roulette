@@ -15,19 +15,19 @@ export function Welcome({ onStart }: WelcomeProps) {
     >
       {/* Animated gradient orbs */}
       <motion.div
-        animate={{ x: [0, 40, -30, 0], y: [0, -30, 40, 0], scale: [1, 1.3, 0.8, 1] }}
+        animate={{ x: [0, 60, -40, 20, 0], y: [0, -40, 50, -20, 0], scale: [1, 1.4, 0.7, 1.2, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ position: 'absolute', top: '5%', left: '-20%', width: '320px', height: '320px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(181,29,40,0.45) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }}
+      />
+      <motion.div
+        animate={{ x: [0, -50, 30, -20, 0], y: [0, 40, -30, 50, 0], scale: [1, 0.8, 1.3, 0.9, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ position: 'absolute', top: '10%', left: '-15%', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(181,29,40,0.35) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }}
+        style={{ position: 'absolute', bottom: '10%', right: '-20%', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(74,144,217,0.35) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }}
       />
       <motion.div
-        animate={{ x: [0, -35, 20, 0], y: [0, 30, -20, 0], scale: [1, 0.85, 1.2, 1] }}
-        transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ position: 'absolute', bottom: '15%', right: '-15%', width: '280px', height: '280px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(74,144,217,0.25) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }}
-      />
-      <motion.div
-        animate={{ x: [0, 20, -15, 0], y: [0, -15, 25, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ position: 'absolute', top: '50%', left: '30%', width: '200px', height: '200px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(181,29,40,0.15) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }}
+        animate={{ x: [0, 30, -40, 25, 0], y: [0, -25, 35, -30, 0], scale: [0.9, 1.2, 0.8, 1.1, 0.9] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ position: 'absolute', top: '45%', left: '20%', width: '250px', height: '250px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(181,29,40,0.2) 0%, transparent 70%)', filter: 'blur(45px)', pointerEvents: 'none' }}
       />
 
       <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px', position: 'relative', zIndex: 1 }}>
