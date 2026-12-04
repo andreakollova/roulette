@@ -1,4 +1,4 @@
-const STORAGE_VERSION = 'v6';
+const STORAGE_VERSION = 'v7';
 
 function getKey(key: string): string {
   return `sexy-roulette-${STORAGE_VERSION}-${key}`;

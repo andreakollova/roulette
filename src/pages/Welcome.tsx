@@ -22,7 +22,7 @@ export function Welcome({ onStart }: WelcomeProps) {
       <motion.div
         animate={{ x: [0, -50, 30, -20, 0], y: [0, 40, -30, 50, 0], scale: [1, 0.8, 1.3, 0.9, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ position: 'absolute', bottom: '10%', right: '-20%', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(74,144,217,0.35) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }}
+        style={{ position: 'absolute', bottom: '10%', right: '-20%', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(45,134,89,0.35) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }}
       />
       <motion.div
         animate={{ x: [0, 30, -40, 25, 0], y: [0, -25, 35, -30, 0], scale: [0.9, 1.2, 0.8, 1.1, 0.9] }}

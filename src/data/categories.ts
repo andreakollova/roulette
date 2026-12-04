@@ -18,7 +18,7 @@ export const defaultCategories: Category[] = [
     name: 'Dotyky & Masáž',
     description: 'Nežné masáže a dotyky',
     icon: 'hand-heart',
-    color: '#4A90D9',
+    color: '#2D8659',
     enabled: true,
     custom: false,
     modes: allModes,
