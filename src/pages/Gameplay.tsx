@@ -40,7 +40,7 @@ export function Gameplay({
 
   const isSpinning = session.state === 'spinning';
   const isRevealed = session.state === 'challenge-revealed';
-  const playerColor = currentPlayer.name === 'A' ? '#B51D28' : '#1DB954';
+  const playerColor = currentPlayer.name === 'A' ? '#B51D28' : '#4A90D9';
 
   const handleSpin = useCallback(() => {
     if (isSpinning) return;
