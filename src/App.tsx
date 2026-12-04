@@ -245,6 +245,7 @@ function PreGame({ onStart }: { onStart: () => void }) {
       style={{ background: '#0A0A0A', padding: '0 32px' }}
     >
       <div style={{ width: '100%', maxWidth: '340px' }}>
+        <div style={{ fontSize: '36px', marginBottom: '16px', textAlign: 'center' }}>&#9829;</div>
         <h2 style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', textAlign: 'center', marginBottom: '8px' }}>
           Nalaďte sa
         </h2>
