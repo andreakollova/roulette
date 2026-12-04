@@ -41,7 +41,7 @@ export function Welcome({ onStart }: WelcomeProps) {
           style={{ width: '200px', objectFit: 'contain', marginBottom: '16px', filter: 'invert(1) brightness(2)' }}
         />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '48px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '48px' }}>
           <svg width="10" height="12" viewBox="0 0 14 16" fill="none">
             <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" />
           </svg>
