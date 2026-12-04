@@ -25,11 +25,15 @@ export function Welcome({ onStart }: WelcomeProps) {
         />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '48px' }}>
-          <span style={{ fontSize: '14px' }}>&#127876;</span>
+          <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#B51D28" opacity="0.6" />
+          </svg>
           <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px' }}>
             Christmas Edition
           </span>
-          <span style={{ fontSize: '14px' }}>&#127876;</span>
+          <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#B51D28" opacity="0.6" />
+          </svg>
         </div>
 
         {/* Spinning wheel */}
