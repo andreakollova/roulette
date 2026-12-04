@@ -11,9 +11,21 @@ export function Welcome({ onStart }: WelcomeProps) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
       className="min-h-dvh flex flex-col"
-      style={{ background: 'linear-gradient(180deg, #0A0A0A 0%, #111113 50%, #0A0A0A 100%)' }}
+      style={{ background: '#0A0A0A', position: 'relative', overflow: 'hidden' }}
     >
-      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px' }}>
+      {/* Animated gradient orbs */}
+      <motion.div
+        animate={{ x: [0, 30, -20, 0], y: [0, -20, 30, 0], scale: [1, 1.2, 0.9, 1] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ position: 'absolute', top: '15%', left: '-10%', width: '250px', height: '250px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(181,29,40,0.12) 0%, transparent 70%)', filter: 'blur(40px)', pointerEvents: 'none' }}
+      />
+      <motion.div
+        animate={{ x: [0, -25, 15, 0], y: [0, 25, -15, 0], scale: [1, 0.9, 1.15, 1] }}
+        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ position: 'absolute', bottom: '20%', right: '-10%', width: '200px', height: '200px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(74,144,217,0.1) 0%, transparent 70%)', filter: 'blur(40px)', pointerEvents: 'none' }}
+      />
+
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '0 32px', position: 'relative', zIndex: 1 }}>
         {/* Logo */}
         <motion.img
           initial={{ scale: 0.9, opacity: 0 }}
@@ -26,13 +38,13 @@ export function Welcome({ onStart }: WelcomeProps) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '48px' }}>
           <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
-            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#B51D28" opacity="0.6" />
+            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" opacity="0.3" />
           </svg>
-          <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#B51D28', letterSpacing: '5px' }}>
+          <span style={{ fontSize: '9px', fontWeight: 600, textTransform: 'uppercase', color: '#FFFFFF', letterSpacing: '5px', opacity: 0.6 }}>
             Christmas Edition
           </span>
           <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
-            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#B51D28" opacity="0.6" />
+            <path d="M7 1L3 6H5L1 11H4L0 16H14L10 11H13L9 6H11L7 1Z" fill="#FFFFFF" opacity="0.3" />
           </svg>
         </div>
 

@@ -32,8 +32,8 @@ export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
               onClick={() => onNavigate(page)}
               style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1px', padding: '4px 16px', cursor: 'pointer', background: 'none', border: 'none' }}
             >
-              <Icon size={20} strokeWidth={active ? 2 : 1.5} color={active ? '#B51D28' : '#444'} />
-              <span style={{ fontSize: '9px', color: active ? '#B51D28' : '#444', fontWeight: active ? 600 : 400 }}>
+              <Icon size={20} strokeWidth={active ? 2 : 1.5} color={active ? '#B51D28' : '#888'} />
+              <span style={{ fontSize: '9px', color: active ? '#B51D28' : '#888', fontWeight: active ? 600 : 400 }}>
                 {label}
               </span>
             </button>
