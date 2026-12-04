@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Page, GameMode } from './types/game';
 import { useGame } from './hooks/useGame';
 import { getDefaultPlayers } from './pages/PlayerSetup';
@@ -20,8 +20,9 @@ export default function App() {
   const [setupMode, setSetupMode] = useState<GameMode>('sweet-soft');
 
   const [flow, setFlow] = useState<
-    'idle' | 'mode-select' | 'category-select'
+    'idle' | 'mode-select' | 'category-select' | 'pre-game'
   >('idle');
+  const [pendingCategoryIds, setPendingCategoryIds] = useState<string[]>([]);
 
   const isInGame = game.session !== null &&
     game.session.state !== 'game-complete' &&
@@ -38,8 +39,13 @@ export default function App() {
   };
 
   const handleCategoryConfirm = (enabledIds: string[]) => {
+    setPendingCategoryIds(enabledIds);
+    setFlow('pre-game');
+  };
+
+  const handlePreGameStart = () => {
     const players = getDefaultPlayers();
-    game.startGame(players, setupMode, enabledIds);
+    game.startGame(players, setupMode, pendingCategoryIds);
     setFlow('idle');
     setPage('play');
   };
@@ -75,6 +81,12 @@ export default function App() {
   };
 
   // Setup flow
+
+  if (flow === 'pre-game') {
+    return (
+      <PreGame onStart={handlePreGameStart} />
+    );
+  }
 
   if (flow === 'mode-select') {
     return (
@@ -182,5 +194,92 @@ export default function App() {
 
       <BottomNav currentPage={page} onNavigate={handleNavigate} />
     </div>
+  );
+}
+
+function PreGame({ onStart }: { onStart: () => void }) {
+  const tips = [
+    'Pustite si svoj obľúbený Bedroom Playlist.',
+    'Oblečte si zvodné spodné prádlo.',
+    'Pustite si na pozadí romantické scény z obľúbeného seriálu.',
+    'Stlmte svetlá alebo zapáľte sviečky.',
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      className="min-h-dvh flex flex-col items-center justify-center"
+      style={{ background: '#FEFDFB', padding: '0 24px' }}
+    >
+      <div style={{ width: '100%', maxWidth: '320px' }}>
+        <h2 style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: '26px',
+          fontWeight: 700,
+          color: '#172B20',
+          textAlign: 'center',
+          marginBottom: '8px',
+        }}>
+          Nalaďte sa na spoločný večer
+        </h2>
+        <p style={{ fontSize: '13px', color: '#999D96', textAlign: 'center', lineHeight: 1.5, marginBottom: '32px' }}>
+          Pred začiatkom si vytvorte atmosféru, v ktorej si spoločné chvíle užijete ešte viac.
+        </p>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '40px' }}>
+          {tips.map((tip, i) => (
+            <div
+              key={i}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
+                padding: '16px 18px',
+                borderRadius: '14px',
+                background: '#FFFFFF',
+                border: '1px solid #EDEBE6',
+              }}
+            >
+              <div style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: '#FAF7F1',
+                fontSize: '11px',
+                fontWeight: 600,
+                color: '#C5A46D',
+                flexShrink: 0,
+              }}>
+                {i + 1}
+              </div>
+              <p style={{ fontSize: '14px', color: '#172B20', lineHeight: 1.4 }}>{tip}</p>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={onStart}
+          style={{
+            width: '100%',
+            height: '54px',
+            borderRadius: '14px',
+            border: 'none',
+            background: '#123B28',
+            color: '#FFFFFF',
+            fontSize: '15px',
+            fontWeight: 600,
+            cursor: 'pointer',
+            fontFamily: "'DM Sans', sans-serif",
+          }}
+        >
+          Sme pripravené
+        </button>
+      </div>
+    </motion.div>
   );
 }
