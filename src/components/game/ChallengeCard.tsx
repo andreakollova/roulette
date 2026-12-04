@@ -42,9 +42,9 @@ export function ChallengeCard({
       {/* Title */}
       {challenge.title && (
         <h2 style={{
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: '24px',
-          fontWeight: 700,
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: '20px',
+          fontWeight: 600,
           color: '#FFFFFF',
           textAlign: 'center',
           lineHeight: 1.35,
